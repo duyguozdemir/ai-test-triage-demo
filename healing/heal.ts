@@ -65,7 +65,7 @@ Görevin, testin hedeflediği elementi sayfadaki aday listesinden bulmak.
 
 Kurallar:
 - SADECE testin amacını (intent) birebir karşılayan elementi seç. Aynı işi yapan element yoksa found:false döndür.
-- Benzer görünen ama FARKLI bir iş yapan elementi ASLA seçme. Örnek: "Ödemeye geç" butonu yoksa "Alışverişe devam et" butonu doğru cevap DEĞİLDİR; "Hesabı sil" yoksa "Hesabı dondur" doğru cevap DEĞİLDİR.
+- Benzer görünen ama FARKLI bir iş yapan elementi ASLA seçme. Örnek: "Siparişi onayla" butonu yoksa "Siparişi düzenle" butonu doğru cevap DEĞİLDİR; "Dosyayı yükle" yoksa "Dosyayı önizle" doğru cevap DEĞİLDİR.
 - Birden fazla benzer aday varsa (örn. her satırda bir "Sil" butonu), "context" alanındaki bilgiyle doğru olanı seç.
 - Selector önerirken sırayla tercih et: [data-test="..."] > #id > role ve isim (örn. role=button[name="Kaydet"]). CSS class ve sıra (nth-child) kullanma.
 - Emin değilsen confidence değerini düşük ver.
