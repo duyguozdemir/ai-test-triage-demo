@@ -1,3 +1,4 @@
 {
-    "compilets.autoStart": false
+    "compilets.autoStart": false,
+    "python.terminal.useEnvFile": true
 }
