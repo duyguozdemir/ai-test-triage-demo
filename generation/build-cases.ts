@@ -1,7 +1,10 @@
 /**
- * Writes the manual test cases to manual-cases.xlsx (what a QA team would share)
- * and manual-cases.csv (same content, diffable).
- * Run: npx tsx generation/build-cases.ts
+ * ONE-TIME SEED. Writes the 12 demo cases to generation/manual-cases.xlsx (what a QA team
+ * would share) and manual-cases.csv (same content, diffable). After that the spreadsheet is
+ * the source of truth: edit it, or bring your own with npm run gen -- --file <path>.
+ *
+ * Run: npm run gen:seed            refuses if either file already exists
+ *      npm run gen:seed -- --force overwrites both (your edits in them are lost)
  *
  * Quality labels and expectations are NOT here; they live in expected-generation.json
  * so they never reach the model.
@@ -11,8 +14,20 @@ import path from 'node:path';
 import ExcelJS from 'exceljs';
 
 const DIR = path.dirname(new URL(import.meta.url).pathname);
+const XLSX = path.join(DIR, 'manual-cases.xlsx');
+const CSV = path.join(DIR, 'manual-cases.csv');
 
-export const COLUMNS = ['ID', 'Title', 'Preconditions', 'Steps', 'Expected result'] as const;
+const existing = [XLSX, CSV].filter((f) => fs.existsSync(f));
+if (existing.length && !process.argv.includes('--force')) {
+  console.error(
+    `✖ Not overwriting ${existing.map((f) => path.relative(process.cwd(), f)).join(' and ')}.\n` +
+      '  This is a one-time seed script; the spreadsheet is now the source of truth.\n' +
+      '  Pass --force to overwrite it with the demo cases (your edits are lost).',
+  );
+  process.exit(1);
+}
+
+const COLUMNS = ['ID', 'Title', 'Preconditions', 'Steps', 'Expected result'] as const;
 type Row = Record<(typeof COLUMNS)[number], string>;
 
 const rows: Row[] = [
@@ -111,10 +126,7 @@ const rows: Row[] = [
 ];
 
 const csvCell = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-fs.writeFileSync(
-  path.join(DIR, 'manual-cases.csv'),
-  [COLUMNS.join(','), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c])).join(','))].join('\n') + '\n',
-);
+fs.writeFileSync(CSV, [COLUMNS.join(','), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c])).join(','))].join('\n') + '\n');
 
 const wb = new ExcelJS.Workbook();
 wb.creator = 'QA';
@@ -133,5 +145,5 @@ ws.views = [{ state: 'frozen', ySplit: 1 }];
 ws.eachRow((row, i) => {
   if (i > 1) row.eachCell({ includeEmpty: true }, (c) => (c.alignment = { wrapText: true, vertical: 'top' }));
 });
-await wb.xlsx.writeFile(path.join(DIR, 'manual-cases.xlsx'));
+await wb.xlsx.writeFile(XLSX);
 console.log(`${rows.length} cases → generation/manual-cases.xlsx + manual-cases.csv`);

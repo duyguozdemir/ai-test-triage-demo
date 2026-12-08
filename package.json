@@ -16,9 +16,10 @@
     "heal:evaluate": "tsx healing/evaluate.ts",
     "heal:review": "streamlit run review/app.py",
     "gen": "tsx generation/generate.ts",
-    "gen:run": "tsx generation/run.ts || true",
-    "gen:repair": "tsx generation/repair.ts && (tsx generation/run.ts --repaired-only || true)",
-    "gen:evaluate": "tsx generation/evaluate.ts"
+    "gen:run": "tsx generation/run.ts",
+    "gen:repair": "tsx generation/repair.ts",
+    "gen:evaluate": "tsx generation/evaluate.ts",
+    "gen:seed": "tsx generation/build-cases.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
