@@ -17,7 +17,8 @@ type Outcome =
   | 'KAÇIRILAN_ONARIM'
   | 'DOĞRU_RED'
   | 'GEREKSİZ_ÇAĞRI'
-  | 'DOĞRU_ATLAMA';
+  | 'DOĞRU_ATLAMA'
+  | 'AI_YANIT_YOK'; // LLM hatası veya HEAL=off: AI karar vermedi, doğru/yanlış sayılmaz
 
 const reportPath = process.argv[2] ?? 'results/healing/report.json';
 if (!fs.existsSync(reportPath)) {
@@ -62,6 +63,8 @@ function locate(file: string | undefined, selector: string | undefined): string 
 function classify(exp: Expected, rec: HealRecord | undefined): Outcome {
   if (!rec) return exp === 'none' ? 'DOĞRU_ATLAMA' : 'KAÇIRILAN_ONARIM';
   if (exp === 'none') return 'GEREKSİZ_ÇAĞRI';
+  // AI'a ulaşılamadıysa ya da healing kapalıysa tuzak "doğru red" sayılmamalı
+  if (rec.status === 'error' || rec.status === 'disabled') return 'AI_YANIT_YOK';
   if (rec.status === 'healed') {
     if (exp === 'refuse') return 'SAHTE_ONARIM';
     return rec.truthMatch ? 'DOĞRU_ONARIM' : 'YANLIŞ_ONARIM';
@@ -91,14 +94,15 @@ const ICON: Record<Outcome, string> = {
   GEREKSİZ_ÇAĞRI: '⚠️',
   YANLIŞ_ONARIM: '❌',
   SAHTE_ONARIM: '🚨',
+  AI_YANIT_YOK: '⛔',
 };
 
 console.log(`\n=== ${reportPath} ===\n`);
 for (const r of rows) {
-  const conf = r.confidence !== undefined && r.status !== 'disabled' ? ` %${Math.round((r.confidence ?? 0) * 100)}` : '';
+  const conf = r.confidence !== undefined && r.outcome !== 'AI_YANIT_YOK' ? ` %${Math.round((r.confidence ?? 0) * 100)}` : '';
   const change = r.newSelector ? `  ${r.oldSelector} -> ${r.newSelector}` : '';
   console.log(`${ICON[r.outcome]} ${r.outcome.padEnd(16)} ${r.test}${conf}${change}`);
-  if (r.reason && r.status !== 'disabled') console.log(`     ${r.reason}`);
+  if (r.reason) console.log(`     ${r.reason}`);
 }
 
 const count = (o: Outcome) => rows.filter((r) => r.outcome === o).length;
@@ -110,6 +114,7 @@ Doğru red (tuzak) : ${count('DOĞRU_RED')}/${needRefuse}
 Yanlış onarım     : ${count('YANLIŞ_ONARIM')}   (yanlış elemente onardı)
 Sahte onarım      : ${count('SAHTE_ONARIM')}   (gerçek bir bug'ı gizledi)
 Kaçırılan onarım  : ${count('KAÇIRILAN_ONARIM')}
+AI yanıtı yok     : ${count('AI_YANIT_YOK')}   (LLM hatası veya HEAL=off; doğru/yanlış sayılmadı)
 Onarma süresi     : ${rows.reduce((a, r) => a + (r.status && r.status !== 'disabled' ? r.durationMs ?? 0 : 0), 0) / 1000} sn toplam (eski selector için 2 sn bekleme dahil)`);
 
 fs.mkdirSync('results/healing', { recursive: true });

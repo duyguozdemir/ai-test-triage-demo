@@ -42,6 +42,8 @@ export interface TriageItem extends Verdict {
   file: string;
   line: number;
   history: FailedTest['history'];
+  /** LLM modunda çağrı başarısız olup kural tabanlıya düşüldüyse true */
+  fallback?: boolean;
 }
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
@@ -60,6 +62,9 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) =
 
 function toMarkdown(items: TriageItem[], mode: string): string {
   const lines = [`# Başarısız test triyajı (${mode})`, '', `Toplam başarısız test: **${items.length}**`, ''];
+  const fallbacks = items.filter((i) => i.fallback).length;
+  if (fallbacks)
+    lines.push(`> ⚠️ **${fallbacks}/${items.length} test LLM hatası nedeniyle kural tabanlı sınıflandırıldı.** Bu sonuçlar LLM sonucu değildir.`, '');
   for (const cat of CATEGORIES) {
     const group = items.filter((i) => i.category === cat);
     if (!group.length) continue;
@@ -107,15 +112,28 @@ async function main() {
   const started = Date.now();
   const items = await mapLimit(failures, useBaseline ? 1 : CONCURRENCY, async (f) => {
     let verdict: Verdict;
+    let fallback = false;
     try {
       verdict = useBaseline ? classifyBaseline(f) : await classifyWithLLM(f);
     } catch (e) {
       console.warn(`⚠️  ${f.title}: ${(e as Error).message} -> kural tabanlıya düşüldü`);
       verdict = { ...classifyBaseline(f), reason: `(LLM hatası, kural tabanlı) ${classifyBaseline(f).reason}` };
+      fallback = true;
     }
     console.log(`${EMOJI[verdict.category]} ${verdict.category.padEnd(11)} %${String(Math.round(verdict.confidence * 100)).padStart(3)}  ${f.title}`);
-    return { title: f.title, file: f.file, line: f.line, history: f.history, ...verdict } satisfies TriageItem;
+    return {
+      title: f.title,
+      file: f.file,
+      line: f.line,
+      history: f.history,
+      ...verdict,
+      ...(fallback ? { fallback } : {}),
+    } satisfies TriageItem;
   });
+
+  const fallbacks = items.filter((i) => i.fallback).length;
+  if (fallbacks)
+    console.warn(`\n⚠️  ${fallbacks}/${items.length} test LLM hatası nedeniyle kural tabanlı sınıflandırıldı. Bu sonuçlar LLM sonucu değil.`);
 
   fs.mkdirSync(path.dirname(outPrefix), { recursive: true });
   fs.writeFileSync(`${outPrefix}.json`, JSON.stringify(items, null, 2));

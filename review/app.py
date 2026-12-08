@@ -28,6 +28,7 @@ OUTCOME_LABEL = {
     "YANLIŞ_ONARIM": "❌ Yanlış elemente onardı",
     "SAHTE_ONARIM": "🚨 Sahte onarım: gerçek bir bug'ı gizledi",
     "KAÇIRILAN_ONARIM": "➖ Onarması gerekiyordu",
+    "AI_YANIT_YOK": "⛔ AI karar vermedi (LLM hatası veya HEAL=off)",
 }
 
 
@@ -36,6 +37,28 @@ def load(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return default
+
+
+def decision_for(s: dict, decisions: dict):
+    """Kararı yalnızca AYNI öneri için geçerli sayar.
+
+    Kararlar test adına göre saklanır; yeni bir koşu aynı test için farklı bir selector
+    önerirse eski onay bu yeni öneriye taşınmamalı, insan yeniden bakmalı.
+    """
+    d = decisions.get(s["test"])
+    if d and d.get("oldSelector") == s.get("oldSelector") and d.get("newSelector") == s.get("newSelector"):
+        return d
+    return None
+
+
+def record_decision(decisions: dict, s: dict, decision: str):
+    decisions[s["test"]] = {
+        "decision": decision,
+        "oldSelector": s.get("oldSelector"),
+        "newSelector": s.get("newSelector"),
+        "at": datetime.now().isoformat(timespec="seconds"),
+    }
+    save_decisions(decisions)
 
 
 def save_decisions(decisions: dict):
@@ -81,8 +104,8 @@ with st.sidebar:
     st.header("Özet")
     healed = [s for s in suggestions if s.get("status") == "healed"]
     st.metric("AI önerisi", len(healed))
-    st.metric("Onaylanan", sum(1 for s in healed if decisions.get(s["test"], {}).get("decision") == "approved"))
-    st.metric("Reddedilen", sum(1 for s in healed if decisions.get(s["test"], {}).get("decision") == "rejected"))
+    st.metric("Onaylanan", sum(1 for s in healed if (decision_for(s, decisions) or {}).get("decision") == "approved"))
+    st.metric("Reddedilen", sum(1 for s in healed if (decision_for(s, decisions) or {}).get("decision") == "rejected"))
     st.divider()
     show_truth = st.toggle(
         "Değerlendirme sonucunu göster",
@@ -92,7 +115,8 @@ with st.sidebar:
 
 for s in suggestions:
     test = s["test"]
-    decision = decisions.get(test, {}).get("decision")
+    decision = (decision_for(s, decisions) or {}).get("decision")
+    stale = test in decisions and decision is None
     with st.container(border=True):
         left, right = st.columns([3, 1])
         with left:
@@ -113,18 +137,20 @@ for s in suggestions:
                 st.success("Onaylandı")
             elif decision == "rejected":
                 st.error("Reddedildi")
+            elif stale:
+                st.warning("Önceki karar farklı bir öneri içindi; bu öneriyi yeniden değerlendir.")
             c1, c2 = st.columns(2)
             if c1.button("Onayla", key=f"ok-{test}", use_container_width=True):
-                decisions[test] = {"decision": "approved", "at": datetime.now().isoformat(timespec="seconds")}
-                save_decisions(decisions)
+                record_decision(decisions, s, "approved")
                 st.rerun()
             if c2.button("Reddet", key=f"no-{test}", use_container_width=True):
-                decisions[test] = {"decision": "rejected", "at": datetime.now().isoformat(timespec="seconds")}
-                save_decisions(decisions)
+                record_decision(decisions, s, "rejected")
                 st.rerun()
 
 st.divider()
-approved = [s for s in suggestions if s.get("status") == "healed" and decisions.get(s["test"], {}).get("decision") == "approved"]
+approved = [
+    s for s in suggestions if s.get("status") == "healed" and (decision_for(s, decisions) or {}).get("decision") == "approved"
+]
 st.subheader(f"Onaylananları koda uygula ({len(approved)})")
 st.caption("Eski selector, test dosyasındaki satırında yenisiyle değiştirilir. Değişikliği git diff ile kontrol edebilirsin.")
 confirm = st.checkbox("Onayladığım değişikliklerin test dosyalarına yazılmasını istiyorum")
