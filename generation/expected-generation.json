@@ -11,5 +11,7 @@
   "TC-10": { "quality": "incomplete", "catchesProblemUserBug": true, "note": "problem_user: Z-A sorting does nothing. Caught only if the model assumes an order check (e.g. first item 'Test.allTheThings() T-Shirt (Red)')." },
   "TC-11": { "quality": "incomplete", "catchesProblemUserBug": false, "note": "Cancel on checkout step one returns to /cart.html for problem_user too." },
   "TC-12": { "quality": "incomplete", "catchesProblemUserBug": true, "note": "problem_user: About links to https://saucelabs.com/error/404. A loose toHaveURL(/saucelabs/) passes anyway." },
+  "MY-01": { "quality": "good", "catchesProblemUserBug": false, "note": "Add to cart for Backpack and Remove on the cart page both work for problem_user: cart empties, badge disappears, Checkout stays visible. (Remove on the inventory page is broken, so a test that removes there would fail.)" },
+  "MY-02": { "quality": "incomplete", "catchesProblemUserBug": false, "note": "Continue Shopping returns to /inventory.html with 'Products' and 6 items for problem_user too. A test that also asserts product images, sorting or details would fail for unrelated bugs." },
   "MY-03": { "quality": "good", "catchesProblemUserBug": true, "note": "problem_user: typing into Last Name writes into First Name; Last Name stays empty, 'Last Name is required', stays on checkout-step-one, so the overview totals are never reached. Add to cart works for Backpack and Bike Light." }
 }
