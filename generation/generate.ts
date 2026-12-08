@@ -81,26 +81,40 @@ const results = await mapLimit(cases, 3, async (c) => {
   }
   const durationMs = Date.now() - start;
   const code = extractTs(response);
-  const target = outFile(c.id);
-  if (code) fs.writeFileSync(target, code);
-  else if (fs.existsSync(target)) fs.rmSync(target); // don't leave a stale test from a previous run
-  // An earlier repair was based on the old code
-  fs.rmSync(path.join(REPAIRED_DIR, `${fileId(c.id)}.spec.ts`), { force: true });
+  // Only replace a test when new code came back; a failed call must not wipe a working test
+  if (code) {
+    fs.writeFileSync(outFile(c.id), code);
+    // An earlier repair was based on the old code
+    fs.rmSync(path.join(REPAIRED_DIR, `${fileId(c.id)}.spec.ts`), { force: true });
+  }
   writeJson(path.join(RAW_DIR, `${fileId(c.id)}.json`), { id: c.id, model, durationMs, prompt: user, response, error, extracted: !!code });
   console.log(`${c.id}  ${(durationMs / 1000).toFixed(1)}s  ${error ? `ERROR ${error.slice(0, 120)}` : code ? 'ok' : 'NO ```ts BLOCK'}`);
-  return { id: c.id, durationMs, ok: !!code };
+  return { id: c.id, durationMs, ok: !!code, error, kept: !code && fs.existsSync(outFile(c.id)) };
 });
 
 const total = Date.now() - t0;
-// Per case, merged across runs, so incremental generation still adds up in gen:evaluate
+// Per case, merged across runs, so incremental generation still adds up in gen:evaluate.
+// Only cases that got code count; a failed call says nothing about generation cost.
 const STATS = path.join(RESULTS_DIR, 'generate-stats.json');
 const prev = fs.existsSync(STATS) ? JSON.parse(fs.readFileSync(STATS, 'utf8')) : {};
 writeJson(STATS, {
   cases: {
     ...(prev.cases ?? {}),
-    ...Object.fromEntries(results.map((r) => [r.id, { model, durationMs: r.durationMs, extracted: r.ok }])),
+    ...Object.fromEntries(results.filter((r) => r.ok).map((r) => [r.id, { model, durationMs: r.durationMs, extracted: true }])),
   },
 });
 console.log(
   `\n${results.filter((r) => r.ok).length}/${results.length} files written to generation/generated/ in ${(total / 1000).toFixed(1)}s`,
 );
+
+const failed = results.filter((r) => !r.ok);
+if (failed.length) {
+  console.error(`\n✖ No test generated for ${failed.length} case(s):`);
+  for (const r of failed) {
+    const why = r.error ? `LLM call failed: ${r.error.split('\n')[0].slice(0, 200)}` : 'the response had no ```ts code block';
+    console.error(`  ${r.id}: ${why}${r.kept ? ' (previous test kept)' : ''}`);
+  }
+  console.error('  Raw responses: generation/results/raw/<ID>.json');
+  if (failed.some((r) => r.error && /\b(401|403)\b/.test(r.error))) console.error('  Check the API key in .env.');
+  process.exit(1);
+}

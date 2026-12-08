@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  DEFAULT_CASES_FILE,
   GEN_DIR,
   RESULTS_DIR,
   fileId,
@@ -42,8 +43,9 @@ const ICON: Record<Verdict, string> = {
 const VERDICTS = (Object.keys(ICON) as Verdict[]).filter((v) => v !== 'RUNS (NOT SCORED)');
 
 /** Rough cause of a failure with standard_user, from the error text. */
-function failureCause(r: RunResult | undefined): string {
-  if (!r || r.status === 'missing') return 'no test (code not generated)';
+function failureCause(r: RunResult | undefined, hasFile: boolean): string {
+  if (!hasFile) return 'no generated file';
+  if (!r || r.status === 'missing') return 'not run yet';
   const msg = r.error ?? '';
   const first = msg.split('\n').find((l) => l.trim()) ?? '';
   if (/SyntaxError|TransformError|is not defined|Cannot find module|ReferenceError|TypeError|Unexpected token/.test(first))
@@ -101,7 +103,12 @@ function evaluateAttempt(dir: string, resultsDir: string, ids: string[], exp: Re
       standard: s.status,
       problem: p.status,
       verdict: v,
-      ...(v === "DOESN'T RUN" ? { cause: failureCause(s), stdError: s.error?.split('\n').slice(0, 3).join(' ').slice(0, 300) } : {}),
+      ...(v === "DOESN'T RUN"
+        ? {
+            cause: failureCause(s, fs.existsSync(path.join(dir, `${fileId(id)}.spec.ts`))),
+            stdError: s.error?.split('\n').slice(0, 3).join(' ').slice(0, 300),
+          }
+        : {}),
       ...codeMetrics(path.join(dir, `${fileId(id)}.spec.ts`)),
     };
   }
@@ -234,9 +241,23 @@ if (unscored.length) {
 const notRunning = allIds.filter((id) => first[id].verdict === "DOESN'T RUN");
 if (notRunning.length) {
   md.push('', "## DOESN'T RUN with standard_user (first attempt)", '');
-  for (const id of notRunning)
-    md.push(`- **${id}** (${first[id].cause}): \`${(first[id].stdError ?? '').replace(/`/g, "'").slice(0, 200)}\``);
+  for (const id of notRunning) {
+    const err = (first[id].stdError ?? '').replace(/`/g, "'").slice(0, 200);
+    md.push(`- **${id}** (${first[id].cause})${err ? `: \`${err}\`` : ''}`);
+  }
 }
+
+// Actionable hints: missing files need gen, files without results need gen:run
+const fileArg = file === DEFAULT_CASES_FILE ? '' : ` --file ${path.relative(process.cwd(), file)}`;
+const noFile = allIds.filter((id) => first[id].cause === 'no generated file');
+const notRun = allIds.filter((id) => first[id].cause === 'not run yet');
+const hints: string[] = [];
+if (noFile.length)
+  hints.push(
+    `No generated file for ${noFile.join(', ')}. Run \`npm run gen --${fileArg}${noFile.length < allIds.length ? ' ' + noFile.join(' ') : ''}\` first, then \`npm run gen:run --${fileArg}\`.`,
+  );
+if (notRun.length) hints.push(`No run results for ${notRun.join(', ')}. Run \`npm run gen:run --${fileArg}\` first.`);
+if (hints.length) md.splice(4, 0, ...hints.flatMap((h) => [`> ⚠️ ${h}`, '']));
 const fc = ids.filter((id) => after[id].verdict === 'FALSE CONFIDENCE');
 if (fc.length) {
   md.push('', '## 🚨 False confidence: green for problem_user, bug missed', '');
@@ -263,4 +284,5 @@ if (gen.length) {
 const text = md.join('\n') + '\n';
 fs.writeFileSync(path.join(RESULTS_DIR, 'summary.md'), text);
 console.log(text);
+for (const h of hints) console.warn(`⚠ ${h.replace(/`/g, '')}`);
 console.log('→ generation/results/summary.json, summary.md');

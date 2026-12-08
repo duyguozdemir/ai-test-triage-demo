@@ -1,0 +1,7 @@
+{
+  // Editor-only: gives the generated tests Node + Playwright types in VS Code.
+  // The root tsconfig excludes this folder, so `npm run typecheck` still ignores model output.
+  "extends": "../../tsconfig.json",
+  "include": ["*.ts"],
+  "exclude": []
+}
