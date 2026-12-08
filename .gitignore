@@ -7,3 +7,7 @@ results/history/*
 !results/history/.gitkeep
 .env
 generation/results/
+.DS_Store
+__pycache__/
+# compiled output from .ts sources
+healing/**/*.js
