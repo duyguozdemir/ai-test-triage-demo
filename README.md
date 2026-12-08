@@ -219,7 +219,7 @@ Login, logout, the logged-out redirect, cart-page remove, checkout cancel, the e
 
 ### The test cases
 
-`generation/manual-cases.xlsx` (and the same content in `manual-cases.csv` for diffs) holds 12 cases in Turkish, written the way real spreadsheets look:
+`generation/manual-cases.xlsx` is the default input. It holds 12 demo cases in Turkish, written the way real spreadsheets look (`manual-cases.csv` has the same content, for diffs). To use your own cases, see [Bring your own test cases](#bring-your-own-test-cases).
 
 | Quality | Cases | Example |
 |---|---|---|
@@ -232,7 +232,7 @@ Some cases cover a confirmed `problem_user` bug, others cover features that work
 ### How it works
 
 ```
-manual-cases.xlsx ──► generate.ts ──► one LLM call per case ──► generated/<ID>.spec.ts
+cases.xlsx / .csv ──► generate.ts ──► one LLM call per case ──► generated/<ID>.spec.ts
                                                                        │
                           run.ts: SAUCE_USER=standard_user / problem_user
                                                                        ▼
@@ -276,13 +276,63 @@ An earlier run with the same cases produced different code: 2 tests didn't run (
 ### Run it
 
 ```bash
-npm run gen            # xlsx → generation/generated/*.spec.ts (12 LLM calls)
-npm run gen:run        # run them with standard_user and problem_user
+npm run gen            # xlsx → generation/generated/*.spec.ts (one LLM call per case that has no test yet)
+npm run gen:run        # run them with standard_user (and problem_user for scored cases)
 npm run gen:repair     # one repair attempt for tests that fail with standard_user, then run those
 npm run gen:evaluate   # → generation/results/summary.md + summary.json
 ```
 
-`npm run gen -- TC-03 TC-07` regenerates only the given cases. To change the cases, edit `generation/build-cases.ts` and run `npx tsx generation/build-cases.ts`; it rewrites both the xlsx and the csv. Add the new IDs to `expected-generation.json`.
+`npm run gen -- TC-03 TC-07` regenerates only the given cases; `--force` regenerates all of them. To change the cases, edit the spreadsheet.
+
+### Bring your own test cases
+
+Put your manual test cases in an `.xlsx` (first sheet) or `.csv` file. Row 1 is the header. Columns are matched **by name**, not position; case, spaces and Turkish characters don't matter, and column order is free:
+
+| Field | Accepted headers | Required |
+|---|---|---|
+| ID | `ID`, `Test ID`, `No` | yes |
+| Title | `Title`, `Başlık` | no |
+| Preconditions | `Preconditions`, `Ön koşul` | no |
+| Steps | `Steps`, `Adımlar` | yes |
+| Expected result | `Expected result`, `Beklenen sonuç` | no |
+
+Minimal example (CSV; `;` as delimiter works too, which is what Excel saves in Turkish locales):
+
+```csv
+Test ID,Title,Preconditions,Steps,Expected Result
+MY-01,Remove a product on the cart page,User is logged in. Sauce Labs Backpack is in the cart.,"1. Click the cart icon
+2. Click Remove next to Sauce Labs Backpack",The cart has no items and the cart icon shows no badge.
+```
+
+`generation/samples/my-cases.xlsx` is a two-case example with English headers.
+
+```bash
+npm run gen -- --file path/to/cases.xlsx              # generate tests for cases that don't have one yet
+npm run gen -- --file path/to/cases.xlsx TC-13 TC-14  # (re)generate exactly these cases
+npm run gen -- --file path/to/cases.xlsx --force      # regenerate every case
+npm run gen:run -- --file path/to/cases.xlsx
+npm run gen:repair -- --file path/to/cases.xlsx       # optional
+npm run gen:evaluate -- --file path/to/cases.xlsx
+```
+
+Without `--file`, `generation/manual-cases.xlsx` is used. Each case becomes `generation/generated/<ID>.spec.ts`, so IDs must be unique across the spreadsheets you use. `gen:run` and `gen:evaluate` only look at the cases in the given spreadsheet.
+
+- If `ID` or `Steps` can't be found, the command stops and prints the headers it did find.
+- Empty rows are skipped. Rows without an ID and repeated IDs are skipped with a warning (the first row with an ID wins).
+- The model gets only the case and the contract. Nothing from `expected-generation.json` is ever sent.
+
+**Scoring is optional.** `expected-generation.json` holds the ground truth for scoring (`quality`, `catchesProblemUserBug`, `note`). At startup, `gen` and `gen:evaluate` list the IDs that are in the spreadsheet but not in the json, and the other way around.
+
+- Cases **with** an entry run with both users and get a verdict, as described above.
+- Cases **without** one run with `standard_user` only and appear under **Not scored** in the summary: whether the test runs (or why not), the number of `expect(` calls, whether it uses shallow matchers only, and whether it contains `// ASSUMPTION` comments. They never count as failures.
+
+To score a case, add an entry with its ID:
+
+```json
+"MY-01": { "quality": "good", "catchesProblemUserBug": false, "note": "Cart-page remove works for problem_user too." }
+```
+
+**Seeding the demo spreadsheet.** `generation/build-cases.ts` (`npm run gen:seed`) writes the 12 demo cases into `manual-cases.xlsx` and `.csv` once. It refuses to overwrite either file unless you pass `--force`, so your edits to the spreadsheet are safe.
 
 Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
 

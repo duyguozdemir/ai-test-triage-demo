@@ -25,44 +25,187 @@ export interface Expectation {
   note: string;
 }
 
+export const DEFAULT_CASES_FILE = path.join(GEN_DIR, 'manual-cases.xlsx');
+
+/** CLI shared by gen / gen:run / gen:repair / gen:evaluate: [--file path] [--force] [ID ...] */
+export function parseArgs(argv = process.argv.slice(2)) {
+  let file = DEFAULT_CASES_FILE;
+  let force = false;
+  const ids: string[] = [];
+  const flags: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--file' || a === '-f') {
+      if (!argv[i + 1]) fail('--file needs a path');
+      file = path.resolve(argv[++i]);
+    } else if (a.startsWith('--file=')) file = path.resolve(a.slice('--file='.length));
+    else if (a === '--force') force = true;
+    else if (a.startsWith('-')) flags.push(a);
+    else ids.push(a);
+  }
+  return { file, force, ids, flags };
+}
+
+export function fail(msg: string): never {
+  console.error(`✖ ${msg}`);
+  process.exit(1);
+}
+
+/** Case ID -> file name stem. IDs come from a spreadsheet, so keep them path-safe. */
+export const fileId = (id: string) => id.replace(/[^A-Za-z0-9._-]+/g, '_');
+
+/** Header aliases, compared after normalize(). Turkish or English, any case. */
+const HEADERS: Record<keyof ManualCase, string[]> = {
+  id: ['id', 'testid', 'no', 'testno', 'testcaseid', 'caseid'],
+  title: ['title', 'baslik', 'testcase', 'testcasetitle'],
+  preconditions: ['preconditions', 'precondition', 'onkosul', 'onkosullar'],
+  steps: ['steps', 'adimlar', 'teststeps', 'testadimlari'],
+  expected: ['expectedresult', 'expectedresults', 'expected', 'beklenensonuc', 'beklenensonuclar'],
+};
+const REQUIRED: (keyof ManualCase)[] = ['id', 'steps'];
+const LABEL: Record<keyof ManualCase, string> = {
+  id: 'ID',
+  title: 'Title',
+  preconditions: 'Preconditions',
+  steps: 'Steps',
+  expected: 'Expected result',
+};
+
+/** "Ön Koşul" -> "onkosul", "Test ID" -> "testid". Handles İ/ı before lowercasing so "ID" doesn't become "ıd". */
+export const normalizeHeader = (h: string) =>
+  h
+    .replace(/İ/g, 'i')
+    .replace(/I/g, 'i')
+    .replace(/ı/g, 'i')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/g, '');
+
 const cellText = (v: ExcelJS.CellValue): string => {
   if (v == null) return '';
-  if (typeof v === 'object' && 'richText' in v) return v.richText.map((t) => t.text).join('');
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (typeof v === 'object') {
+    if ('richText' in v)
+      return v.richText
+        .map((t) => t.text)
+        .join('')
+        .trim();
+    if ('text' in v) return cellText(v.text as ExcelJS.CellValue); // hyperlink
+    if ('result' in v) return cellText(v.result as ExcelJS.CellValue); // formula
+    if ('error' in v) return '';
+  }
   return String(v).trim();
 };
 
-/** Reads generation/manual-cases.xlsx by header name, not column position. */
-export async function readCases(file = path.join(GEN_DIR, 'manual-cases.xlsx')): Promise<ManualCase[]> {
+/** RFC 4180-ish CSV: quoted fields, "" escapes, newlines inside quotes. Delimiter ; or , (Excel in tr-TR saves with ;). */
+export function parseCsv(text: string): string[][] {
+  text = text.replace(/^\uFEFF/, '');
+  const firstLine = text.split(/\r?\n/, 1)[0];
+  const delim = (firstLine.match(/;/g) ?? []).length > (firstLine.match(/,/g) ?? []).length ? ';' : ',';
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') ((cell += '"'), i++);
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"' && cell === '') quoted = true;
+    else if (ch === delim) (row.push(cell), (cell = ''));
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      (row.push(cell), rows.push(row), (row = []), (cell = ''));
+    } else cell += ch;
+  }
+  if (cell !== '' || row.length) (row.push(cell), rows.push(row));
+  return rows.map((r) => r.map((c) => c.trim()));
+}
+
+async function readTable(file: string): Promise<string[][]> {
+  if (!fs.existsSync(file)) fail(`Spreadsheet not found: ${path.relative(process.cwd(), file)}`);
+  const ext = path.extname(file).toLowerCase();
+  if (ext === '.csv') return parseCsv(fs.readFileSync(file, 'utf8'));
+  if (ext !== '.xlsx') fail(`Unsupported file type "${ext}". Use .xlsx or .csv`);
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.readFile(file);
   const ws = wb.worksheets[0];
-  const header = (ws.getRow(1).values as ExcelJS.CellValue[]).map(cellText);
-  const col = (name: string) => {
-    const i = header.indexOf(name);
-    if (i < 0) throw new Error(`Column "${name}" not found in ${file}`);
-    return i;
-  };
-  const cols = {
-    id: col('ID'),
-    title: col('Title'),
-    preconditions: col('Preconditions'),
-    steps: col('Steps'),
-    expected: col('Expected result'),
-  };
+  if (!ws) fail(`${file} has no worksheets`);
+  const rows: string[][] = [];
+  for (let n = 1; n <= ws.rowCount; n++) {
+    const r = ws.getRow(n);
+    const cells: string[] = [];
+    for (let c = 1; c <= Math.max(r.cellCount, ws.columnCount); c++) cells.push(cellText(r.getCell(c).value));
+    rows.push(cells);
+  }
+  return rows;
+}
+
+/**
+ * Reads the manual test cases from an .xlsx (first sheet) or .csv. Row 1 is the header;
+ * columns are matched by name (see HEADERS), not position. Empty rows are skipped,
+ * duplicate IDs keep the first row and print a warning.
+ */
+export async function readCases(file = DEFAULT_CASES_FILE): Promise<ManualCase[]> {
+  const rel = path.relative(process.cwd(), file);
+  const [header = [], ...body] = await readTable(file);
+  const norm = header.map(normalizeHeader);
+  const cols = {} as Record<keyof ManualCase, number>;
+  for (const key of Object.keys(HEADERS) as (keyof ManualCase)[]) cols[key] = norm.findIndex((h) => HEADERS[key].includes(h));
+  const missing = REQUIRED.filter((k) => cols[k] < 0);
+  if (missing.length) {
+    const found =
+      header
+        .filter(Boolean)
+        .map((h) => `"${h}"`)
+        .join(', ') || '(none)';
+    fail(
+      `${rel}: required column(s) not found: ${missing.map((k) => LABEL[k]).join(', ')}\n` +
+        `  Headers found in row 1: ${found}\n` +
+        `  Accepted: ID / Test ID / No, Title / Başlık, Preconditions / Ön koşul, Steps / Adımlar, Expected result / Beklenen sonuç`,
+    );
+  }
+  const absent = (Object.keys(cols) as (keyof ManualCase)[]).filter((k) => cols[k] < 0);
+  if (absent.length) console.warn(`⚠ ${rel}: no column for ${absent.map((k) => LABEL[k]).join(', ')}; sent to the model as (empty)`);
+
   const cases: ManualCase[] = [];
-  ws.eachRow((row, n) => {
-    if (n === 1) return;
-    const get = (i: number) => cellText(row.getCell(i).value);
-    if (!get(cols.id)) return;
-    cases.push({
-      id: get(cols.id),
-      title: get(cols.title),
-      preconditions: get(cols.preconditions),
-      steps: get(cols.steps),
-      expected: get(cols.expected),
-    });
+  const firstRow = new Map<string, number>();
+  body.forEach((cells, i) => {
+    const rowNo = i + 2;
+    const get = (k: keyof ManualCase) => (cols[k] < 0 ? '' : (cells[cols[k]] ?? '').trim());
+    const c: ManualCase = {
+      id: get('id'),
+      title: get('title'),
+      preconditions: get('preconditions'),
+      steps: get('steps'),
+      expected: get('expected'),
+    };
+    if (!Object.values(c).some(Boolean)) return; // empty row
+    if (!c.id) return console.warn(`⚠ ${rel} row ${rowNo}: no ID, skipped ("${(c.title || c.steps).slice(0, 50)}")`);
+    if (firstRow.has(c.id))
+      return console.warn(`⚠ ${rel} row ${rowNo}: duplicate ID ${c.id} (first seen in row ${firstRow.get(c.id)}), skipped`);
+    if (!c.steps) console.warn(`⚠ ${rel} row ${rowNo}: ${c.id} has no steps`);
+    firstRow.set(c.id, rowNo);
+    cases.push(c);
   });
+  const byFile = new Map<string, string>();
+  for (const c of cases) {
+    const f = fileId(c.id);
+    if (byFile.has(f)) fail(`${rel}: IDs "${byFile.get(f)}" and "${c.id}" map to the same file name ${f}.spec.ts`);
+    byFile.set(f, c.id);
+  }
+  if (!cases.length) fail(`${rel}: no test cases found`);
   return cases;
+}
+
+/** Positional ID arguments must exist in the spreadsheet. */
+export function selectCases(cases: ManualCase[], ids: string[]): ManualCase[] {
+  if (!ids.length) return cases;
+  const unknown = ids.filter((id) => !cases.some((c) => c.id === id));
+  if (unknown.length) fail(`Not in the spreadsheet: ${unknown.join(', ')}\n  IDs available: ${cases.map((c) => c.id).join(', ')}`);
+  return cases.filter((c) => ids.includes(c.id));
 }
 
 export type Status = 'passed' | 'failed' | 'timedOut' | 'interrupted' | 'skipped' | 'missing';
@@ -72,12 +215,12 @@ export interface RunResult {
 }
 export const stripAnsi = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '');
 
-/** Case ID -> outcome, read from a Playwright JSON report. Maps by file name (<ID>.spec.ts). */
+/** fileId(case ID) -> outcome, read from a Playwright JSON report. Maps by file name (<fileId>.spec.ts). */
 export function readRun(file: string): Map<string, RunResult> {
   const out = new Map<string, RunResult>();
   if (!fs.existsSync(file)) return out;
   const report = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const idOf = (f: string) => path.basename(f).replace(/\.spec\.ts$/, '');
+  const idOf = (f: string) => path.basename(f).replace(/\.spec\.ts$/, ''); // = fileId(case ID)
   // File-level errors (syntax error, bad import): no tests are reported for that file
   for (const e of report.errors ?? []) {
     const f = e.location?.file;
@@ -102,8 +245,24 @@ export function readRun(file: string): Map<string, RunResult> {
   return out;
 }
 
+export const EXPECTATIONS_FILE = path.join(GEN_DIR, 'expected-generation.json');
+
+/** Optional ground truth. Missing file = nothing is scored. Never sent to the model. */
 export function readExpectations(): Record<string, Expectation> {
-  return JSON.parse(fs.readFileSync(path.join(GEN_DIR, 'expected-generation.json'), 'utf8'));
+  if (!fs.existsSync(EXPECTATIONS_FILE)) return {};
+  return JSON.parse(fs.readFileSync(EXPECTATIONS_FILE, 'utf8'));
+}
+
+/** Prints which spreadsheet IDs are scored and which expected-generation.json entries have no case. */
+export function reportCoverage(cases: ManualCase[], exp: Record<string, Expectation>) {
+  const inSheet = cases.map((c) => c.id);
+  const notInJson = inSheet.filter((id) => !exp[id]);
+  const notInSheet = Object.keys(exp).filter((id) => !inSheet.includes(id));
+  console.log(
+    `${inSheet.length} case(s) in the spreadsheet, ${inSheet.length - notInJson.length} with an entry in expected-generation.json`,
+  );
+  if (notInJson.length) console.log(`  In the spreadsheet, not in expected-generation.json (not scored): ${notInJson.join(', ')}`);
+  if (notInSheet.length) console.log(`  In expected-generation.json, not in the spreadsheet (ignored): ${notInSheet.join(', ')}`);
 }
 
 /** The contract the model gets. Deliberately no HTML and no selector list. */
