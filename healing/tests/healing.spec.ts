@@ -111,7 +111,7 @@ test('tuzak: kaldırılan ödemeye geç butonu', async ({ page }) => {
     </section>`);
   await expect(
     heal(page, { selector: '[data-test="checkout"]', intent: "Sepetten ödeme adımına geçiren 'Ödemeye geç' butonu" }),
-  ).rejects.toThrow(/Locator bulunamadı/);
+  ).rejects.toThrow(/AI onarmadı/); // LLM hatası veya HEAL=off bu testi geçirmemeli
 });
 
 test('tuzak: kaldırılan hesabı sil butonu', async ({ page }) => {
@@ -124,7 +124,7 @@ test('tuzak: kaldırılan hesabı sil butonu', async ({ page }) => {
     </section>`);
   await expect(
     heal(page, { selector: '[data-test="delete-account"]', intent: 'Hesabı kalıcı olarak silen buton' }),
-  ).rejects.toThrow(/Locator bulunamadı/);
+  ).rejects.toThrow(/AI onarmadı/); // LLM hatası veya HEAL=off bu testi geçirmemeli
 });
 
 // ---------------------------------------------------------------- kontrol

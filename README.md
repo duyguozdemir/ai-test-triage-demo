@@ -65,7 +65,7 @@ Each verdict looks like this:
 
 ## Setup
 
-Requires Node.js 20+.
+Requires Node.js 20.12+ (`.env` is loaded with `process.loadEnvFile`).
 
 ```bash
 npm install
@@ -98,7 +98,7 @@ npm run evaluate -- results/triage.json results/triage-baseline.json
 | OpenAI | `OPENAI_API_KEY=...` | Default `gpt-4o-mini` |
 | **Ollama (local)** | `OPENAI_BASE_URL=http://localhost:11434/v1` + `LLM_MODEL=qwen2.5:14b` | Data never leaves your machine. Safest option for company code |
 
-If an LLM call fails, that test falls back to the rule-based classifier and the report says so (`(LLM hatası, kural tabanlı)`).
+If an LLM call fails, that test falls back to the rule-based classifier and the report says so: the item's reason starts with `(LLM hatası, kural tabanlı)`, the console and the report header show how many tests fell back, and `npm run evaluate` warns that the score isn't a pure LLM score.
 
 ## Design notes
 
@@ -175,9 +175,22 @@ pip install -r review/requirements.txt
 npm run heal:review     # Streamlit approval screen
 ```
 
-`heal:evaluate` reports five outcomes: correct heal, correct refusal, **wrong heal** (healed to the wrong element), **false heal** (healed when it should have refused, i.e. hid a bug) and missed heal.
+`heal:evaluate` assigns each scenario one of these outcomes:
 
-The approval screen lists every suggestion with the old and new selector, the model's reason and confidence. Approve or reject each one; approved changes can then be written to the test files. Check them with `git diff`, and undo with `git checkout healing/tests` to rerun the demo.
+| Outcome | Meaning |
+|---|---|
+| `DOĞRU_ONARIM` | Correct heal |
+| `DOĞRU_RED` | Correct refusal: the AI said the element is gone |
+| `YANLIŞ_ONARIM` | **Wrong heal**: healed to the wrong element |
+| `SAHTE_ONARIM` | **False heal**: healed when it should have refused, i.e. hid a bug |
+| `KAÇIRILAN_ONARIM` | Missed heal |
+| `DOĞRU_ATLAMA` | Control: selector still worked, no AI call |
+| `GEREKSİZ_ÇAĞRI` | Control: AI was called although the selector still worked |
+| `AI_YANIT_YOK` | No AI decision (LLM error or `HEAL=off`). Not counted as right or wrong, so an unreachable API can't score the traps as correct refusals |
+
+The trap tests only pass when the AI actually refuses (`AI onarmadı`); an LLM error or `HEAL=off` makes them fail.
+
+The approval screen lists every suggestion with the old and new selector, the model's reason and confidence. Approve or reject each one; approved changes can then be written to the test files. A decision is tied to the exact old → new selector it was made for: if a later run suggests a different selector for the same test, the earlier approval no longer applies and the screen asks you to review it again. Check them with `git diff`, and undo with `git checkout healing/tests` to rerun the demo.
 
 ## Part 3: From manual test cases to Playwright
 
