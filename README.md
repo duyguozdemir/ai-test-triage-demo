@@ -1,6 +1,6 @@
 # AI-Assisted Test Automation with Playwright 🤖
 
-Demo project for a Medium series on using LLMs in a Playwright + TypeScript test suite. Each part is a separate module in this repo:
+Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using LLMs in a Playwright + TypeScript test suite. Each part is a separate module in this repo:
 
 | Part | Module | Topic |
 |---|---|---|
