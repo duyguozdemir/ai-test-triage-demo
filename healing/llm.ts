@@ -18,7 +18,8 @@ export function llmConfigured(): 'anthropic' | 'openai' | null {
   return null;
 }
 
-export async function callLLM(system: string, user: string): Promise<string> {
+/** maxTokens: Anthropic max_tokens (default 500 for healing; generation passes a larger value). */
+export async function callLLM(system: string, user: string, maxTokens = 500): Promise<string> {
   const provider = llmConfigured();
   if (!provider) throw new Error('LLM ayarlı değil (.env: ANTHROPIC_API_KEY veya OPENAI_API_KEY / OPENAI_BASE_URL)');
 
@@ -33,8 +34,8 @@ export async function callLLM(system: string, user: string): Promise<string> {
       },
       body: JSON.stringify({
         model: process.env.LLM_MODEL ?? 'claude-sonnet-5-5',
-        max_tokens: 500,
-        temperature: 0,
+        max_tokens: maxTokens,
+        // Current Claude models reject `temperature` (400), so it is not sent
         system,
         messages: [{ role: 'user', content: user }],
       }),

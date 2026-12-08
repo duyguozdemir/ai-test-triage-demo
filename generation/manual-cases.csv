@@ -1,0 +1,29 @@
+ID,Title,Preconditions,Steps,Expected result
+TC-01,Geçerli kullanıcı ile başarılı giriş,Kullanıcı giriş sayfasında. Kullanıcı hesabı aktif.,"1. Kullanıcı adı alanına geçerli kullanıcı adını gir
+2. Şifre alanına geçerli şifreyi gir
+3. ""Login"" butonuna tıkla","Kullanıcı ürün listesi sayfasına (/inventory.html) yönlendirilir. Sayfa başlığında ""Products"" yazar ve listede 6 ürün görüntülenir."
+TC-02,Ürünleri fiyata göre artan sıralama,Kullanıcı giriş yapmış ve ürün listesi sayfasında.,"1. Sağ üstteki sıralama menüsünü aç
+2. ""Price (low to high)"" seçeneğini seç","Ürünler fiyata göre küçükten büyüğe sıralanır. İlk ürün ""Sauce Labs Onesie"" ($7.99), son ürün ""Sauce Labs Fleece Jacket"" ($49.99) olur. Her ürünün fiyatı bir öncekinden küçük olmaz."
+TC-03,Checkout bilgi formunun doldurulması,"Kullanıcı giriş yapmış. Sepette ""Sauce Labs Backpack"" ürünü var.","1. Sepet ikonuna tıkla
+2. ""Checkout"" butonuna tıkla
+3. First Name: ""Ayşe"" gir
+4. Last Name: ""Yılmaz"" gir
+5. Postal Code: ""34000"" gir
+6. ""Continue"" butonuna tıkla","Girilen değerler ilgili alanlarda görünür (Last Name alanında ""Yılmaz""). Hata mesajı çıkmaz, kullanıcı ""Checkout: Overview"" sayfasına (/checkout-step-two.html) geçer ve ""Sauce Labs Backpack"" özet listesinde yer alır."
+TC-04,Çıkış yapma ve oturum kontrolü,Kullanıcı giriş yapmış ve ürün listesi sayfasında.,"1. Sol üstteki menü (hamburger) ikonuna tıkla
+2. ""Logout"" seçeneğine tıkla
+3. Tarayıcıda doğrudan /inventory.html adresine git","Adım 2 sonrası giriş sayfası açılır, ""Login"" butonu görünür. Adım 3 sonrası ürün listesi açılmaz; ""Epic sadface: You can only access '/inventory.html' when you are logged in."" hata mesajı görüntülenir."
+TC-05,Birden fazla ürünü sepete ekleme,Kullanıcı giriş yapmış ve ürün listesi sayfasında. Sepet boş.,"1. ""Sauce Labs Bolt T-Shirt"" ürününün ""Add to cart"" butonuna tıkla
+2. ""Sauce Labs Fleece Jacket"" ürününün ""Add to cart"" butonuna tıkla
+3. Sepet ikonuna tıkla","Adım 1 ve 2 sonrası tıklanan butonların yazısı ""Remove"" olur. Sepet ikonundaki rozet ""2"" gösterir. Sepet sayfasında ""Sauce Labs Bolt T-Shirt"" ve ""Sauce Labs Fleece Jacket"" listelenir."
+TC-06,Sepete ürün ekleme,Login olunmuş olmalı.,"Ürünler sepete eklenir, sepet kontrol edilir.",Sepet doğru görünür.
+TC-07,Ürün detay sayfası,Login olunmuş olmalı.,Listeden bir ürünün adına tıklanır.,"Ürünün detay sayfası açılır, bilgiler doğru gösterilir."
+TC-08,Ürün görselleri,Ürün listesi açık.,Ürün listesindeki görseller kontrol edilir.,Görseller düzgün görünmeli.
+TC-09,Sepetten ürün çıkarma,Sepette ürün olmalı.,"Sepet sayfasına gidilir, ürün ""Remove"" ile kaldırılır.",Sepet güncellenir.
+TC-10,Ürünleri isme göre Z-A sıralama,Kullanıcı giriş yapmış ve ürün listesi sayfasında.,"1. Sıralama menüsünü aç
+2. ""Name (Z to A)"" seçeneğini seç",
+TC-11,Checkout iptali,Kullanıcı giriş yapmış. Sepette en az bir ürün var.,"1. Sepet ikonuna tıkla
+2. ""Checkout"" butonuna tıkla
+3. Bilgi formunda ""Cancel"" butonuna tıkla",
+TC-12,"Menüden ""About"" sayfasına gitme",Kullanıcı giriş yapmış ve ürün listesi sayfasında.,"1. Sol üstteki menü ikonuna tıkla
+2. ""About"" seçeneğine tıkla",

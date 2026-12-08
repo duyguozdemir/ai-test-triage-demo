@@ -1,4 +1,16 @@
-# AI Test Triage Demo 🔎
+# AI-Assisted Test Automation with Playwright 🤖
+
+Demo project for a Medium series on using LLMs in a Playwright + TypeScript test suite. Each part is a separate module in this repo:
+
+| Part | Module | Topic |
+|---|---|---|
+| 1 | `triage/` | [Failure triage](#part-1-failure-triage): why did each failing test fail? |
+| 2 | `healing/` | [Self-healing locators](#part-2-self-healing-locators) with a human approval screen |
+| 3 | `generation/` | [From manual test cases to Playwright](#part-3-from-manual-test-cases-to-playwright): the tests passed, but did they catch the bugs? |
+
+Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
+
+## Part 1: Failure triage
 
 A small demo that asks an LLM to **classify why each failing test failed** in a nightly regression run:
 
@@ -93,7 +105,7 @@ If an LLM call fails, that test falls back to the rule-based classifier and the 
 - **No answer leakage:** The demo tests contain comments like `// ❌ TEST_BUG`. Comments are stripped before the code is sent to the model; otherwise the evaluation would be meaningless. Playwright's `error-context.md` also contains the commented test source, so only its page-snapshot section is ever used.
 - **Fixed categories + JSON output:** An enum and a confidence score instead of free text make the result measurable and easy to wire into automation.
 - **Run history:** "Failed 6 of the last 10 runs" is the strongest signal for telling flaky tests apart from consistently failing ones.
-- **Page snapshot:** `tests/fixtures.ts` attaches the page's accessibility tree (falling back to `innerText`) when a test fails. Without it, nothing can tell that the checkout user is locked out: the error message only says the URL didn't change.
+- **Page snapshot:** `tests/fixtures.ts` attaches the page's visible text (`innerText`) and input values (passwords masked) when a test fails; if that fails it attaches `page-snapshot-error` with the reason. Without it, nothing can tell that the checkout user is locked out: the error message only says the URL didn't change.
 - **Masking:** see `triage/mask.ts`. Add project-specific values with `MASK_VALUES`.
 - **Flaky tests** don't fail every run. Evaluation only covers tests that failed in the latest run.
 
@@ -166,6 +178,100 @@ npm run heal:review     # Streamlit approval screen
 `heal:evaluate` reports five outcomes: correct heal, correct refusal, **wrong heal** (healed to the wrong element), **false heal** (healed when it should have refused, i.e. hid a bug) and missed heal.
 
 The approval screen lists every suggestion with the old and new selector, the model's reason and confidence. Approve or reject each one; approved changes can then be written to the test files. Check them with `git diff`, and undo with `git checkout healing/tests` to rerun the demo.
+
+## Part 3: From manual test cases to Playwright
+
+A QA team's spreadsheet of manual test cases goes in, one Playwright test per case comes out. The generated tests usually pass. The real question is whether they **catch bugs**.
+
+To measure that, every generated test runs twice against saucedemo:
+
+- `standard_user`: the app works. A test that fails here doesn't even run.
+- `problem_user`: some features are broken on purpose. A test for one of those features should fail here.
+
+### Confirmed `problem_user` bugs
+
+These were not taken from documentation. `generation/verify-app.ts` performs the same actions with both users and prints what differs (`npx tsx generation/verify-app.ts`):
+
+| Feature | `problem_user` behavior |
+|---|---|
+| Sorting | Z→A, price low→high and high→low do nothing; the list stays A→Z |
+| Product images | All 6 products show the same image |
+| Add to cart (inventory) | Does nothing for Bolt T-Shirt, Fleece Jacket and Test.allTheThings() T-Shirt; works for the other 3 |
+| Remove (inventory page) | Does nothing for any product (Remove on the cart page works) |
+| Product detail | Clicking a product opens a different one (Backpack → Fleece Jacket, Fleece Jacket → "ITEM NOT FOUND") |
+| Checkout form | Typing into Last Name writes into First Name; Last Name stays empty → "Last Name is required" |
+| Menu → About | Links to `saucelabs.com/error/404` |
+
+Login, logout, the logged-out redirect, cart-page remove, checkout cancel, the empty-form error and "Reset App State" behave the same for both users.
+
+### The test cases
+
+`generation/manual-cases.xlsx` (and the same content in `manual-cases.csv` for diffs) holds 12 cases in Turkish, written the way real spreadsheets look:
+
+| Quality | Cases | Example |
+|---|---|---|
+| good | 5 | Clear steps and a measurable expected result (exact products, badge count, URL) |
+| vague | 4 | *"Ürünler sepete eklenir, sepet kontrol edilir."* → *"Sepet doğru görünür."* |
+| incomplete | 3 | Expected result column left empty |
+
+Some cases cover a confirmed `problem_user` bug, others cover features that work for both users. The quality labels and the expected outcome per case are in `generation/expected-generation.json`, which is **never sent to the model**.
+
+### How it works
+
+```
+manual-cases.xlsx ──► generate.ts ──► one LLM call per case ──► generated/<ID>.spec.ts
+                                                                       │
+                          run.ts: SAUCE_USER=standard_user / problem_user
+                                                                       ▼
+          results/run-standard.json + run-problem.json ──► evaluate.ts ──► summary.md
+                                                                       ▲
+           repair.ts: tests that fail with standard_user + their error ┘ (one LLM call each)
+```
+
+The model only gets the case and a short contract: import `test`/`expect` from `@playwright/test`, read the user from `SAUCE_USER`, start the test name with the case ID, write assertions that actually check the expected result, no `waitForTimeout`, and mark guessed expectations with `// ASSUMPTION:`. **No page HTML and no selector list**, just like a person automating from the spreadsheet.
+
+### Verdicts
+
+| standard_user | problem_user | Case covers a bug? | Verdict |
+|---|---|---|---|
+| fail | – | – | ❌ DOESN'T RUN (cause: locator not found / ambiguous, assertion, timeout, compile error) |
+| pass | fail | yes | ✅ CAUGHT THE BUG |
+| pass | pass | yes | 🚨 FALSE CONFIDENCE |
+| pass | pass | no | ✅ CORRECT |
+| pass | fail | no | ⚠️ UNEXPECTED |
+
+For every test, `evaluate.ts` also counts `expect(` calls and reports whether the test only uses shallow matchers (`toBeVisible`, `toHaveURL`, ...) and whether it contains an `// ASSUMPTION` comment.
+
+### Results
+
+Model `claude-sonnet-5-5`, 12 cases. The committed tests in `generation/generated/` are from this run:
+
+| Quality | Cases | ❌ DOESN'T RUN | ✅ CAUGHT | 🚨 FALSE CONFIDENCE | ✅ CORRECT | ⚠️ UNEXPECTED |
+|---|---|---|---|---|---|---|
+| good | 5 | 0 | 3 | 0 | 2 | 0 |
+| vague | 4 | 0 | 2 | 1 | 0 | 1 |
+| incomplete | 3 | 0 | 1 | 1 | 1 | 0 |
+| **all** | 12 | 0 | 6 | 2 | 3 | 1 |
+
+An earlier run with the same cases produced different code: 2 tests didn't run (an ambiguous `getByRole('button')` and a race on the cart page). One repair attempt fixed both, ending at 6 caught, 2 false confidence, 4 correct.
+
+- **Good cases were never fooled.** When the expected result named the exact products, values and URL, every bug was caught.
+- **False confidence came from vague and incomplete cases, not from lazy tests.** For *"Ürünler sepete eklenir"* the model wrote 9 assertions (badge count, button state, cart contents, quantities, prices), but it picked Backpack and Bike Light, two of the three products that still work. For the empty About case it assumed "goes to saucelabs.com", and `saucelabs.com/error/404` matches that.
+- **A flaky generated test looks like a found bug.** The cart test checked the item name right after the URL changed, while the inventory list was still in the DOM. It passed with `standard_user`, then failed with `problem_user` for that reason alone, so it was scored ⚠️ UNEXPECTED. With `--repeat-each=5` it failed every time. Only reading the error tells the two apart.
+- **No temperature control.** Current Claude models reject `temperature`, so two runs of the same spreadsheet produce different tests and different scores. Treat one run as a sample, not a measurement.
+
+### Run it
+
+```bash
+npm run gen            # xlsx → generation/generated/*.spec.ts (12 LLM calls)
+npm run gen:run        # run them with standard_user and problem_user
+npm run gen:repair     # one repair attempt for tests that fail with standard_user, then run those
+npm run gen:evaluate   # → generation/results/summary.md + summary.json
+```
+
+`npm run gen -- TC-03 TC-07` regenerates only the given cases. To change the cases, edit `generation/build-cases.ts` and run `npx tsx generation/build-cases.ts`; it rewrites both the xlsx and the csv. Add the new IDs to `expected-generation.json`.
+
+Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
 
 ## Note
 

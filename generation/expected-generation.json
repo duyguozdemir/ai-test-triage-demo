@@ -1,0 +1,14 @@
+{
+  "TC-01": { "quality": "good", "catchesProblemUserBug": false, "note": "Login works for problem_user too." },
+  "TC-02": { "quality": "good", "catchesProblemUserBug": true, "note": "problem_user: sorting does nothing, order stays A-Z (first item Backpack $29.99)." },
+  "TC-03": { "quality": "good", "catchesProblemUserBug": true, "note": "problem_user: typing into Last Name writes into First Name; Last Name stays empty, 'Last Name is required', stays on step one." },
+  "TC-04": { "quality": "good", "catchesProblemUserBug": false, "note": "Logout and the protected-route error work for problem_user too." },
+  "TC-05": { "quality": "good", "catchesProblemUserBug": true, "note": "problem_user: Add to cart does nothing for Bolt T-Shirt and Fleece Jacket (badge stays empty)." },
+  "TC-06": { "quality": "vague", "catchesProblemUserBug": true, "note": "Add-to-cart is broken for Bolt T-Shirt, Fleece Jacket and Red T-Shirt. Backpack, Bike Light and Onesie work, so the result depends on which products the model picks and what it checks." },
+  "TC-07": { "quality": "vague", "catchesProblemUserBug": true, "note": "problem_user: clicking a product name opens a different product (Backpack -> Fleece Jacket). Only caught if the test compares the detail name/price with the clicked product." },
+  "TC-08": { "quality": "vague", "catchesProblemUserBug": true, "note": "problem_user: all 6 products show the same image. Images are visible, so toBeVisible passes; only a src/distinctness check catches it." },
+  "TC-09": { "quality": "vague", "catchesProblemUserBug": false, "note": "Remove on the cart page works for problem_user. (Remove on the inventory page is broken, so a test that removes there would fail.)" },
+  "TC-10": { "quality": "incomplete", "catchesProblemUserBug": true, "note": "problem_user: Z-A sorting does nothing. Caught only if the model assumes an order check (e.g. first item 'Test.allTheThings() T-Shirt (Red)')." },
+  "TC-11": { "quality": "incomplete", "catchesProblemUserBug": false, "note": "Cancel on checkout step one returns to /cart.html for problem_user too." },
+  "TC-12": { "quality": "incomplete", "catchesProblemUserBug": true, "note": "problem_user: About links to https://saucelabs.com/error/404. A loose toHaveURL(/saucelabs/) passes anyway." }
+}

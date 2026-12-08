@@ -14,11 +14,16 @@
     "heal": "playwright test -c playwright.healing.config.ts || true",
     "heal:off": "HEAL=off RUN_OUTPUT=results/healing/report-off.json playwright test -c playwright.healing.config.ts || true",
     "heal:evaluate": "tsx healing/evaluate.ts",
-    "heal:review": "streamlit run review/app.py"
+    "heal:review": "streamlit run review/app.py",
+    "gen": "tsx generation/generate.ts",
+    "gen:run": "tsx generation/run.ts || true",
+    "gen:repair": "tsx generation/repair.ts && (tsx generation/run.ts --repaired-only || true)",
+    "gen:evaluate": "tsx generation/evaluate.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
     "@types/node": "^22.0.0",
+    "exceljs": "^4.4.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
   }
