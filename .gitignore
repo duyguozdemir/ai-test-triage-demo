@@ -6,3 +6,4 @@ results/*
 results/history/*
 !results/history/.gitkeep
 .env
+generation/results/

@@ -1,0 +1,186 @@
+/**
+ * Part 3 evaluation: did the generated tests run, and did they catch the problem_user bugs?
+ * Run: npm run gen:evaluate
+ *
+ * Inputs:
+ *   generation/results/run-standard.json, run-problem.json             first attempt
+ *   generation/results/repaired/run-standard.json, run-problem.json    after 1 repair (optional)
+ *   generation/expected-generation.json                                  ground truth
+ * Output: generation/results/summary.json + summary.md
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { GEN_DIR, RESULTS_DIR, readExpectations, readRun, writeJson, type Expectation, type RunResult, type Status } from './lib';
+
+type Verdict = "DOESN'T RUN" | 'CAUGHT THE BUG' | 'FALSE CONFIDENCE' | 'CORRECT' | 'UNEXPECTED';
+const ICON: Record<Verdict, string> = {
+  "DOESN'T RUN": '❌',
+  'CAUGHT THE BUG': '✅',
+  'FALSE CONFIDENCE': '🚨',
+  CORRECT: '✅',
+  UNEXPECTED: '⚠️',
+};
+const VERDICTS = Object.keys(ICON) as Verdict[];
+
+/** Rough cause of a failure with standard_user, from the error text. */
+function failureCause(r: RunResult | undefined): string {
+  if (!r || r.status === 'missing') return 'no test (code not generated)';
+  const msg = r.error ?? '';
+  const first = msg.split('\n').find((l) => l.trim()) ?? '';
+  if (/SyntaxError|TransformError|is not defined|Cannot find module|ReferenceError|TypeError|Unexpected token/.test(first))
+    return 'compile error';
+  if (r.status === 'timedOut' || /Test timeout/.test(first)) return 'timeout';
+  if (/strict mode violation/.test(msg)) return 'locator ambiguous';
+  if (/^(Error: )?(locator|page)\.\w+: Timeout/.test(first) || /element\(s\) not found/.test(msg)) return 'locator not found';
+  if (/expect\(/.test(first)) return 'assertion';
+  return first.slice(0, 60) || r.status;
+}
+
+function verdict(std: RunResult | undefined, prob: RunResult | undefined, exp: Expectation): Verdict {
+  if (std?.status !== 'passed') return "DOESN'T RUN";
+  const probFailed = prob?.status !== 'passed';
+  if (exp.catchesProblemUserBug) return probFailed ? 'CAUGHT THE BUG' : 'FALSE CONFIDENCE';
+  return probFailed ? 'UNEXPECTED' : 'CORRECT';
+}
+
+const SHALLOW = new Set(['toBeVisible', 'toHaveURL', 'toBeHidden', 'toBeAttached', 'toHaveTitle']);
+function codeMetrics(file: string) {
+  if (!fs.existsSync(file)) return { expects: 0, matchers: [] as string[], shallowOnly: false, assumption: false };
+  const code = fs.readFileSync(file, 'utf8');
+  const expects = (code.match(/\bexpect(?:\.soft|\.poll)?\(/g) ?? []).length;
+  const matchers = [...code.matchAll(/\.(?:not\.)?(to[A-Z]\w*)\(/g)].map((m) => m[1]);
+  return {
+    expects,
+    matchers: [...new Set(matchers)],
+    shallowOnly: matchers.length > 0 && matchers.every((m) => SHALLOW.has(m)),
+    assumption: /\/\/\s*ASSUMPTION/.test(code),
+  };
+}
+
+interface Attempt {
+  standard: Status;
+  problem: Status;
+  verdict: Verdict;
+  cause?: string;
+  stdError?: string;
+  expects: number;
+  matchers: string[];
+  shallowOnly: boolean;
+  assumption: boolean;
+}
+
+function evaluateAttempt(dir: string, resultsDir: string, ids: string[], exp: Record<string, Expectation>) {
+  const std = readRun(path.join(resultsDir, 'run-standard.json'));
+  const prob = readRun(path.join(resultsDir, 'run-problem.json'));
+  const out: Record<string, Attempt> = {};
+  for (const id of ids) {
+    const s = std.get(id) ?? { status: 'missing' as const };
+    const p = prob.get(id) ?? { status: 'missing' as const };
+    const v = verdict(s, p, exp[id]);
+    out[id] = {
+      standard: s.status,
+      problem: p.status,
+      verdict: v,
+      ...(v === "DOESN'T RUN" ? { cause: failureCause(s), stdError: s.error?.split('\n').slice(0, 3).join(' ').slice(0, 300) } : {}),
+      ...codeMetrics(path.join(dir, `${id}.spec.ts`)),
+    };
+  }
+  return out;
+}
+
+const exp = readExpectations();
+const ids = Object.keys(exp).sort();
+const first = evaluateAttempt(path.join(GEN_DIR, 'generated'), RESULTS_DIR, ids, exp);
+
+// After 1 repair: repaired tests replace their first attempt; the rest carry over
+const repairedDir = path.join(GEN_DIR, 'generated-repaired');
+const repairedResults = path.join(RESULTS_DIR, 'repaired');
+const hasRepair = fs.existsSync(path.join(repairedResults, 'run-standard.json'));
+let after = first;
+let repairedIds: string[] = [];
+if (hasRepair) {
+  repairedIds = ids.filter((id) => fs.existsSync(path.join(repairedDir, `${id}.spec.ts`)));
+  const rep = evaluateAttempt(repairedDir, repairedResults, repairedIds, exp);
+  after = { ...first, ...rep };
+}
+
+const tally = (a: Record<string, Attempt>, filter: (id: string) => boolean) => {
+  const t = Object.fromEntries(VERDICTS.map((v) => [v, 0])) as Record<Verdict, number>;
+  for (const id of ids) if (filter(id)) t[a[id].verdict]++;
+  return t;
+};
+const qualities = ['good', 'vague', 'incomplete'] as const;
+const byQuality = Object.fromEntries(
+  [...qualities, 'all'].map((q) => {
+    const f = (id: string) => q === 'all' || exp[id].quality === q;
+    return [q, { cases: ids.filter(f).length, firstAttempt: tally(first, f), afterRepair: tally(after, f) }];
+  }),
+);
+
+const readStats = (f: string) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+const llm = {
+  generate: readStats(path.join(RESULTS_DIR, 'generate-stats.json')),
+  repair: readStats(path.join(RESULTS_DIR, 'repair-stats.json')),
+};
+
+writeJson(path.join(RESULTS_DIR, 'summary.json'), { byQuality, cases: ids.map((id) => ({ id, ...exp[id], firstAttempt: first[id], afterRepair: hasRepair && repairedIds.includes(id) ? after[id] : undefined })), repairedIds, llm });
+
+// ---- Markdown ----
+const fmtV = (a: Attempt) => `${ICON[a.verdict]} ${a.verdict}${a.cause ? ` (${a.cause})` : ''}`;
+const md: string[] = [];
+md.push('# Part 3: generated tests evaluation', '');
+md.push('## Summary by case quality', '');
+md.push(`| Quality | Cases | ${VERDICTS.map((v) => `${ICON[v]} ${v}`).join(' | ')} |`);
+md.push(`|---|---|${VERDICTS.map(() => '---').join('|')}|`);
+for (const q of [...qualities, 'all']) {
+  const b = byQuality[q];
+  const cell = (v: Verdict) => {
+    const a = b.firstAttempt[v];
+    const r = b.afterRepair[v];
+    return hasRepair && a !== r ? `${a} → **${r}**` : `${a}`;
+  };
+  md.push(`| ${q === 'all' ? '**all**' : q} | ${b.cases} | ${VERDICTS.map(cell).join(' | ')} |`);
+}
+if (hasRepair) md.push('', '_Cells show "first attempt → after 1 repair" where they differ._');
+
+// Repaired because it failed in the run repair.ts saw, but passes in the latest first-attempt run
+const flaky = (llm.repair?.repaired ?? []).filter((id: string) => first[id]?.standard === 'passed');
+if (flaky.length)
+  md.push('', `_⚠️ Flaky: ${flaky.join(', ')} failed with standard_user when repair.ts ran but passed in the latest first-attempt run._`);
+
+md.push('', '## Per case', '');
+md.push(`| ID | Quality | Should catch bug | First attempt | ${hasRepair ? 'After 1 repair | ' : ''}expect() | Shallow only | ASSUMPTION |`);
+md.push(`|---|---|---|---|${hasRepair ? '---|' : ''}---|---|---|`);
+for (const q of qualities) {
+  for (const id of ids.filter((i) => exp[i].quality === q)) {
+    const f = first[id];
+    const a = after[id];
+    const repaired = repairedIds.includes(id);
+    const m = repaired ? a : f; // code metrics of the version that counts in the end
+    md.push(
+      `| ${id} | ${q} | ${exp[id].catchesProblemUserBug ? 'yes' : 'no'} | ${fmtV(f)} | ${hasRepair ? (repaired ? fmtV(a) : '–') + ' | ' : ''}${m.expects} | ${m.shallowOnly ? 'yes' : 'no'} | ${m.assumption ? 'yes' : 'no'} |`,
+    );
+  }
+}
+
+const notRunning = ids.filter((id) => first[id].verdict === "DOESN'T RUN");
+if (notRunning.length) {
+  md.push('', "## DOESN'T RUN with standard_user (first attempt)", '');
+  for (const id of notRunning) md.push(`- **${id}** (${first[id].cause}): \`${(first[id].stdError ?? '').replace(/`/g, "'").slice(0, 200)}\``);
+}
+const fc = ids.filter((id) => after[id].verdict === 'FALSE CONFIDENCE');
+if (fc.length) {
+  md.push('', '## 🚨 False confidence: green for problem_user, bug missed', '');
+  for (const id of fc) md.push(`- **${id}**: ${exp[id].note} Matchers used: ${after[id].matchers.join(', ') || '(none)'}`);
+}
+
+if (llm.generate) {
+  const calls = (llm.generate?.llmCalls ?? 0) + (llm.repair?.llmCalls ?? 0);
+  const ms = (llm.generate?.sumOfCallsMs ?? 0) + (llm.repair?.sumOfCallsMs ?? 0);
+  md.push('', '## LLM usage', '', `- Model: ${llm.generate.model}`, `- Calls: ${calls} (generate ${llm.generate.llmCalls}, repair ${llm.repair?.llmCalls ?? 0})`, `- Sum of call durations: ${(ms / 1000).toFixed(1)}s`);
+}
+
+const text = md.join('\n') + '\n';
+fs.writeFileSync(path.join(RESULTS_DIR, 'summary.md'), text);
+console.log(text);
+console.log('→ generation/results/summary.json, summary.md');
