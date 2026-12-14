@@ -259,6 +259,21 @@ A real-model run makes about 7 LLM calls per repeat. Results: `results/healing/r
 | `HEAL_SAFEGUARDS` | on | `off`: Part 2 behaviour, for before/after |
 | `HEAL_MAX_TOKENS` | `500` | Output cap per healing call |
 
+**Example (mock, not a measurement).** To show the safeguards working, the model was replaced with a scripted mock (`healing/mock-responses.json`) that reproduces the reported failure: it "heals" the trap buttons to look-alike buttons in about half the runs. Same 10 runs, same seed, safeguards off vs. on:
+
+| Mock, 7 scenarios × 10 runs | Correct heal | Correct refusal | Wrong heal | **False heal** | Missed heal | Needs review |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Safeguards off | 42 | 8 | 3 | **12** | 5 | 0 |
+| Safeguards on | 39 | 18 (17 blocked by code) | 3 | **2** | 5 | 3 |
+
+These are **not** measured model error rates; the mock's behaviour is scripted. What they show: when the model admits the actions differ, the code refuses the heal no matter what it picked. The 2 remaining false heals are runs where the mock claimed the actions were the same, and the confidence threshold sends 3 correct heals to a human. Real-model numbers: not measured yet. Reproduce the mock table with:
+
+```bash
+LLM_PROVIDER=mock HEAL_SAFEGUARDS=off npm run heal:repeat -- 10 --label before-mock
+LLM_PROVIDER=mock npm run heal:repeat -- 10 --label after-mock
+npm run heal:repeat -- --compare before-mock after-mock
+```
+
 The `same_action` check only enforces what the model says. A model that calls "Hesabı dondur" the same action as "Hesabı sil" still gets through, and the wrong row's "Sil" button *is* the same action. The test's own assertions and the approval screen remain the last line.
 
 ## Part 3: From manual test cases to Playwright
