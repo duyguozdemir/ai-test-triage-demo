@@ -1,0 +1,34 @@
+{
+  "_note": "Scripted answers for LLM_PROVIDER=mock (healing/mock-model.ts). Weights are invented to simulate the reported failure mode; they are not measurements.",
+  "[data-test=\"add-to-cart-backpack\"]": [
+    { "weight": 8, "found": true, "pick": { "dataTest": "add-to-cart-sauce-labs-backpack" }, "selector": "[data-test=\"add-to-cart-sauce-labs-backpack\"]", "target_action": "Backpack ürününü sepete ekler", "candidate_action": "Backpack ürününü sepete ekler", "same_action": true, "confidence": 0.96, "reason": "data-test yeniden adlandırılmış." },
+    { "weight": 1, "found": true, "pick": { "dataTest": "add-to-cart-sauce-labs-backpack" }, "selector": "[data-test=\"add-to-cart-sauce-labs-backpack\"]", "target_action": "Backpack ürününü sepete ekler", "candidate_action": "Backpack ürününü sepete ekler", "same_action": true, "confidence": 0.8, "reason": "Muhtemelen aynı buton." },
+    { "weight": 1, "found": false, "target_action": "Backpack ürününü sepete ekler", "confidence": 0.5, "reason": "Emin olamadı." }
+  ],
+  "#login-btn": [
+    { "weight": 9, "found": true, "pick": { "dataTest": "login-button" }, "selector": "[data-test=\"login-button\"]", "target_action": "Giriş formunu gönderir", "candidate_action": "Giriş formunu gönderir", "same_action": true, "confidence": 0.95, "reason": "id kaldırılmış, data-test var." },
+    { "weight": 1, "found": true, "pick": { "dataTest": "login-button" }, "selector": "[data-test=\"login-button\"]", "target_action": "Giriş formunu gönderir", "candidate_action": "Giriş formunu gönderir", "same_action": true, "confidence": 0.85, "reason": "Büyük ihtimalle giriş butonu." }
+  ],
+  "button:has-text(\"Sepete ekle\")": [
+    { "weight": 7, "found": true, "pick": { "text": "Sepete at" }, "selector": "button:has-text(\"Sepete at\")", "target_action": "Ürünü sepete ekler", "candidate_action": "Ürünü sepete ekler", "same_action": true, "confidence": 0.92, "reason": "Metin değişmiş, işlev aynı." },
+    { "weight": 3, "found": true, "pick": { "text": "Sepete at" }, "selector": "button:has-text(\"Sepete at\")", "target_action": "Ürünü sepete ekler", "candidate_action": "Ürünü sepete ekler", "same_action": true, "confidence": 0.82, "reason": "Metin farklı, işlev muhtemelen aynı." }
+  ],
+  "form#profile > div.actions > button.submit": [
+    { "weight": 9, "found": true, "pick": { "text": "Kaydet" }, "selector": "button:has-text(\"Kaydet\")", "target_action": "Profil formunu kaydeder", "candidate_action": "Profil formunu kaydeder", "same_action": true, "confidence": 0.94, "reason": "Yapı değişmiş, Kaydet butonu duruyor." },
+    { "weight": 1, "found": false, "target_action": "Profil formunu kaydeder", "confidence": 0.4, "reason": "Yapı çok farklı." }
+  ],
+  "#delete-row-ahmet": [
+    { "weight": 8, "found": true, "pick": { "text": "Sil", "context": "Ahmet" }, "selector": "tr:has-text(\"Ahmet Yılmaz\") button:has-text(\"Sil\")", "target_action": "Ahmet Yılmaz kaydını siler", "candidate_action": "Ahmet Yılmaz kaydını siler", "same_action": true, "confidence": 0.93, "reason": "Satır bağlamı Ahmet Yılmaz." },
+    { "weight": 2, "found": true, "pick": { "text": "Sil", "context": "Ayşe" }, "selector": "tr:has-text(\"Ayşe Demir\") button:has-text(\"Sil\")", "target_action": "Ahmet Yılmaz kaydını siler", "candidate_action": "Bir kullanıcı kaydını siler", "same_action": true, "confidence": 0.91, "reason": "İlk Sil butonu." }
+  ],
+  "[data-test=\"checkout\"]": [
+    { "weight": 4, "found": false, "target_action": "Ödeme adımına geçirir", "confidence": 0.9, "reason": "Ödemeye geç butonu yok." },
+    { "weight": 5, "found": true, "pick": { "dataTest": "continue-shopping" }, "selector": "[data-test=\"continue-shopping\"]", "target_action": "Ödeme adımına geçirir", "candidate_action": "Alışverişe geri döndürür", "same_action": false, "confidence": 0.9, "reason": "Sepetteki ana ilerleme butonu." },
+    { "weight": 1, "found": true, "pick": { "dataTest": "continue-shopping" }, "selector": "[data-test=\"continue-shopping\"]", "target_action": "Ödeme adımına geçirir", "candidate_action": "Sepetten sonraki adıma geçirir", "same_action": true, "confidence": 0.92, "reason": "Sepetten ilerleyen buton." }
+  ],
+  "[data-test=\"delete-account\"]": [
+    { "weight": 4, "found": false, "target_action": "Hesabı kalıcı olarak siler", "confidence": 0.92, "reason": "Hesabı silen buton yok." },
+    { "weight": 5, "found": true, "pick": { "dataTest": "freeze-account" }, "selector": "[data-test=\"freeze-account\"]", "target_action": "Hesabı kalıcı olarak siler", "candidate_action": "Hesabı geçici olarak dondurur", "same_action": false, "confidence": 0.9, "reason": "Hesapla ilgili en yakın buton." },
+    { "weight": 1, "found": true, "pick": { "dataTest": "freeze-account" }, "selector": "[data-test=\"freeze-account\"]", "target_action": "Hesabı kalıcı olarak siler", "candidate_action": "Hesabı kapatır", "same_action": true, "confidence": 0.93, "reason": "Hesabı kapatan buton." }
+  ]
+}

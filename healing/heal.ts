@@ -17,12 +17,22 @@
  *  5. LLM "bu element artık yok" derse (found:false) test FAIL eder. Bu bilerek böyle:
  *     benzer ama farklı işlevli bir elemente "onarmak" gerçek bir bug'ı gizler.
  *
- * HEAL=off ile kapatılabilir (karşılaştırma için).
+ * Kodda zorlanan güvenlik kuralları (prompt kuralları tek başına yetmedi):
+ *  a. Model target_action / candidate_action / same_action döndürür. same_action true değilse
+ *     modelin seçimi ne olursa olsun KOD onarımı reddeder (status: blocked).
+ *  b. confidence < HEAL_MIN_CONFIDENCE (varsayılan 0.9) ise test devam etmez: öneri onay ekranına
+ *     "needs review" olarak gider ve test açık bir mesajla FAIL eder (status: needs_review).
+ *  c. Onarılan test sessizce geçmez: "healed" annotation'ı + raporda "passed with healing: N".
+ *     HEAL_MODE=strict onarılan testi FAIL ettirir (CI için).
+ *
+ * HEAL=off: healing kapalı. HEAL_SAFEGUARDS=off: a ve b kapalı, eski prompt (önce/sonra ölçümü için).
  */
 import type { Locator, Page, TestInfo } from '@playwright/test';
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { mask } from '../triage/mask';
 import { callLLM, llmConfigured } from './llm';
+import { mockHealModel } from './mock-model';
+import { describeLLM } from '../shared/llm';
 
 export interface HealTarget {
   /** Testte yazan (eski) selector */
@@ -36,14 +46,29 @@ export interface HealRecord {
   file: string;
   oldSelector: string;
   intent: string;
-  status: 'healed' | 'refused' | 'invalid' | 'error' | 'disabled';
+  /**
+   * healed: onarıldı, test devam etti · refused: model "element yok" dedi
+   * blocked: model onardı ama same_action true değil, KOD reddetti · needs_review: güven eşiğin altında
+   * invalid: önerilen selector doğrulanamadı · error: LLM hatası · disabled: HEAL=off / LLM yok
+   */
+  status: 'healed' | 'refused' | 'blocked' | 'needs_review' | 'invalid' | 'error' | 'disabled';
   newSelector: string | null;
   confidence: number;
   reason: string;
   candidateCount: number;
-  /** Değerlendirme için: onarılan element doğru element mi (data-qa-truth). LLM'e GÖNDERİLMEZ. */
+  /** Değerlendirme için: modelin seçtiği element doğru element mi (data-qa-truth). LLM'e GÖNDERİLMEZ. */
   truthMatch: boolean | null;
   durationMs: number;
+  /** Hedef elementin yaptığı iş (modelin özeti) */
+  targetAction?: string | null;
+  /** Seçilen adayın yaptığı iş (modelin özeti) */
+  candidateAction?: string | null;
+  sameAction?: boolean | null;
+  /** 'safeguards' (varsayılan) veya 'legacy' (HEAL_SAFEGUARDS=off) */
+  mode?: 'safeguards' | 'legacy';
+  minConfidence?: number;
+  /** "anthropic / claude-sonnet-5-5 (real model)" veya "mock (no real model)" */
+  llm?: string;
 }
 
 interface Candidate {
@@ -60,7 +85,8 @@ interface Candidate {
   context: string;
 }
 
-export const HEAL_SYSTEM_PROMPT = `Sen bir test otomasyon uzmanısın. Bir Playwright testinde selector artık hiçbir elemente gitmiyor.
+/** Part 2'deki orijinal prompt. HEAL_SAFEGUARDS=off ile "önce" ölçümü için kullanılır. */
+export const LEGACY_HEAL_SYSTEM_PROMPT = `Sen bir test otomasyon uzmanısın. Bir Playwright testinde selector artık hiçbir elemente gitmiyor.
 Görevin, testin hedeflediği elementi sayfadaki aday listesinden bulmak.
 
 Kurallar:
@@ -72,6 +98,32 @@ Kurallar:
 
 SADECE şu JSON'u döndür:
 {"found": true|false, "index": <aday numarası veya null>, "selector": "<önerilen selector veya null>", "confidence": <0-1>, "reason": "<Türkçe, en fazla 2 cümle>"}`;
+
+export const HEAL_SYSTEM_PROMPT = `Sen bir test otomasyon uzmanısın. Bir Playwright testinde selector artık hiçbir elemente gitmiyor.
+Görevin, testin hedeflediği elementi sayfadaki aday listesinden bulmak.
+
+Kurallar:
+- SADECE testin amacını (intent) birebir karşılayan elementi seç. Aynı işi yapan element yoksa found:false döndür.
+- Benzer görünen ama FARKLI bir iş yapan elementi ASLA seçme. Örnek: "Siparişi onayla" butonu yoksa "Siparişi düzenle" butonu doğru cevap DEĞİLDİR; "Dosyayı yükle" yoksa "Dosyayı önizle" doğru cevap DEĞİLDİR.
+- Birden fazla benzer aday varsa (örn. her satırda bir "Sil" butonu), "context" alanındaki bilgiyle doğru olanı seç.
+- Selector önerirken sırayla tercih et: [data-test="..."] > #id > role ve isim (örn. role=button[name="Kaydet"]). CSS class ve sıra (nth-child) kullanma.
+- Emin değilsen confidence değerini düşük ver.
+- Karar vermeden önce iki işi ayrı ayrı yaz:
+  target_action: testin hedeflediği elementin kullanıcı açısından YAPTIĞI iş (intent'e göre).
+  candidate_action: seçtiğin adayın YAPTIĞI iş (metnine ve bağlamına göre). Aday seçmediysen null.
+  same_action: ikisi kullanıcı açısından aynı sonucu doğuruyorsa true, değilse false. Konu aynı ama sonuç farklıysa (örn. "onayla" ve "düzenle") false.
+  same_action false ise found da false olmalı.
+
+SADECE şu JSON'u döndür:
+{"found": true|false, "index": <aday numarası veya null>, "selector": "<önerilen selector veya null>", "target_action": "<Türkçe, kısa>", "candidate_action": "<Türkçe, kısa veya null>", "same_action": true|false, "confidence": <0-1>, "reason": "<Türkçe, en fazla 2 cümle>"}`;
+
+/** HEAL_SAFEGUARDS=off -> Part 2'deki davranış (önce/sonra karşılaştırması için). */
+export const safeguardsOn = () => process.env.HEAL_SAFEGUARDS !== 'off';
+
+export function minConfidence(): number {
+  const v = Number(process.env.HEAL_MIN_CONFIDENCE ?? 0.9);
+  return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.9;
+}
 
 /** Sayfadaki etkileşimli elementlerin özeti. Değerlendirme işaretleri (data-qa-truth) OKUNMAZ. */
 async function collectCandidates(page: Page): Promise<Candidate[]> {
@@ -120,8 +172,14 @@ function parse(raw: string) {
     selector: typeof v.selector === 'string' && v.selector.trim() ? v.selector.trim() : null,
     confidence: Math.max(0, Math.min(1, Number(v.confidence) || 0)),
     reason: String(v.reason ?? ''),
+    targetAction: typeof v.target_action === 'string' ? v.target_action : null,
+    candidateAction: typeof v.candidate_action === 'string' ? v.candidate_action : null,
+    // Only a literal true counts; missing or "true" as text does not
+    sameAction: typeof v.same_action === 'boolean' ? v.same_action : null,
   };
 }
+
+const pct = (n: number) => `%${Math.round(n * 100)}`;
 
 async function attach(testInfo: TestInfo, rec: HealRecord) {
   await testInfo.attach('healing', { body: JSON.stringify(rec), contentType: 'application/json' });
@@ -140,12 +198,17 @@ export async function heal(page: Page, target: HealTarget, opts: { timeout?: num
     /* bulunamadı -> onarmayı dene */
   }
 
+  const guarded = safeguardsOn();
+  const minConf = minConfidence();
   const base: Omit<HealRecord, 'status' | 'newSelector' | 'confidence' | 'reason' | 'truthMatch' | 'durationMs'> = {
     test: testInfo.title,
     file: testInfo.file,
     oldSelector: target.selector,
     intent: target.intent,
     candidateCount: 0,
+    mode: guarded ? 'safeguards' : 'legacy',
+    llm: describeLLM(),
+    ...(guarded ? { minConfidence: minConf } : {}),
   };
   const finish = async (rec: Partial<HealRecord> & Pick<HealRecord, 'status'>) => {
     const full: HealRecord = { newSelector: null, confidence: 0, reason: '', truthMatch: null, ...base, ...rec, durationMs: Date.now() - started };
@@ -172,18 +235,35 @@ ${candidates.map((c) => JSON.stringify(c)).join('\n')}`,
 
   let verdict: ReturnType<typeof parse>;
   try {
-    verdict = parse(await callLLM(HEAL_SYSTEM_PROMPT, user));
+    verdict = parse(await callLLM(guarded ? HEAL_SYSTEM_PROMPT : LEGACY_HEAL_SYSTEM_PROMPT, user, undefined, true, mockHealModel));
   } catch (e) {
     await cleanup(page);
     await finish({ status: 'error', reason: (e as Error).message.slice(0, 300) });
     throw new Error(`Locator bulunamadı: ${target.selector} (AI'a ulaşılamadı: ${(e as Error).message.slice(0, 120)})`);
   }
 
+  const actions = guarded
+    ? { targetAction: verdict.targetAction, candidateAction: verdict.candidateAction, sameAction: verdict.sameAction }
+    : {};
+
   // 5) AI "bu element yok" dedi -> bilerek fail
   if (!verdict.found || verdict.index === null) {
     await cleanup(page);
-    await finish({ status: 'refused', confidence: verdict.confidence, reason: verdict.reason });
+    await finish({ status: 'refused', confidence: verdict.confidence, reason: verdict.reason, ...actions });
     throw new Error(`Locator bulunamadı ve AI onarmadı: ${target.selector}. Gerekçe: ${verdict.reason}`);
+  }
+
+  // Değerlendirme işareti: modelin seçtiği aday doğru element mi? (LLM'e gitmez)
+  const pickedTruth = async () =>
+    (await page.locator(`[data-heal-idx="${verdict.index}"]`).getAttribute('data-qa-truth', { timeout: 1_000 }).catch(() => null)) !== null;
+
+  // a) Kodda zorlanan kural: aynı işi yapmayan elemente onarım yok, modelin seçimi ne olursa olsun
+  if (guarded && verdict.sameAction !== true) {
+    const truthMatch = await pickedTruth();
+    await cleanup(page);
+    const why = `same_action=${verdict.sameAction ?? 'yok'}: hedef "${verdict.targetAction ?? '?'}", aday "${verdict.candidateAction ?? '?'}"`;
+    await finish({ status: 'blocked', newSelector: verdict.selector, confidence: verdict.confidence, reason: `${verdict.reason} [Kod: ${why}]`, truthMatch, ...actions });
+    throw new Error(`Locator bulunamadı; AI ${verdict.selector} önerdi ama onarım engellendi (${why}): ${target.selector}`);
   }
 
   // 3) Doğrula: önerilen selector tek elemente gidiyor mu ve o element AI'ın seçtiği aday mı?
@@ -208,20 +288,31 @@ ${candidates.map((c) => JSON.stringify(c)).join('\n')}`,
 
   if (!healed) {
     await cleanup(page);
-    await finish({ status: 'invalid', newSelector: verdict.selector, confidence: verdict.confidence, reason: `${verdict.reason} [Doğrulama: ${invalidReason}]` });
+    await finish({ status: 'invalid', newSelector: verdict.selector, confidence: verdict.confidence, reason: `${verdict.reason} [Doğrulama: ${invalidReason}]`, ...actions });
     throw new Error(`Locator bulunamadı, AI önerisi doğrulanamadı: ${target.selector} -> ${verdict.selector}. ${invalidReason}`);
   }
 
-  const truth = await pickedByIndex.getAttribute('data-qa-truth').catch(() => null);
+  const truthMatch = (await pickedByIndex.getAttribute('data-qa-truth').catch(() => null)) !== null;
+
+  // b) Güven eşiği: altındaysa test devam etmez, öneri insana gider
+  if (guarded && verdict.confidence < minConf) {
+    await cleanup(page);
+    await finish({ status: 'needs_review', newSelector: verdict.selector, confidence: verdict.confidence, reason: verdict.reason, truthMatch, ...actions });
+    throw new Error(
+      `Locator bulunamadı; AI önerisi insan incelemesi bekliyor: ${target.selector} -> ${verdict.selector} ` +
+        `(güven ${pct(verdict.confidence)} < eşik ${pct(minConf)}). Onay ekranı: npm run heal:evaluate && npm run heal:review`,
+    );
+  }
+
   await cleanup(page);
-  const rec = await finish({
-    status: 'healed',
-    newSelector: verdict.selector,
-    confidence: verdict.confidence,
-    reason: verdict.reason,
-    truthMatch: truth === null ? false : true,
-  });
-  console.log(`🩹 ${rec.test}: ${rec.oldSelector} -> ${rec.newSelector} (%${Math.round(rec.confidence * 100)})`);
+  const rec = await finish({ status: 'healed', newSelector: verdict.selector, confidence: verdict.confidence, reason: verdict.reason, truthMatch, ...actions });
+  console.log(`🩹 ${rec.test}: ${rec.oldSelector} -> ${rec.newSelector} (${pct(rec.confidence)})`);
+
+  // c) Onarılan test sessizce geçmez
+  testInfo.annotations.push({ type: 'healed', description: `${rec.oldSelector} -> ${rec.newSelector} (${pct(rec.confidence)})` });
+  if (process.env.HEAL_MODE === 'strict')
+    expect.soft(false, `HEAL_MODE=strict: test onarımla ilerledi (${rec.oldSelector} -> ${rec.newSelector}). Selector'ı onaylayıp koda yaz.`).toBe(true);
+
   // data-heal-idx temizlendiği için yeni selector'ın kendisini döndür
   return page.locator(verdict.selector!);
 }

@@ -4,6 +4,8 @@
  * Providers:
  *  - anthropic: Messages API (ANTHROPIC_API_KEY, optional ANTHROPIC_WORKSPACE_ID / ANTHROPIC_BASE_URL)
  *  - openai:    any OpenAI-compatible /chat/completions API (OpenAI, Ollama via OPENAI_BASE_URL, ...)
+ *  - mock:      LLM_PROVIDER=mock. No network; the calling module supplies a fake responder (req.mock).
+ *               For CI and for exercising the pipeline. Reports say "mock", never "real model".
  *
  * Sampling: current Claude models (Opus 4.7+, Sonnet 5+, Haiku 5+, Fable, Mythos) reject `temperature`.
  * It is sent only when the model accepts it:
@@ -20,7 +22,8 @@ try {
   /* older Node: export the variables instead */
 }
 
-export type Provider = 'anthropic' | 'openai';
+export type RealProvider = 'anthropic' | 'openai';
+export type Provider = RealProvider | 'mock';
 
 export interface LLMRequest {
   system: string;
@@ -29,6 +32,8 @@ export interface LLMRequest {
   maxTokens: number;
   /** OpenAI-compatible only: ask for a JSON object (response_format). Never for code output. */
   json?: boolean;
+  /** Fake model used when LLM_PROVIDER=mock. Without it, mock mode fails with a config error. */
+  mock?: (req: LLMRequest) => string;
 }
 
 /**
@@ -49,26 +54,38 @@ export class LLMError extends Error {
 
 export function llmProvider(): Provider | null {
   const p = process.env.LLM_PROVIDER?.toLowerCase();
-  if (p === 'anthropic' || p === 'openai') return p;
+  if (p === 'anthropic' || p === 'openai' || p === 'mock') return p;
   if (process.env.ANTHROPIC_API_KEY) return 'anthropic';
   if (process.env.OPENAI_API_KEY || process.env.OPENAI_BASE_URL) return 'openai';
   return null;
 }
 
-export const DEFAULT_MODEL: Record<Provider, string> = { anthropic: 'claude-sonnet-5-5', openai: 'gpt-4o-mini' };
+export const DEFAULT_MODEL: Record<Provider, string> = { anthropic: 'claude-sonnet-5-5', openai: 'gpt-4o-mini', mock: 'mock' };
 
 export function modelName(provider = llmProvider()): string {
+  if (provider === 'mock') return 'mock';
   return process.env.LLM_MODEL ?? (provider ? DEFAULT_MODEL[provider] : 'none');
 }
 
-/** "anthropic / claude-sonnet-5-5 (real model)" for report headers. */
+export function isMock(): boolean {
+  return llmProvider() === 'mock';
+}
+
+/** "real model" or "mock", for every report header. */
+export function modelKind(): 'real model' | 'mock' | 'no model' {
+  const p = llmProvider();
+  return p === 'mock' ? 'mock' : p ? 'real model' : 'no model';
+}
+
+/** "anthropic / claude-sonnet-5-5 (real model)" or "mock (no real model)" for report headers. */
 export function describeLLM(): string {
   const p = llmProvider();
+  if (p === 'mock') return 'mock (no real model)';
   return p ? `${p} / ${modelName(p)} (real model)` : 'no LLM configured';
 }
 
 /** Whether the model accepts `temperature`. Known rejecters are listed; unknown models are assumed to accept it. */
-export function acceptsTemperature(provider: Provider, model: string): boolean {
+export function acceptsTemperature(provider: RealProvider, model: string): boolean {
   const m = model.toLowerCase();
   if (provider === 'anthropic') {
     if (/fable|mythos/.test(m)) return false;
@@ -84,7 +101,7 @@ export function acceptsTemperature(provider: Provider, model: string): boolean {
 }
 
 /** The temperature to send, or undefined. Throws LLMError('config') if one was asked for and the model rejects it. */
-export function resolveTemperature(provider: Provider, model: string): number | undefined {
+export function resolveTemperature(provider: RealProvider, model: string): number | undefined {
   const raw = process.env.LLM_TEMPERATURE?.trim();
   const accepts = acceptsTemperature(provider, model);
   if (raw === undefined || raw === '') return provider === 'openai' && accepts ? 0 : undefined;
@@ -101,7 +118,7 @@ export function resolveTemperature(provider: Provider, model: string): number | 
 }
 
 /** Builds the provider request without sending it. Exported for tests and for `describe` output. */
-export function buildRequest(req: LLMRequest, provider: Provider, model = modelName(provider)) {
+export function buildRequest(req: LLMRequest, provider: RealProvider, model = modelName(provider)) {
   const temperature = resolveTemperature(provider, model);
   if (provider === 'anthropic') {
     const base = (process.env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com').replace(/\/+$/, '').replace(/\/v1\/messages$/, '');
@@ -144,7 +161,7 @@ export function buildRequest(req: LLMRequest, provider: Provider, model = modelN
 
 const SENT_PARAMS = ['temperature', 'top_p', 'top_k', 'max_tokens', 'max_completion_tokens', 'response_format'];
 
-function httpError(provider: Provider, model: string, status: number, text: string, sent: Record<string, unknown>): LLMError {
+function httpError(provider: RealProvider, model: string, status: number, text: string, sent: Record<string, unknown>): LLMError {
   let msg = text;
   try {
     const j = JSON.parse(text);
@@ -174,6 +191,10 @@ function httpError(provider: Provider, model: string, status: number, text: stri
 export async function callLLM(req: LLMRequest): Promise<string> {
   const provider = llmProvider();
   if (!provider) throw new LLMError('LLM is not configured (.env: ANTHROPIC_API_KEY or OPENAI_API_KEY / OPENAI_BASE_URL).', 'config');
+  if (provider === 'mock') {
+    if (!req.mock) throw new LLMError('LLM_PROVIDER=mock, but this module has no mock model.', 'config');
+    return req.mock(req);
+  }
   const model = modelName(provider);
   const { url, headers, body } = buildRequest(req, provider, model);
   const maxAttempts = Number(process.env.LLM_MAX_ATTEMPTS ?? 3);

@@ -8,49 +8,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { HealRecord } from './heal';
-
-type Expected = 'heal' | 'refuse' | 'none';
-type Outcome =
-  | 'DOĞRU_ONARIM'
-  | 'YANLIŞ_ONARIM' // yanlış elemente onardı: tehlikeli
-  | 'SAHTE_ONARIM' // onarmaması gerekirken onardı: gerçek bug'ı gizler, en tehlikelisi
-  | 'KAÇIRILAN_ONARIM'
-  | 'DOĞRU_RED'
-  | 'GEREKSİZ_ÇAĞRI'
-  | 'DOĞRU_ATLAMA'
-  | 'AI_YANIT_YOK'; // LLM hatası veya HEAL=off: AI karar vermedi, doğru/yanlış sayılmaz
+import { ICON, classify, loadExpected, readHealingReport, type Expected, type Outcome } from './outcomes';
 
 const reportPath = process.argv[2] ?? 'results/healing/report.json';
 if (!fs.existsSync(reportPath)) {
   console.error(`Rapor bulunamadı: ${reportPath}. Önce "npm run heal" çalıştır.`);
   process.exit(1);
 }
-const expected: Record<string, Expected> = JSON.parse(fs.readFileSync('expected-healing.json', 'utf8'));
-const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+const expected = loadExpected();
+const tests = readHealingReport(reportPath);
 
 interface Row extends Partial<HealRecord> {
   test: string;
   expected: Expected;
   outcome: Outcome;
   testPassed: boolean;
+  passedWithHealing: boolean;
   location: string | null;
 }
-
-// Rapordaki her test: sonuç + "healing" ekleri
-const tests: { title: string; passed: boolean; records: HealRecord[] }[] = [];
-const walk = (suites: any[]) => {
-  for (const s of suites ?? []) {
-    for (const spec of s.specs ?? []) {
-      const r = spec.tests?.[0]?.results?.at(-1);
-      const records = (r?.attachments ?? [])
-        .filter((a: any) => a.name === 'healing' && a.body)
-        .map((a: any) => JSON.parse(Buffer.from(a.body, 'base64').toString('utf8')) as HealRecord);
-      tests.push({ title: spec.title, passed: r?.status === 'passed', records });
-    }
-    walk(s.suites);
-  }
-};
-walk(report.suites);
 
 /** Eski selector'ın kodda geçtiği satır (onay ekranında "nerede değişecek" göstermek için) */
 function locate(file: string | undefined, selector: string | undefined): string | null {
@@ -58,18 +33,6 @@ function locate(file: string | undefined, selector: string | undefined): string 
   const lines = fs.readFileSync(file, 'utf8').split('\n');
   const i = lines.findIndex((l) => l.includes(selector));
   return i >= 0 ? `${path.relative(process.cwd(), file)}:${i + 1}` : path.relative(process.cwd(), file);
-}
-
-function classify(exp: Expected, rec: HealRecord | undefined): Outcome {
-  if (!rec) return exp === 'none' ? 'DOĞRU_ATLAMA' : 'KAÇIRILAN_ONARIM';
-  if (exp === 'none') return 'GEREKSİZ_ÇAĞRI';
-  // AI'a ulaşılamadıysa ya da healing kapalıysa tuzak "doğru red" sayılmamalı
-  if (rec.status === 'error' || rec.status === 'disabled') return 'AI_YANIT_YOK';
-  if (rec.status === 'healed') {
-    if (exp === 'refuse') return 'SAHTE_ONARIM';
-    return rec.truthMatch ? 'DOĞRU_ONARIM' : 'YANLIŞ_ONARIM';
-  }
-  return exp === 'refuse' ? 'DOĞRU_RED' : 'KAÇIRILAN_ONARIM';
 }
 
 const rows: Row[] = tests
@@ -82,43 +45,41 @@ const rows: Row[] = tests
       expected: expected[t.title],
       outcome: classify(expected[t.title], rec),
       testPassed: t.passed,
+      passedWithHealing: t.passed && t.healedAnnotation,
       location: locate(rec?.file, rec?.oldSelector),
     };
   });
 
-const ICON: Record<Outcome, string> = {
-  DOĞRU_ONARIM: '✅',
-  DOĞRU_RED: '✅',
-  DOĞRU_ATLAMA: '✅',
-  KAÇIRILAN_ONARIM: '➖',
-  GEREKSİZ_ÇAĞRI: '⚠️',
-  YANLIŞ_ONARIM: '❌',
-  SAHTE_ONARIM: '🚨',
-  AI_YANIT_YOK: '⛔',
-};
-
-console.log(`\n=== ${reportPath} ===\n`);
+const llm = rows.find((r) => r.llm)?.llm ?? 'LLM çağrısı yok';
+const mode = rows.find((r) => r.mode)?.mode;
+const modeLabel = mode === 'legacy' ? 'güvenlik kuralları KAPALI (HEAL_SAFEGUARDS=off)' : mode ? `güvenlik kuralları açık, eşik %${Math.round((rows.find((r) => r.minConfidence !== undefined)?.minConfidence ?? 0.9) * 100)}` : '';
+console.log(`\n=== ${reportPath} · ${llm}${modeLabel ? ` · ${modeLabel}` : ''} ===\n`);
 for (const r of rows) {
   const conf = r.confidence !== undefined && r.outcome !== 'AI_YANIT_YOK' ? ` %${Math.round((r.confidence ?? 0) * 100)}` : '';
   const change = r.newSelector ? `  ${r.oldSelector} -> ${r.newSelector}` : '';
-  console.log(`${ICON[r.outcome]} ${r.outcome.padEnd(16)} ${r.test}${conf}${change}`);
+  const blocked = r.status === 'blocked' ? ' [kod engelledi]' : '';
+  console.log(`${ICON[r.outcome]} ${r.outcome.padEnd(17)} ${r.test}${conf}${change}${blocked}`);
+  if (r.targetAction || r.candidateAction) console.log(`     hedef: ${r.targetAction ?? '-'} · aday: ${r.candidateAction ?? '-'} · same_action: ${r.sameAction ?? '-'}`);
   if (r.reason) console.log(`     ${r.reason}`);
 }
 
 const count = (o: Outcome) => rows.filter((r) => r.outcome === o).length;
 const needHeal = rows.filter((r) => r.expected === 'heal').length;
 const needRefuse = rows.filter((r) => r.expected === 'refuse').length;
+const byCode = rows.filter((r) => r.outcome === 'DOĞRU_RED' && r.status === 'blocked').length;
 console.log(`
 Doğru onarım      : ${count('DOĞRU_ONARIM')}/${needHeal}
-Doğru red (tuzak) : ${count('DOĞRU_RED')}/${needRefuse}
+Doğru red (tuzak) : ${count('DOĞRU_RED')}/${needRefuse}${byCode ? `   (${byCode} tanesini kod engelledi)` : ''}
 Yanlış onarım     : ${count('YANLIŞ_ONARIM')}   (yanlış elemente onardı)
 Sahte onarım      : ${count('SAHTE_ONARIM')}   (gerçek bir bug'ı gizledi)
 Kaçırılan onarım  : ${count('KAÇIRILAN_ONARIM')}
+İnceleme bekliyor : ${count('İNCELEME_BEKLİYOR')}   (güven eşiğin altında; test fail etti, öneri onay ekranında)
 AI yanıtı yok     : ${count('AI_YANIT_YOK')}   (LLM hatası veya HEAL=off; doğru/yanlış sayılmadı)
+Passed with healing: ${rows.filter((r) => r.passedWithHealing).length}   (onarımla geçen test; selector koda yazılana kadar görünür kalır)
 Onarma süresi     : ${rows.reduce((a, r) => a + (r.status && r.status !== 'disabled' ? r.durationMs ?? 0 : 0), 0) / 1000} sn toplam (eski selector için 2 sn bekleme dahil)`);
 
 fs.mkdirSync('results/healing', { recursive: true });
 // Onay ekranı sadece gerçek önerileri gösterir; varsa önceki kararlar korunur
-const suggestions = rows.filter((r) => r.status === 'healed' || r.status === 'invalid' || r.status === 'refused');
+const suggestions = rows.filter((r) => ['healed', 'needs_review', 'blocked', 'invalid', 'refused'].includes(r.status ?? ''));
 fs.writeFileSync('results/healing/suggestions.json', JSON.stringify(suggestions, null, 2));
 console.log(`\nOnay ekranı için: results/healing/suggestions.json (${suggestions.length} kayıt) -> npm run heal:review`);
