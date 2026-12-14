@@ -7,9 +7,8 @@ export const GEN_DIR = path.dirname(new URL(import.meta.url).pathname);
 export const RESULTS_DIR = path.join(GEN_DIR, 'results');
 export const MAX_TOKENS = 4000;
 
-/** Same defaults as healing/llm.ts, for reporting only. */
-export const modelName = () =>
-  process.env.LLM_MODEL ?? (process.env.ANTHROPIC_API_KEY && process.env.LLM_PROVIDER !== 'openai' ? 'claude-sonnet-5-5' : 'gpt-4o-mini');
+/** Model name as the shared client resolves it, for reporting. */
+export { modelName } from '../shared/llm';
 
 export interface ManualCase {
   id: string;

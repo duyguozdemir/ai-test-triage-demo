@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { collectFailures, loadHistory, readReport, type FailedTest } from './report';
 import { CATEGORIES, classifyBaseline, classifyWithLLM, llmProvider, type Category, type Verdict } from './classify';
+import { LLMError, describeLLM } from '../shared/llm';
 
 // .env varsa yükle (Node 20.12+)
 try {
@@ -106,7 +107,7 @@ async function main() {
 
   const history = loadHistory(path.join(ROOT, 'results/history'));
   const failures = collectFailures(readReport(reportPath), history, ROOT);
-  const mode = useBaseline ? 'kural tabanlı' : `LLM: ${llmProvider()} / ${process.env.LLM_MODEL ?? 'varsayılan model'}`;
+  const mode = useBaseline ? 'kural tabanlı, model yok' : `LLM: ${describeLLM()}`;
   console.log(`🔎 ${failures.length} başarısız test bulundu (${mode})\n`);
 
   const started = Date.now();
@@ -116,6 +117,9 @@ async function main() {
     try {
       verdict = useBaseline ? classifyBaseline(f) : await classifyWithLLM(f);
     } catch (e) {
+      // Wrong key / rejected parameter: every test would fail the same way. Stop instead of
+      // quietly turning the whole run into a rule-based one.
+      if (e instanceof LLMError && e.kind === 'config') throw e;
       console.warn(`⚠️  ${f.title}: ${(e as Error).message} -> kural tabanlıya düşüldü`);
       verdict = { ...classifyBaseline(f), reason: `(LLM hatası, kural tabanlı) ${classifyBaseline(f).reason}` };
       fallback = true;
@@ -143,6 +147,7 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e);
+  if (e instanceof LLMError) console.error(`\n❌ LLM ayarı hatası, triage durduruldu: ${e.message}`);
+  else console.error(e);
   process.exit(1);
 });

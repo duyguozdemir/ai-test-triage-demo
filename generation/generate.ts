@@ -16,7 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { callLLM, llmConfigured } from '../healing/llm';
+import { callLLM, llmProvider as llmConfigured } from '../shared/llm';
 import {
   GEN_DIR,
   MAX_TOKENS,
@@ -75,7 +75,7 @@ const results = await mapLimit(cases, 3, async (c) => {
   let response = '';
   let error: string | undefined;
   try {
-    response = await callLLM(SYSTEM_PROMPT, user, MAX_TOKENS);
+    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS });
   } catch (e) {
     error = (e as Error).message;
   }
