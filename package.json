@@ -21,7 +21,8 @@
     "gen:run": "tsx generation/run.ts",
     "gen:repair": "tsx generation/repair.ts",
     "gen:evaluate": "tsx generation/evaluate.ts",
-    "gen:seed": "tsx generation/build-cases.ts"
+    "gen:seed": "tsx generation/build-cases.ts",
+    "gen:inspect": "tsx generation/inspect.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

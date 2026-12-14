@@ -39,10 +39,10 @@ const OUT_DIR = path.join(GEN_DIR, 'generated');
 const REPAIRED_DIR = path.join(GEN_DIR, 'generated-repaired');
 const RAW_DIR = path.join(RESULTS_DIR, 'raw');
 
-const { file, force, ids, flags } = parseArgs();
+const { file, map, force, ids, flags } = parseArgs();
 if (flags.length) console.warn(`⚠ Unknown option(s) ignored: ${flags.join(' ')}`);
 console.log(`Spreadsheet: ${path.relative(process.cwd(), file)}`);
-const all = await readCases(file);
+const all = await readCases(file, map);
 reportCoverage(all, readExpectations());
 
 const selected = selectCases(all, ids);

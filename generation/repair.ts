@@ -42,9 +42,9 @@ if (!fs.existsSync(STD_RUN)) {
   process.exit(1);
 }
 
-const { file, ids } = parseArgs();
+const { file, map, ids } = parseArgs();
 const run = readRun(STD_RUN);
-const cases = selectCases(await readCases(file), ids);
+const cases = selectCases(await readCases(file, map), ids);
 const failing = cases.filter((c) => {
   const r = run.get(fileId(c.id));
   // A file that never produced a test result (e.g. no code extracted) has nothing to repair

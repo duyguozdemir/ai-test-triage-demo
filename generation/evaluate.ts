@@ -115,9 +115,9 @@ function evaluateAttempt(dir: string, resultsDir: string, ids: string[], exp: Re
   return out;
 }
 
-const { file, ids: only } = parseArgs();
+const { file, map, ids: only } = parseArgs();
 console.log(`Spreadsheet: ${path.relative(process.cwd(), file)}`);
-const cases = selectCases(await readCases(file), only);
+const cases = selectCases(await readCases(file, map), only);
 const exp = readExpectations();
 reportCoverage(cases, exp);
 console.log('');
@@ -248,7 +248,8 @@ if (notRunning.length) {
 }
 
 // Actionable hints: missing files need gen, files without results need gen:run
-const fileArg = file === DEFAULT_CASES_FILE ? '' : ` --file ${path.relative(process.cwd(), file)}`;
+const fileArg =
+  (file === DEFAULT_CASES_FILE ? '' : ` --file ${path.relative(process.cwd(), file)}`) + (map ? ` --map ${path.relative(process.cwd(), map)}` : '');
 const noFile = allIds.filter((id) => first[id].cause === 'no generated file');
 const notRun = allIds.filter((id) => first[id].cause === 'not run yet');
 const hints: string[] = [];
