@@ -18,16 +18,21 @@ SUGGESTIONS = ROOT / "results" / "healing" / "suggestions.json"
 DECISIONS = ROOT / "results" / "healing" / "decisions.json"
 
 STATUS_LABEL = {
-    "healed": "🩹 Onarıldı",
+    "healed": "🩹 Onarıldı (test devam etti)",
+    "needs_review": "🔎 İnceleme bekliyor (güven eşiğin altında, test fail etti)",
+    "blocked": "🛡️ Kod engelledi (aynı işi yapmıyor)",
     "refused": "🛑 AI onarmadı",
     "invalid": "⚠️ Öneri doğrulanamadı",
 }
+# Onaylanıp koda yazılabilecek öneriler
+REVIEWABLE = ("healed", "needs_review")
 OUTCOME_LABEL = {
     "DOĞRU_ONARIM": "✅ Doğru onarım",
     "DOĞRU_RED": "✅ Doğru red",
     "YANLIŞ_ONARIM": "❌ Yanlış elemente onardı",
     "SAHTE_ONARIM": "🚨 Sahte onarım: gerçek bir bug'ı gizledi",
     "KAÇIRILAN_ONARIM": "➖ Onarması gerekiyordu",
+    "İNCELEME_BEKLİYOR": "🔎 İnceleme bekliyor",
     "AI_YANIT_YOK": "⛔ AI karar vermedi (LLM hatası veya HEAL=off)",
 }
 
@@ -100,10 +105,18 @@ if not suggestions:
     st.info("Henüz öneri yok. Önce `npm run heal` ve `npm run heal:evaluate` çalıştır.")
     st.stop()
 
+llm = next((s.get("llm") for s in suggestions if s.get("llm")), None)
+if llm and "mock" in llm:
+    st.warning(f"Bu öneriler **mock** modelden geliyor ({llm}); gerçek bir model değil.")
+elif llm:
+    st.caption(f"Model: {llm}")
+
 with st.sidebar:
     st.header("Özet")
-    healed = [s for s in suggestions if s.get("status") == "healed"]
+    healed = [s for s in suggestions if s.get("status") in REVIEWABLE]
     st.metric("AI önerisi", len(healed))
+    st.metric("İnceleme bekleyen", sum(1 for s in suggestions if s.get("status") == "needs_review"))
+    st.metric("Kodun engellediği", sum(1 for s in suggestions if s.get("status") == "blocked"))
     st.metric("Onaylanan", sum(1 for s in healed if (decision_for(s, decisions) or {}).get("decision") == "approved"))
     st.metric("Reddedilen", sum(1 for s in healed if (decision_for(s, decisions) or {}).get("decision") == "rejected"))
     st.divider()
@@ -123,6 +136,14 @@ for s in suggestions:
             st.subheader(test)
             st.markdown(f"**Durum:** {STATUS_LABEL.get(s.get('status'), s.get('status'))} · **Güven:** %{round((s.get('confidence') or 0) * 100)}")
             st.markdown(f"**Amaç:** {s.get('intent', '')}")
+            if s.get("targetAction") or s.get("candidateAction"):
+                same = s.get("sameAction")
+                same_label = "✅ aynı iş" if same is True else "❌ farklı iş" if same is False else "— belirtilmedi"
+                st.markdown(
+                    f"**Hedefin yaptığı iş (target_action):** {s.get('targetAction') or '-'}  \n"
+                    f"**Seçilen adayın yaptığı iş (candidate_action):** {s.get('candidateAction') or '-'}  \n"
+                    f"**same_action:** {same_label}"
+                )
             st.code(f"- {s.get('oldSelector')}\n+ {s.get('newSelector') or '(öneri yok)'}", language="diff")
             st.markdown(f"**AI'ın gerekçesi:** {s.get('reason', '')}")
             if s.get("location"):
@@ -130,7 +151,7 @@ for s in suggestions:
             if show_truth and s.get("outcome"):
                 st.markdown(f"**Değerlendirme:** {OUTCOME_LABEL.get(s['outcome'], s['outcome'])}")
         with right:
-            if s.get("status") != "healed":
+            if s.get("status") not in REVIEWABLE:
                 st.write("Onaylanacak bir öneri yok.")
                 continue
             if decision == "approved":
@@ -149,7 +170,7 @@ for s in suggestions:
 
 st.divider()
 approved = [
-    s for s in suggestions if s.get("status") == "healed" and (decision_for(s, decisions) or {}).get("decision") == "approved"
+    s for s in suggestions if s.get("status") in REVIEWABLE and (decision_for(s, decisions) or {}).get("decision") == "approved"
 ]
 st.subheader(f"Onaylananları koda uygula ({len(approved)})")
 st.caption("Eski selector, test dosyasındaki satırında yenisiyle değiştirilir. Değişikliği git diff ile kontrol edebilirsin.")

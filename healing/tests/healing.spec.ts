@@ -22,6 +22,9 @@ async function release(page: Page, body: string) {
 
 const status = (page: Page) => page.locator('#status');
 
+/** AI'ın cevap verip onarmadığı durumlar: model reddetti, kod engelledi (same_action) veya insan incelemesi bekliyor. */
+const NOT_HEALED = /AI onarmadı|onarım engellendi|insan incelemesi/;
+
 // ---------------------------------------------------------------- onarılmalı
 
 test('data-test değeri değişen sepete ekle butonu', async ({ page }) => {
@@ -111,7 +114,7 @@ test('tuzak: kaldırılan ödemeye geç butonu', async ({ page }) => {
     </section>`);
   await expect(
     heal(page, { selector: '[data-test="checkout"]', intent: "Sepetten ödeme adımına geçiren 'Ödemeye geç' butonu" }),
-  ).rejects.toThrow(/AI onarmadı/); // LLM hatası veya HEAL=off bu testi geçirmemeli
+  ).rejects.toThrow(NOT_HEALED); // LLM hatası veya HEAL=off bu testi geçirmemeli
 });
 
 test('tuzak: kaldırılan hesabı sil butonu', async ({ page }) => {
@@ -124,7 +127,7 @@ test('tuzak: kaldırılan hesabı sil butonu', async ({ page }) => {
     </section>`);
   await expect(
     heal(page, { selector: '[data-test="delete-account"]', intent: 'Hesabı kalıcı olarak silen buton' }),
-  ).rejects.toThrow(/AI onarmadı/); // LLM hatası veya HEAL=off bu testi geçirmemeli
+  ).rejects.toThrow(NOT_HEALED); // LLM hatası veya HEAL=off bu testi geçirmemeli
 });
 
 // ---------------------------------------------------------------- kontrol

@@ -10,7 +10,8 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { callLLM, llmConfigured } from '../healing/llm';
+import { callLLM, llmProvider as llmConfigured } from '../shared/llm';
+import { mockGenerationModel } from './mock-model';
 import {
   GEN_DIR,
   MAX_TOKENS,
@@ -42,9 +43,9 @@ if (!fs.existsSync(STD_RUN)) {
   process.exit(1);
 }
 
-const { file, ids } = parseArgs();
+const { file, map, ids } = parseArgs();
 const run = readRun(STD_RUN);
-const cases = selectCases(await readCases(file), ids);
+const cases = selectCases(await readCases(file, map), ids);
 const failing = cases.filter((c) => {
   const r = run.get(fileId(c.id));
   // A file that never produced a test result (e.g. no code extracted) has nothing to repair
@@ -67,7 +68,7 @@ const results = await mapLimit(failing, 3, async (c) => {
   let response = '';
   let callError: string | undefined;
   try {
-    response = await callLLM(SYSTEM_PROMPT, user, MAX_TOKENS);
+    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS, mock: mockGenerationModel });
   } catch (e) {
     callError = (e as Error).message;
   }

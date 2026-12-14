@@ -14,8 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GEN_DIR, RESULTS_DIR, fileId, parseArgs, readCases, readExpectations, selectCases } from './lib';
 
-const { file, ids } = parseArgs();
-const cases = selectCases(await readCases(file), ids);
+const { file, map, ids } = parseArgs();
+const cases = selectCases(await readCases(file, map), ids);
 const exp = readExpectations();
 
 const sets = [

@@ -10,10 +10,13 @@ export default defineConfig({
   timeout: 30_000,
   retries: 0,
   fullyParallel: true,
-  reporter: [
-    ['list'],
-    ['json', { outputFile: process.env.RUN_OUTPUT ?? 'results/latest.json' }],
-  ],
+  // `--list` only prints tests; it must not overwrite the last run's report that triage reads
+  reporter: process.argv.includes('--list')
+    ? [['list']]
+    : [
+        ['list'],
+        ['json', { outputFile: process.env.RUN_OUTPUT ?? 'results/latest.json' }],
+      ],
   use: {
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

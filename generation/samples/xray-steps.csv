@@ -1,0 +1,10 @@
+Issue key,Summary,Priority,Precondition,Step #,Action,Expected Result
+SD-101,Ürün sepete eklenince rozet güncellenir,High,"<p>Kullanıcı <b>standard_user</b> ile giriş yapmış.</p><p>Sepet boş.</p>",1,"1. Ürün listesinde &quot;Sauce Labs Backpack&quot; kartını bul","Kart görünür, fiyatı $29.99"
+SD-101,Ürün sepete eklenince rozet güncellenir,High,"<p>Kullanıcı <b>standard_user</b> ile giriş yapmış.</p><p>Sepet boş.</p>",2,"2. &quot;Add to cart&quot; butonuna tıkla","Buton metni &quot;Remove&quot; olur<br>Sepet rozeti 1 gösterir"
+SD-101,Ürün sepete eklenince rozet güncellenir,High,"<p>Kullanıcı <b>standard_user</b> ile giriş yapmış.</p><p>Sepet boş.</p>",3,"3. Sepet ikonuna tıkla","Sepette Sauce Labs Backpack &amp; 1 adet listelenir"
+,,,,,,
+SD-102,Checkout formunda soyad zorunludur,Medium,Kullanıcı giriş yapmış ve sepette en az 1 ürün var.,2,Step 2: First Name alanına &quot;Ayşe&quot; yaz&nbsp;ve Last Name alanını boş bırak,
+SD-102,Checkout formunda soyad zorunludur,Medium,Kullanıcı giriş yapmış ve sepette en az 1 ürün var.,1,Step 1: Sepet sayfasında &quot;Checkout&quot; butonuna tıkla,Checkout: Your Information sayfası açılır
+SD-102,Checkout formunda soyad zorunludur,Medium,Kullanıcı giriş yapmış ve sepette en az 1 ürün var.,3,"Step 3: Postal Code alanına 34000 yaz, &quot;Continue&quot; butonuna tıkla","&quot;Error: Last Name is required&quot; mesajı görünür<br/>Kullanıcı aynı sayfada kalır"
+SD-103,Menüden çıkış yapılır,Low,Kullanıcı giriş yapmış.,1,Adım 1 - Sol üstteki menü butonunu aç,Menü açılır
+,,,,2,Adım 2 - &quot;Logout&quot; bağlantısına tıkla,Giriş sayfasına dönülür ve Login butonu görünür

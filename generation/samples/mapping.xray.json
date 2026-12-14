@@ -1,0 +1,9 @@
+{
+  "_note": "Our fields -> the export's column names. Values can also be a list of alternatives. Optional: \"sheet\" (xlsx sheet name), \"layout\": \"auto\" | \"case\" | \"step\". Columns not listed (e.g. Priority) are ignored.",
+  "id": "Issue key",
+  "title": "Summary",
+  "preconditions": "Precondition",
+  "stepNo": "Step #",
+  "steps": "Action",
+  "expected": "Expected Result"
+}

@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { collectFailures, loadHistory, readReport, type FailedTest } from './report';
 import { CATEGORIES, classifyBaseline, classifyWithLLM, llmProvider, type Category, type Verdict } from './classify';
+import { LLMError, describeLLM } from '../shared/llm';
+import { mask } from './mask';
+import { causeLine, groupBy, groupId, normalizeError, signature } from './group';
 
 // .env varsa yükle (Node 20.12+)
 try {
@@ -44,6 +47,13 @@ export interface TriageItem extends Verdict {
   history: FailedTest['history'];
   /** LLM modunda çağrı başarısız olup kural tabanlıya düşüldüyse true */
   fallback?: boolean;
+  /** Maskelenmiş hata mesajı (gruplama ve aksiyon taslakları için) */
+  errorMessage?: string;
+  /** Kök neden grubu: kategori + normalize edilmiş hata */
+  groupId?: string;
+  cause?: string;
+  /** Kararı kim verdi: "anthropic / claude-sonnet-5-5 (real model)", "mock (no real model)" veya "kural tabanlı" */
+  source?: string;
 }
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
@@ -65,10 +75,20 @@ function toMarkdown(items: TriageItem[], mode: string): string {
   const fallbacks = items.filter((i) => i.fallback).length;
   if (fallbacks)
     lines.push(`> ⚠️ **${fallbacks}/${items.length} test LLM hatası nedeniyle kural tabanlı sınıflandırıldı.** Bu sonuçlar LLM sonucu değildir.`, '');
+
+  // Önce kök nedene göre gruplar: aynı nedenden kırılan 10 test tek satır
+  const groups = groupBy(items.map((i) => ({ ...i, errorMessage: i.errorMessage ?? '' })));
+  lines.push(`## Kök nedene göre (${items.length} test, ${groups.length} neden)`, '');
+  for (const g of groups) {
+    const n = g.items.length;
+    lines.push(`- ${EMOJI[g.category as Category]} **${n} test, 1 neden:** ${g.cause} · ${g.category} · \`${g.id}\``);
+    if (n > 1) lines.push(`  - ${g.items.map((i) => i.title).join(' · ')}`);
+  }
+  lines.push('', '## Kategoriye göre', '');
   for (const cat of CATEGORIES) {
     const group = items.filter((i) => i.category === cat);
     if (!group.length) continue;
-    lines.push(`## ${EMOJI[cat]} ${cat} (${group.length})`, '');
+    lines.push(`### ${EMOJI[cat]} ${cat} (${group.length})`, '');
     for (const g of group.sort((a, b) => b.confidence - a.confidence)) {
       const hist = g.history.runs ? ` · geçmiş ${g.history.failures}/${g.history.runs}` : '';
       lines.push(`- **${g.title}** — \`${g.file}:${g.line}\` · güven %${Math.round(g.confidence * 100)}${hist}`);
@@ -106,7 +126,7 @@ async function main() {
 
   const history = loadHistory(path.join(ROOT, 'results/history'));
   const failures = collectFailures(readReport(reportPath), history, ROOT);
-  const mode = useBaseline ? 'kural tabanlı' : `LLM: ${llmProvider()} / ${process.env.LLM_MODEL ?? 'varsayılan model'}`;
+  const mode = useBaseline ? 'kural tabanlı, model yok' : `LLM: ${describeLLM()}`;
   console.log(`🔎 ${failures.length} başarısız test bulundu (${mode})\n`);
 
   const started = Date.now();
@@ -116,11 +136,16 @@ async function main() {
     try {
       verdict = useBaseline ? classifyBaseline(f) : await classifyWithLLM(f);
     } catch (e) {
+      // Wrong key / rejected parameter: every test would fail the same way. Stop instead of
+      // quietly turning the whole run into a rule-based one.
+      if (e instanceof LLMError && e.kind === 'config') throw e;
       console.warn(`⚠️  ${f.title}: ${(e as Error).message} -> kural tabanlıya düşüldü`);
       verdict = { ...classifyBaseline(f), reason: `(LLM hatası, kural tabanlı) ${classifyBaseline(f).reason}` };
       fallback = true;
     }
     console.log(`${EMOJI[verdict.category]} ${verdict.category.padEnd(11)} %${String(Math.round(verdict.confidence * 100)).padStart(3)}  ${f.title}`);
+    const errorMessage = mask(f.errorMessage);
+    const sig = signature(verdict.category, errorMessage);
     return {
       title: f.title,
       file: f.file,
@@ -128,6 +153,10 @@ async function main() {
       history: f.history,
       ...verdict,
       ...(fallback ? { fallback } : {}),
+      errorMessage,
+      groupId: groupId(sig),
+      cause: causeLine(normalizeError(errorMessage)),
+      source: useBaseline || fallback ? 'kural tabanlı' : describeLLM(),
     } satisfies TriageItem;
   });
 
@@ -143,6 +172,7 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e);
+  if (e instanceof LLMError) console.error(`\n❌ LLM ayarı hatası, triage durduruldu: ${e.message}`);
+  else console.error(e);
   process.exit(1);
 });

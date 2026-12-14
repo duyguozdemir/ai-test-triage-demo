@@ -115,9 +115,9 @@ function evaluateAttempt(dir: string, resultsDir: string, ids: string[], exp: Re
   return out;
 }
 
-const { file, ids: only } = parseArgs();
+const { file, map, ids: only } = parseArgs();
 console.log(`Spreadsheet: ${path.relative(process.cwd(), file)}`);
-const cases = selectCases(await readCases(file), only);
+const cases = selectCases(await readCases(file, map), only);
 const exp = readExpectations();
 reportCoverage(cases, exp);
 console.log('');
@@ -178,6 +178,18 @@ writeJson(path.join(RESULTS_DIR, 'summary.json'), {
 const fmtV = (a: Attempt) => `${ICON[a.verdict]} ${a.verdict}${a.cause ? ` (${a.cause})` : ''}`;
 const md: string[] = [];
 md.push('# Part 3: generated tests evaluation', '');
+// real model / mock, from the model recorded per generated case
+const genModels = Object.entries((llm.generate?.cases ?? {}) as Record<string, { model: string }>)
+  .filter(([id]) => allIds.includes(id))
+  .map(([, c]) => c.model);
+const kind = !genModels.length
+  ? 'model unknown (no generation stats)'
+  : genModels.every((m) => m === 'mock')
+    ? 'mock'
+    : genModels.some((m) => m === 'mock')
+      ? 'real model + mock (mixed)'
+      : 'real model';
+md.push(`> **${kind}**${genModels.length ? ` · ${[...new Set(genModels)].join(', ')}` : ''}`, '');
 md.push(
   `Spreadsheet: \`${path.relative(process.cwd(), file)}\` · ${allIds.length} case(s), ${ids.length} scored, ${unscored.length} not scored`,
   '',
@@ -248,7 +260,8 @@ if (notRunning.length) {
 }
 
 // Actionable hints: missing files need gen, files without results need gen:run
-const fileArg = file === DEFAULT_CASES_FILE ? '' : ` --file ${path.relative(process.cwd(), file)}`;
+const fileArg =
+  (file === DEFAULT_CASES_FILE ? '' : ` --file ${path.relative(process.cwd(), file)}`) + (map ? ` --map ${path.relative(process.cwd(), map)}` : '');
 const noFile = allIds.filter((id) => first[id].cause === 'no generated file');
 const notRun = allIds.filter((id) => first[id].cause === 'not run yet');
 const hints: string[] = [];

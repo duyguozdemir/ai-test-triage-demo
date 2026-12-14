@@ -16,7 +16,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { callLLM, llmConfigured } from '../healing/llm';
+import { callLLM, llmProvider as llmConfigured } from '../shared/llm';
+import { mockGenerationModel } from './mock-model';
 import {
   GEN_DIR,
   MAX_TOKENS,
@@ -39,10 +40,10 @@ const OUT_DIR = path.join(GEN_DIR, 'generated');
 const REPAIRED_DIR = path.join(GEN_DIR, 'generated-repaired');
 const RAW_DIR = path.join(RESULTS_DIR, 'raw');
 
-const { file, force, ids, flags } = parseArgs();
+const { file, map, force, ids, flags } = parseArgs();
 if (flags.length) console.warn(`⚠ Unknown option(s) ignored: ${flags.join(' ')}`);
 console.log(`Spreadsheet: ${path.relative(process.cwd(), file)}`);
-const all = await readCases(file);
+const all = await readCases(file, map);
 reportCoverage(all, readExpectations());
 
 const selected = selectCases(all, ids);
@@ -75,7 +76,7 @@ const results = await mapLimit(cases, 3, async (c) => {
   let response = '';
   let error: string | undefined;
   try {
-    response = await callLLM(SYSTEM_PROMPT, user, MAX_TOKENS);
+    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS, mock: mockGenerationModel });
   } catch (e) {
     error = (e as Error).message;
   }
