@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { callLLM, llmProvider as llmConfigured } from '../shared/llm';
+import { mockGenerationModel } from './mock-model';
 import {
   GEN_DIR,
   MAX_TOKENS,
@@ -75,7 +76,7 @@ const results = await mapLimit(cases, 3, async (c) => {
   let response = '';
   let error: string | undefined;
   try {
-    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS });
+    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS, mock: mockGenerationModel });
   } catch (e) {
     error = (e as Error).message;
   }

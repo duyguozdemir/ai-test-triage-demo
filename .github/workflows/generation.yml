@@ -1,0 +1,115 @@
+name: Test generation demo (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'mock = replays the committed tests, no API calls. real = uses ANTHROPIC_API_KEY / OPENAI_API_KEY secret (falls back to mock if none is set)'
+        type: choice
+        options: [mock, real]
+        default: mock
+      file:
+        description: 'Spreadsheet or export (.xlsx / .csv)'
+        default: generation/manual-cases.xlsx
+      map:
+        description: 'Optional mapping.json for a test management export, e.g. generation/samples/mapping.xray.json'
+        default: ''
+      cases:
+        description: 'Optional case IDs, space separated (empty = all). Real model: one LLM call per case'
+        default: ''
+      repair:
+        description: 'Also run gen:repair (one extra LLM call per failing test with a real model)'
+        type: boolean
+        default: false
+
+jobs:
+  generation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+
+      - name: Pick model
+        id: llm
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          if [ "$MODEL" = "real" ] && { [ -n "$ANTHROPIC_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; }; then
+            echo "provider=" >> "$GITHUB_OUTPUT"
+            echo "label=real model" >> "$GITHUB_OUTPUT"
+          else
+            [ "$MODEL" = "real" ] && echo "::warning::Real model requested, but no ANTHROPIC_API_KEY / OPENAI_API_KEY secret is set. Running with the mock."
+            echo "provider=mock" >> "$GITHUB_OUTPUT"
+            echo "label=mock" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build arguments
+        id: args
+        env:
+          FILE: ${{ inputs.file }}
+          MAP: ${{ inputs.map }}
+        run: |
+          ARGS="--file $FILE"
+          [ -n "$MAP" ] && ARGS="$ARGS --map $MAP"
+          echo "args=$ARGS" >> "$GITHUB_OUTPUT"
+
+      - name: gen:inspect (no LLM call)
+        env:
+          ARGS: ${{ steps.args.outputs.args }}
+        run: npm run gen:inspect -- $ARGS | tee results-inspect.txt
+
+      - name: gen + gen:run
+        env:
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CASES: ${{ inputs.cases }}
+          ARGS: ${{ steps.args.outputs.args }}
+        run: |
+          # --force: every case is (re)generated, so the report reflects this run
+          npm run gen -- $ARGS --force $CASES
+          npm run gen:run -- $ARGS $CASES
+
+      - name: gen:repair
+        if: inputs.repair
+        env:
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CASES: ${{ inputs.cases }}
+          ARGS: ${{ steps.args.outputs.args }}
+        run: npm run gen:repair -- $ARGS $CASES
+
+      - name: gen:evaluate
+        env:
+          CASES: ${{ inputs.cases }}
+          ARGS: ${{ steps.args.outputs.args }}
+        run: npm run gen:evaluate -- $ARGS $CASES
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Test generation (${{ steps.llm.outputs.label }})"
+            echo '```'
+            cat results-inspect.txt 2>/dev/null | sed -n '/^File/,/^Rows/p'
+            echo '```'
+            cat generation/results/summary.md 2>/dev/null || echo "No summary (see the logs)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generation-results
+          path: |
+            generation/results/
+            generation/generated/

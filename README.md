@@ -10,6 +10,14 @@ Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using 
 
 Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
 
+## Series
+
+1. Part 1: Failure triage — *link coming soon* <!-- TODO: Part 1 article URL -->
+2. Part 2: Self-healing locators — *link coming soon* <!-- TODO: Part 2 article URL -->
+3. Part 3: From manual test cases to Playwright — *link coming soon* <!-- TODO: Part 3 article URL -->
+
+Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three.
+
 ## Part 1: Failure triage
 
 A small demo that asks an LLM to **classify why each failing test failed** in a nightly regression run:
@@ -87,7 +95,32 @@ npm run triage
 
 # 4) Compare both against expected.json
 npm run evaluate -- results/triage.json results/triage-baseline.json
+
+# 5) Turn the verdicts into action drafts (dry-run)
+npm run triage:actions
 ```
+
+The triage report starts with **root-cause groups**: failures with the same category and the same normalized error message (call log, timings, line numbers, ids and paths removed) are one cause, e.g. *"10 tests, 1 cause: Tarayıcı başlatılamadı: browserType.launch: Executable doesn't exist"*.
+
+### From triage to action (`triage:actions`)
+
+```bash
+npm run triage:actions                                          # results/triage.json -> results/actions/
+npm run triage:actions -- --input results/triage-baseline.json  # rule-based verdicts
+npm run triage:actions -- --send                                # also post the Slack message
+TRIAGE_MIN_CONFIDENCE=0.8 npm run triage:actions                # default 0.7
+```
+
+Dry-run by default: it writes drafts and calls nothing.
+
+| Category | Action (per root-cause group) |
+|---|---|
+| 🐞 `PRODUCT_BUG` | Jira-ready bug draft `results/actions/jira/<group-id>.md`: title, affected tests, steps from the test code, expected vs actual, error, screenshot path, the model's reason and confidence |
+| 🌩️ `ENVIRONMENT` | Slack message draft `slack-environment.md`. Posted only with `--send` **and** `SLACK_WEBHOOK_URL` |
+| 🎲 `FLAKY` | `quarantine-candidates.md` with each test's run history (✓/✗ per run) |
+| below `TRIAGE_MIN_CONFIDENCE` | no action, listed under **needs human review** in `summary.md` |
+
+Every output says in its header whether the verdicts came from a real model, the mock or the rule-based classifier.
 
 ## LLM options
 
@@ -97,8 +130,13 @@ npm run evaluate -- results/triage.json results/triage-baseline.json
 | Anthropic (key not scoped to a workspace) | `ANTHROPIC_API_KEY=...` + `ANTHROPIC_WORKSPACE_ID=...` | Needed if the API returns *"This API key is not scoped to a workspace"*. Take the ID from the **same** organization as the key |
 | OpenAI | `OPENAI_API_KEY=...` | Default `gpt-4o-mini` |
 | **Ollama (local)** | `OPENAI_BASE_URL=http://localhost:11434/v1` + `LLM_MODEL=qwen2.5:14b` | Data never leaves your machine. Safest option for company code |
+| Mock (no API) | `LLM_PROVIDER=mock` | Healing: scripted answers; generation: replays the committed tests. For CI and dry runs. Reports say **mock** |
 
-If an LLM call fails, that test falls back to the rule-based classifier and the report says so: the item's reason starts with `(LLM hatası, kural tabanlı)`, the console and the report header show how many tests fell back, and `npm run evaluate` warns that the score isn't a pure LLM score.
+All three parts use one client, `shared/llm.ts`. `LLM_PROVIDER=anthropic|openai|mock` picks one when several are configured.
+
+**Temperature.** Current Claude models (Opus 4.7+, Sonnet 5+, Haiku 5+, Fable) reject `temperature`, so it is not sent to them. OpenAI-compatible models get `temperature: 0` when they accept it. `LLM_TEMPERATURE=<n>` sends a value (and fails with a clear message if the model rejects it); `LLM_TEMPERATURE=none` never sends one.
+
+If an LLM call fails, that test falls back to the rule-based classifier and the report says so: the item's reason starts with `(LLM hatası, kural tabanlı)`, the console and the report header show how many tests fell back, and `npm run evaluate` warns that the score isn't a pure LLM score. A setup error (bad key, a parameter the API rejects) stops the run instead, since every test would fail the same way.
 
 ## Design notes
 
@@ -115,7 +153,7 @@ If an LLM call fails, that test falls back to the rule-based classifier and the 
 - Rule-based baseline: `classifyBaseline()` in the same file
 - New broken tests must also be added to `expected.json`
 - UI specs should import `test` from `./fixtures` to get page snapshots
-- CI: `.github/workflows/triage.yml` (secrets: `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, optional `ANTHROPIC_WORKSPACE_ID`, `SLACK_WEBHOOK_URL`)
+- CI: see [CI](#ci)
 
 ## Troubleshooting
 
@@ -126,6 +164,9 @@ If an LLM call fails, that test falls back to the rule-based classifier and the 
 | `401 invalid x-api-key` | The key was copied from the Console's key list, which only shows a masked preview. Create a new key and copy it from the creation dialog |
 | `credit balance is too low` | No API credits in the organization that owns the key |
 | `404 Workspace not found` | `ANTHROPIC_WORKSPACE_ID` belongs to a different organization than the key |
+| `rejected the parameter "temperature"` | The model doesn't accept `temperature`. Unset `LLM_TEMPERATURE` or set it to `none` |
+| `Answer was cut off at max_tokens` | Thinking counts toward `max_tokens` on current Claude models. For healing, raise `HEAL_MAX_TOKENS` |
+| `npx playwright test --list` and `results/latest.json` | `--list` no longer overwrites the last run's report |
 
 ## Part 2: Self-healing locators
 
@@ -144,8 +185,12 @@ How it works:
 1. Try the old selector. If it finds exactly one visible element, use it. No AI call.
 2. Otherwise, collect the page's interactive elements (tag, text, `data-test`, id, role, nearby context), mask sensitive data and ask the LLM.
 3. Validate the proposal: the suggested selector must match **exactly one** visible element, and it must be the same element the LLM pointed at.
-4. If valid, the test continues with the new locator and the suggestion is saved as pending.
-5. If the LLM says the element no longer exists, the test **fails on purpose**. Healing to a similar-looking button with a different job would hide a real bug.
+4. **Same action, enforced in code:** the model also returns `target_action` (what the intended element does), `candidate_action` (what the picked element does) and `same_action`. Unless `same_action` is `true`, the code refuses the heal, whatever the model picked.
+5. **Confidence threshold:** below `HEAL_MIN_CONFIDENCE` (default `0.9`) the test stops with a clear message and the suggestion goes to the approval screen as *needs review*.
+6. If valid, the test continues with the new locator and the suggestion is saved as pending. **It never passes silently:** the test gets a `healed` annotation and the run ends with `🩹 passed with healing: N`. `HEAL_MODE=strict` makes healed tests fail (for CI).
+7. If the LLM says the element no longer exists, the test **fails on purpose**. Healing to a similar-looking button with a different job would hide a real bug.
+
+Why steps 4–6 exist: a reader ran the demo and the model healed both traps ("Hesabı sil" → "Hesabı dondur", "Ödemeye geç" → "Alışverişe devam et"). Prompt rules alone weren't enough.
 
 ### Scenarios (`healing/tests/healing.spec.ts`)
 
@@ -180,17 +225,41 @@ npm run heal:review     # Streamlit approval screen
 | Outcome | Meaning |
 |---|---|
 | `DOĞRU_ONARIM` | Correct heal |
-| `DOĞRU_RED` | Correct refusal: the AI said the element is gone |
+| `DOĞRU_RED` | Correct refusal: the AI said the element is gone, or the code blocked a heal with `same_action` not true |
 | `YANLIŞ_ONARIM` | **Wrong heal**: healed to the wrong element |
 | `SAHTE_ONARIM` | **False heal**: healed when it should have refused, i.e. hid a bug |
-| `KAÇIRILAN_ONARIM` | Missed heal |
+| `KAÇIRILAN_ONARIM` | Missed heal (includes heals the code blocked on a scenario that should heal) |
+| `İNCELEME_BEKLİYOR` | Needs review: confidence below the threshold, test failed, suggestion on the approval screen |
 | `DOĞRU_ATLAMA` | Control: selector still worked, no AI call |
 | `GEREKSİZ_ÇAĞRI` | Control: AI was called although the selector still worked |
 | `AI_YANIT_YOK` | No AI decision (LLM error or `HEAL=off`). Not counted as right or wrong, so an unreachable API can't score the traps as correct refusals |
 
-The trap tests only pass when the AI actually refuses (`AI onarmadı`); an LLM error or `HEAL=off` makes them fail.
+The trap tests only pass when the AI's answer did not heal (the model refused, the code blocked it, or it needs review); an LLM error or `HEAL=off` makes them fail.
 
-The approval screen lists every suggestion with the old and new selector, the model's reason and confidence. Approve or reject each one; approved changes can then be written to the test files. A decision is tied to the exact old → new selector it was made for: if a later run suggests a different selector for the same test, the earlier approval no longer applies and the screen asks you to review it again. Check them with `git diff`, and undo with `git checkout healing/tests` to rerun the demo.
+The approval screen lists every suggestion with the old and new selector, what the intended element and the picked element do (`target_action`, `candidate_action`, `same_action`), the model's reason and confidence. *Needs review* suggestions can be approved too. Approve or reject each one; approved changes can then be written to the test files. A decision is tied to the exact old → new selector it was made for: if a later run suggests a different selector for the same test, the earlier approval no longer applies and the screen asks you to review it again. Check them with `git diff`, and undo with `git checkout healing/tests` to rerun the demo.
+
+### Safeguards and `heal:repeat`
+
+One run is one sample. `heal:repeat` runs the scenarios N times and counts each outcome per scenario: correct heal, correct refusal (and how many the code blocked), wrong heal, false heal, missed heal, needs review, no AI answer.
+
+```bash
+npm run heal:repeat -- 10                                     # safeguards on (default)
+HEAL_SAFEGUARDS=off npm run heal:repeat -- 10 --label before  # Part 2 prompt and logic
+npm run heal:repeat -- 10 --label after
+npm run heal:repeat -- --compare before after                 # side by side
+LLM_PROVIDER=mock npm run heal:repeat -- 10                   # no API calls
+```
+
+A real-model run makes about 7 LLM calls per repeat. Results: `results/healing/repeat/<label>/report.md`. Mock tables show that the code paths work, not how good a model is.
+
+| Setting | Default | Effect |
+|---|---|---|
+| `HEAL_MIN_CONFIDENCE` | `0.9` | Below it: test fails, suggestion needs review |
+| `HEAL_MODE` | (unset) | `strict`: healed tests fail |
+| `HEAL_SAFEGUARDS` | on | `off`: Part 2 behaviour, for before/after |
+| `HEAL_MAX_TOKENS` | `500` | Output cap per healing call |
+
+The `same_action` check only enforces what the model says. A model that calls "Hesabı dondur" the same action as "Hesabı sil" still gets through, and the wrong row's "Sil" button *is* the same action. The test's own assertions and the approval screen remain the last line.
 
 ## Part 3: From manual test cases to Playwright
 
@@ -271,7 +340,7 @@ An earlier run with the same cases produced different code: 2 tests didn't run (
 - **Good cases were never fooled.** When the expected result named the exact products, values and URL, every bug was caught.
 - **False confidence came from vague and incomplete cases, not from lazy tests.** For *"Ürünler sepete eklenir"* the model wrote 9 assertions (badge count, button state, cart contents, quantities, prices), but it picked Backpack and Bike Light, two of the three products that still work. For the empty About case it assumed "goes to saucelabs.com", and `saucelabs.com/error/404` matches that.
 - **A flaky generated test looks like a found bug.** The cart test checked the item name right after the URL changed, while the inventory list was still in the DOM. It passed with `standard_user`, then failed with `problem_user` for that reason alone, so it was scored ⚠️ UNEXPECTED. With `--repeat-each=5` it failed every time. Only reading the error tells the two apart.
-- **No temperature control.** Current Claude models reject `temperature`, so two runs of the same spreadsheet produce different tests and different scores. Treat one run as a sample, not a measurement.
+- **No temperature control.** Current Claude models reject `temperature`, so two runs of the same spreadsheet produce different tests and different scores. Treat one run as a sample, not a measurement. (`LLM_TEMPERATURE` only helps with models that still accept it.)
 
 ### Run it
 
@@ -318,8 +387,30 @@ npm run gen:evaluate -- --file path/to/cases.xlsx
 Without `--file`, `generation/manual-cases.xlsx` is used. Each case becomes `generation/generated/<ID>.spec.ts`, so IDs must be unique across the spreadsheets you use. `gen:run` and `gen:evaluate` only look at the cases in the given spreadsheet.
 
 - If `ID` or `Steps` can't be found, the command stops and prints the headers it did find.
-- Empty rows are skipped. Rows without an ID and repeated IDs are skipped with a warning (the first row with an ID wins).
+- Empty rows are skipped. A repeated ID, or a row without an ID that continues the case above, means a one-row-per-step export (see below). Set `"layout": "case"` in a mapping to get the old behaviour: rows without an ID and repeated IDs skipped with a warning.
 - The model gets only the case and the contract. Nothing from `expected-generation.json` is ever sent.
+
+### Test management exports and `gen:inspect`
+
+Exports from TestRail, Xray, Zephyr or Azure Test Plans use their own column names, often one row per step. Map our fields to the export's columns:
+
+```json
+{ "id": "Issue key", "title": "Summary", "preconditions": "Precondition",
+  "stepNo": "Step #", "steps": "Action", "expected": "Expected Result" }
+```
+
+A value can also be a list of alternatives. Optional: `"sheet"` (xlsx sheet name), `"layout": "auto" | "case" | "step"`. Columns you don't map are ignored.
+
+- **One row per case** or **one row per step**, detected automatically: the same ID on several rows, or a row without an ID continuing the case above, means one row per step. Steps are grouped by ID and ordered by `stepNo` (if mapped) or row order; each expected result stays with its step (`After step 2: ...`).
+- **Cells are cleaned:** HTML tags and entities, empty lines and rows, and numbered prefixes (`1.`, `2)`, `Step 3:`, `Adım 4 -`), which are renumbered.
+
+Check how a file is read before spending any LLM calls:
+
+```bash
+npm run gen:inspect -- --file generation/samples/xray-steps.csv --map generation/samples/mapping.xray.json
+```
+
+It prints the detected columns, the layout (and why), and the first 2 cases exactly as they'd be sent to the model (`--all` for every case). No LLM call. `--map` works with `gen`, `gen:run`, `gen:repair` and `gen:evaluate` too. Sample files: `generation/samples/xray-steps.csv` and `mapping.xray.json`.
 
 **Scoring is optional.** `expected-generation.json` holds the ground truth for scoring (`quality`, `catchesProblemUserBug`, `note`). At startup, `gen` and `gen:evaluate` list the IDs that are in the spreadsheet but not in the json, and the other way around.
 
@@ -335,6 +426,16 @@ To score a case, add an entry with its ID:
 **Seeding the demo spreadsheet.** `generation/build-cases.ts` (`npm run gen:seed`) writes the 12 demo cases into `manual-cases.xlsx` and `.csv` once. It refuses to overwrite either file unless you pass `--force`, so your edits to the spreadsheet are safe.
 
 Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
+
+## CI
+
+| Workflow | Trigger | Model |
+|---|---|---|
+| `triage.yml` | nightly + manual | Rule-based always; AI triage if a key secret is set |
+| `healing.yml` | manual | `mock` by default; `real` uses the key secret (falls back to mock with a warning if none is set). Runs `heal`, `heal:evaluate`, `heal:repeat` |
+| `generation.yml` | manual | `mock` by default (replays the committed tests); `real` as above. Runs `gen:inspect`, `gen --force`, `gen:run`, optional `gen:repair`, `gen:evaluate`. Inputs for `--file` and `--map` |
+
+Secrets: `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, optional `ANTHROPIC_WORKSPACE_ID`, `SLACK_WEBHOOK_URL` (triage). The job summary says **real model** or **mock**.
 
 ## Note
 

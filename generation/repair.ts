@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { callLLM, llmProvider as llmConfigured } from '../shared/llm';
+import { mockGenerationModel } from './mock-model';
 import {
   GEN_DIR,
   MAX_TOKENS,
@@ -67,7 +68,7 @@ const results = await mapLimit(failing, 3, async (c) => {
   let response = '';
   let callError: string | undefined;
   try {
-    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS });
+    response = await callLLM({ system: SYSTEM_PROMPT, user, maxTokens: MAX_TOKENS, mock: mockGenerationModel });
   } catch (e) {
     callError = (e as Error).message;
   }

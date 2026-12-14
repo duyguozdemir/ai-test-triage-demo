@@ -1,0 +1,91 @@
+name: Self-healing demo (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'mock = scripted fake model, no API calls. real = uses ANTHROPIC_API_KEY / OPENAI_API_KEY secret (falls back to mock if none is set)'
+        type: choice
+        options: [mock, real]
+        default: mock
+      runs:
+        description: 'heal:repeat runs. Real model: about 7 LLM calls per run, plus 7 for the single heal run'
+        default: '3'
+      heal_mode:
+        description: 'strict = healed tests fail'
+        type: choice
+        options: [default, strict]
+        default: default
+      min_confidence:
+        description: 'HEAL_MIN_CONFIDENCE'
+        default: '0.9'
+
+jobs:
+  healing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HEAL_MIN_CONFIDENCE: ${{ inputs.min_confidence }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+
+      - name: Pick model
+        id: llm
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          if [ "$MODEL" = "real" ] && { [ -n "$ANTHROPIC_API_KEY" ] || [ -n "$OPENAI_API_KEY" ]; }; then
+            echo "provider=" >> "$GITHUB_OUTPUT"
+            echo "label=real model" >> "$GITHUB_OUTPUT"
+          else
+            [ "$MODEL" = "real" ] && echo "::warning::Real model requested, but no ANTHROPIC_API_KEY / OPENAI_API_KEY secret is set. Running with the mock."
+            echo "provider=mock" >> "$GITHUB_OUTPUT"
+            echo "label=mock" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Healing run + evaluation
+        env:
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          HEAL_MODE: ${{ inputs.heal_mode == 'strict' && 'strict' || '' }}
+        run: |
+          npm run heal | tee results-heal.txt
+          npm run heal:evaluate | tee results-evaluate.txt
+
+      - name: heal:repeat
+        env:
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RUNS: ${{ inputs.runs }}
+        run: npm run heal:repeat -- "$RUNS" --label ci
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Self-healing (${{ steps.llm.outputs.label }})"
+            echo '```'
+            grep -A12 "passed with healing" results-heal.txt || true
+            echo '```'
+            echo '```'
+            cat results-evaluate.txt 2>/dev/null || true
+            echo '```'
+            cat results/healing/repeat/ci/report.md 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: healing-results
+          path: results/healing/
