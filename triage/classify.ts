@@ -110,6 +110,8 @@ export function classifyBaseline(t: FailedTest): Verdict {
     suggested_action: '-',
   });
 
+  if (/browserType\.launch|Executable doesn't exist|Failed to launch|Target page, context or browser has been closed/i.test(msg))
+    return v('ENVIRONMENT', 'Tarayıcı başlatılamadı');
   if (/ENOTFOUND|ECONNREFUSED|ECONNRESET|EAI_AGAIN|getaddrinfo|socket hang up|net::ERR_/i.test(msg))
     return v('ENVIRONMENT', 'Ağ/DNS hatası');
   if (/Received:\s*5\d\d\b/.test(msg)) return v('ENVIRONMENT', '5xx yanıt');

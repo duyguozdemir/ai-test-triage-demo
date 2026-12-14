@@ -16,6 +16,8 @@ export interface FailedTest {
   testSource: string;
   pageSnapshot: string;
   history: { runs: number; failures: number };
+  /** Playwright's failure screenshot, relative to the project root (if any) */
+  screenshot?: string;
 }
 
 interface PwResult {
@@ -134,6 +136,29 @@ export function extractPageSnapshot(result: PwResult, rootDir: string): string {
   return snap ? snap[1].trim().slice(0, 3_000) : '';
 }
 
+function screenshotPath(result: PwResult, rootDir: string): string | undefined {
+  const att = result.attachments?.find((a) => a.name === 'screenshot' && a.path);
+  return att?.path ? path.relative(rootDir, path.isAbsolute(att.path) ? att.path : path.join(rootDir, att.path)) : undefined;
+}
+
+/** Ordered pass/fail per run for one test: "✓✗✓" (oldest first), for quarantine lists. */
+export function runTimeline(dir: string, title: string): string {
+  if (!fs.existsSync(dir)) return '';
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => {
+      try {
+        const o = outcomes(readReport(path.join(dir, f))).get(title);
+        return o === 'passed' ? '✓' : o === 'failed' ? '✗' : '';
+      } catch {
+        return '';
+      }
+    })
+    .join('');
+}
+
 export function stripComments(code: string): string {
   return code
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -172,6 +197,7 @@ export function collectFailures(
       testSource: extractTestSource(spec.file, spec.line, rootDir),
       pageSnapshot: extractPageSnapshot(result, rootDir),
       history: history.get(spec.title) ?? { runs: 0, failures: 0 },
+      screenshot: screenshotPath(result, rootDir),
     });
   }
   return failures;

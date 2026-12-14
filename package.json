@@ -9,6 +9,7 @@
     "test:history": "tsx scripts/run-history.ts",
     "triage": "tsx triage/triage.ts",
     "triage:baseline": "tsx triage/triage.ts --baseline",
+    "triage:actions": "tsx triage/actions.ts",
     "evaluate": "tsx triage/evaluate.ts",
     "typecheck": "tsc --noEmit",
     "heal": "playwright test -c playwright.healing.config.ts || true",
