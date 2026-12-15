@@ -53,7 +53,7 @@ function sourceOf(i: TriageItem, input: string): string {
 
 /** "real model" / "mock" / "rule-based" for the header of every output. */
 function kindOf(sources: string[]): string {
-  const kinds = new Set(sources.map((s) => (s.includes('mock') ? 'mock' : s.includes('real model') ? 'real model' : s === 'kural tabanlı' ? 'rule-based (no model)' : s.startsWith('LLM (') ? 'model not recorded' : s)));
+  const kinds = new Set(sources.map((s) => (s.includes('mock') ? 'mock' : s.includes('real model') ? s : s === 'kural tabanlı' ? 'rule-based (no model)' : s.startsWith('LLM (') ? 'model not recorded' : s)));
   return [...kinds].join(' + ');
 }
 

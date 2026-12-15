@@ -77,11 +77,16 @@ export function modelKind(): 'real model' | 'mock' | 'no model' {
   return p === 'mock' ? 'mock' : p ? 'real model' : 'no model';
 }
 
-/** "anthropic / claude-sonnet-5-5 (real model)" or "mock (no real model)" for report headers. */
+/** "real model: anthropic / claude-sonnet-5-5", "real model: qwen2.5:7b via Ollama (local)" or "mock (no real model)" for report headers. */
 export function describeLLM(): string {
   const p = llmProvider();
   if (p === 'mock') return 'mock (no real model)';
-  return p ? `${p} / ${modelName(p)} (real model)` : 'no LLM configured';
+  if (!p) return 'no LLM configured';
+  // Ollama's OpenAI-compatible API listens on port 11434 by default
+  // An explicit LLM_TEMPERATURE goes into every report header, so runs with different sampling are not mixed up
+  const t = process.env.LLM_TEMPERATURE?.trim() ? `, temperature ${process.env.LLM_TEMPERATURE.trim()}` : '';
+  if (p === 'openai' && /:11434\b/.test(process.env.OPENAI_BASE_URL ?? '')) return `real model: ${modelName(p)} via Ollama (local)${t}`;
+  return `real model: ${p} / ${modelName(p)}${t}`;
 }
 
 /** Whether the model accepts `temperature`. Known rejecters are listed; unknown models are assumed to accept it. */

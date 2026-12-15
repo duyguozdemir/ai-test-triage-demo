@@ -25,7 +25,7 @@
  *  c. Onarılan test sessizce geçmez: "healed" annotation'ı + raporda "passed with healing: N".
  *     HEAL_MODE=strict onarılan testi FAIL ettirir (CI için).
  *
- * HEAL=off: healing kapalı. HEAL_SAFEGUARDS=off: a ve b kapalı, eski prompt (önce/sonra ölçümü için).
+ * HEAL=off: healing kapalı. HEAL_SAFEGUARDS=off: a, b ve c kapalı, eski prompt (Part 2 davranışı; önce/sonra ölçümü için).
  */
 import type { Locator, Page, TestInfo } from '@playwright/test';
 import { expect, test } from '@playwright/test';
@@ -67,7 +67,7 @@ export interface HealRecord {
   /** 'safeguards' (varsayılan) veya 'legacy' (HEAL_SAFEGUARDS=off) */
   mode?: 'safeguards' | 'legacy';
   minConfidence?: number;
-  /** "anthropic / claude-sonnet-5-5 (real model)" veya "mock (no real model)" */
+  /** "real model: qwen2.5:7b via Ollama (local)", "real model: anthropic / claude-sonnet-5-5" veya "mock (no real model)" */
   llm?: string;
 }
 
@@ -308,10 +308,12 @@ ${candidates.map((c) => JSON.stringify(c)).join('\n')}`,
   const rec = await finish({ status: 'healed', newSelector: verdict.selector, confidence: verdict.confidence, reason: verdict.reason, truthMatch, ...actions });
   console.log(`🩹 ${rec.test}: ${rec.oldSelector} -> ${rec.newSelector} (${pct(rec.confidence)})`);
 
-  // c) Onarılan test sessizce geçmez
-  testInfo.annotations.push({ type: 'healed', description: `${rec.oldSelector} -> ${rec.newSelector} (${pct(rec.confidence)})` });
-  if (process.env.HEAL_MODE === 'strict')
-    expect.soft(false, `HEAL_MODE=strict: test onarımla ilerledi (${rec.oldSelector} -> ${rec.newSelector}). Selector'ı onaylayıp koda yaz.`).toBe(true);
+  // c) Onarılan test sessizce geçmez (HEAL_SAFEGUARDS=off: Part 2 gibi, sadece konsol satırı)
+  if (guarded) {
+    testInfo.annotations.push({ type: 'healed', description: `${rec.oldSelector} -> ${rec.newSelector} (${pct(rec.confidence)})` });
+    if (process.env.HEAL_MODE === 'strict')
+      expect.soft(false, `HEAL_MODE=strict: test onarımla ilerledi (${rec.oldSelector} -> ${rec.newSelector}). Selector'ı onaylayıp koda yaz.`).toBe(true);
+  }
 
   // data-heal-idx temizlendiği için yeni selector'ın kendisini döndür
   return page.locator(verdict.selector!);

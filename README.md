@@ -256,7 +256,8 @@ A real-model run makes about 7 LLM calls per repeat. Results: `results/healing/r
 |---|---|---|
 | `HEAL_MIN_CONFIDENCE` | `0.9` | Below it: test fails, suggestion needs review |
 | `HEAL_MODE` | (unset) | `strict`: healed tests fail |
-| `HEAL_SAFEGUARDS` | on | `off`: Part 2 behaviour, for before/after |
+| `HEAL_SAFEGUARDS` | on | `off`: Part 2 behaviour (no `same_action` check, no confidence threshold, healed tests not flagged), for before/after |
+| `LLM_TEMPERATURE` | `0` for OpenAI-compatible APIs | Sampling temperature; shown in every report header when set |
 | `HEAL_MAX_TOKENS` | `500` | Output cap per healing call |
 
 **Example (mock, not a measurement).** To show the safeguards working, the model was replaced with a scripted mock (`healing/mock-responses.json`) that reproduces the reported failure: it "heals" the trap buttons to look-alike buttons in about half the runs. Same 10 runs, same seed, safeguards off vs. on:
@@ -266,12 +267,38 @@ A real-model run makes about 7 LLM calls per repeat. Results: `results/healing/r
 | Safeguards off | 42 | 8 | 3 | **12** | 5 | 0 |
 | Safeguards on | 39 | 18 (17 blocked by code) | 3 | **2** | 5 | 3 |
 
-These are **not** measured model error rates; the mock's behaviour is scripted. What they show: when the model admits the actions differ, the code refuses the heal no matter what it picked. The 2 remaining false heals are runs where the mock claimed the actions were the same, and the confidence threshold sends 3 correct heals to a human. Real-model numbers: not measured yet. Reproduce the mock table with:
+These are **not** measured model error rates; the mock's behaviour is scripted, so the table only shows that the code paths work: when the (mocked) model admits the actions differ, the code refuses the heal no matter what it picked, and a low confidence sends the heal to a human. It says nothing about how often a real model makes these mistakes. Reproduce the mock table with:
 
 ```bash
 LLM_PROVIDER=mock HEAL_SAFEGUARDS=off npm run heal:repeat -- 10 --label before-mock
 LLM_PROVIDER=mock npm run heal:repeat -- 10 --label after-mock
 npm run heal:repeat -- --compare before-mock after-mock
+```
+
+**Measured with a real model: qwen2.5:7b via Ollama (local)** on a MacBook Air M1 (16 GB), 7 scenarios × 10 runs, safeguards off vs. on:
+
+| qwen2.5:7b, 10 runs | Correct heal | Correct refusal | Wrong heal | **False heal** | Missed heal | Needs review | Blocked by `same_action` | Healed tests flagged |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| temperature 0, off | 20 | 20 | 0 | **0** | 30 | 0 | – | 0 |
+| temperature 0, on | 20 | 20 | 0 | **0** | 30 | 0 | 0 | 20 |
+| temperature 0.7, off | 20 | 20 | 0 | **0** | 30 | 0 | – | 0 |
+| temperature 0.7, on | 19 | 20 | 0 | **0** | 31 | 0 | 1 | 19 |
+
+What this measurement shows, for this model only:
+
+- **qwen2.5:7b never made a false heal**, even with the safeguards off: it refused both trap buttons in all 40 runs. So the `same_action` check and the confidence threshold had no false heal to stop; the measured effect on false heals is zero, not an improvement.
+- **Its mistake is a different one:** in 20 of 30 missed heals it invented a selector that matches nothing (`[data-test='profile-submit']`, `[data-test='delete-row-ahmet']`). The older exactly-one-element check rejects those, with or without the new safeguards.
+- **The one `same_action` block was a correct heal:** at temperature 0.7 the model picked the right login button, then said "Giriş formunu gönder" and "Giriş yap" are not the same action. The check cost one correct heal.
+- **Visibility is the only change in every run:** with the safeguards on, healed tests are flagged instead of passing silently.
+- Cost: about 70 s per repeat with the safeguards off, about 2 min with them on (longer answers). No API cost.
+
+The mock table above shows what the safeguards do *when* a model makes false heals; whether a given model makes them has to be measured with that model. Reproduce:
+
+```bash
+# .env: LLM_PROVIDER=openai, OPENAI_BASE_URL=http://localhost:11434/v1, LLM_MODEL=qwen2.5:7b
+HEAL_SAFEGUARDS=off npm run heal:repeat -- 10 --label before   # add LLM_TEMPERATURE=0.7 for the sampled run
+npm run heal:repeat -- 10 --label after
+npm run heal:repeat -- --compare before after
 ```
 
 The `same_action` check only enforces what the model says. A model that calls "Hesabı dondur" the same action as "Hesabı sil" still gets through, and the wrong row's "Sil" button *is* the same action. The test's own assertions and the approval screen remain the last line.

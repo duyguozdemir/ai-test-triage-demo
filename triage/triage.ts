@@ -52,7 +52,7 @@ export interface TriageItem extends Verdict {
   /** Kök neden grubu: kategori + normalize edilmiş hata */
   groupId?: string;
   cause?: string;
-  /** Kararı kim verdi: "anthropic / claude-sonnet-5-5 (real model)", "mock (no real model)" veya "kural tabanlı" */
+  /** Kararı kim verdi: "real model: anthropic / claude-sonnet-5-5", "mock (no real model)" veya "kural tabanlı" */
   source?: string;
 }
 

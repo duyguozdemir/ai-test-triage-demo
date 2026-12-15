@@ -173,6 +173,17 @@ function compare(a?: string, b?: string) {
   }
   const tot = (s: Summary, c: Outcome) => s.scenarios.reduce((x, r) => x + (r.counts[c] ?? 0), 0);
   lines.push(`| **Total** | | ${cols.map((c) => `**${tot(A, c)} → ${tot(B, c)}**`).join(' | ')} |`);
+  const sum = (s: Summary, f: (r: Summary['scenarios'][number]) => number) => s.scenarios.reduce((x, r) => x + f(r), 0);
+  lines.push(
+    '',
+    '### Heals stopped by each safeguard',
+    '',
+    `| Safeguard | ${A.label} | ${B.label} |`,
+    '|---|---:|---:|',
+    `| a) same_action check (blocked by code) | ${sum(A, (r) => r.blockedByCode)} | ${sum(B, (r) => r.blockedByCode)} |`,
+    `| b) confidence threshold (sent to human review) | ${tot(A, 'İNCELEME_BEKLİYOR')} | ${tot(B, 'İNCELEME_BEKLİYOR')} |`,
+    `| c) healed-test visibility (healed tests flagged, not blocked) | ${sum(A, (r) => r.passedWithHealing)} | ${sum(B, (r) => r.passedWithHealing)} |`,
+  );
   const md = lines.join('\n') + '\n';
   const out = path.join(ROOT_DIR, `compare-${a}-vs-${b}.md`);
   fs.writeFileSync(out, md);

@@ -15,6 +15,10 @@ export default class HealingReporter implements Reporter {
   }
 
   onEnd(_result: FullResult) {
+    if (process.env.HEAL_SAFEGUARDS === 'off') {
+      console.log('\n🩹 healed-test visibility off (HEAL_SAFEGUARDS=off): healed tests are not annotated or counted, as in Part 2');
+      return;
+    }
     const passed = this.healed.filter((h) => h.passed);
     const strict = process.env.HEAL_MODE === 'strict';
     console.log(`\n🩹 passed with healing: ${passed.length}${strict ? ' (HEAL_MODE=strict: healed tests fail)' : ''}`);
