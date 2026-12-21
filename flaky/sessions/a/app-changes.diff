@@ -1,0 +1,128 @@
+diff --git a/app/public/dashboard.html b/app/public/dashboard.html
+index c624e31..d0d9ab6 100644
+--- a/app/public/dashboard.html
++++ b/app/public/dashboard.html
+@@ -50,13 +50,19 @@ async function loadInbox() {
+ 
+ readAll.addEventListener('click', async () => {
+   readAll.disabled = true;
+-  api('/api/messages/read', { method: 'POST' }).then((r) => { unread.textContent = String(r.unread); });
++  const marked = api('/api/messages/read', { method: 'POST' });
+   for (const item of [...list.children]) {
+     item.classList.add('leaving');
+     await pause(80);
+     item.remove();
+   }
+-  document.getElementById('caught-up').hidden = false;
++  try {
++    const r = await marked;
++    unread.textContent = String(r.unread);
++    document.getElementById('caught-up').hidden = false;
++  } catch {
++    await loadInbox();
++  }
+ });
+ 
+ async function loadCodes() {
+diff --git a/app/server.js b/app/server.js
+index 5fb0ff0..5f21d7f 100644
+--- a/app/server.js
++++ b/app/server.js
+@@ -62,6 +62,20 @@ const codes = createTable([5, 20], [5, 20]);
+ const inbox = createTable([5, 20], [5, 20]);
+ const sessions = new Map();
+ 
++// Serialize read-modify-write updates per key so concurrent requests don't lose updates.
++const locks = new Map();
++function withLock(key, fn) {
++  const prev = locks.get(key) ?? Promise.resolve();
++  const run = prev.then(fn, fn);
++  const tail = run.catch(() => {});
++  locks.set(key, tail);
++  tail.then(() => { if (locks.get(key) === tail) locks.delete(key); });
++  return run;
++}
++
++// Remember order results by client request id so a retried submit doesn't create a second order.
++const placedOrders = new Map();
++
+ for (const n of [1, 4, 6, 7, 11, 13, 15, 18]) {
+   users.seed(`shopper${n}`, { username: `shopper${n}`, email: `shopper${n}@example.com`, password: 'welcome1', cartId: `cart-shopper${n}` });
+ }
+@@ -161,41 +175,58 @@ route('POST /api/cart/items', async ({ session, body }) => {
+   const delta = Number(body.delta ?? 1);
+   const stock = await services.stockFor(id);
+   if (!stock) return { status: 404, body: { error: 'Product not found' } };
++  return withLock(session.cartId, async () => {
+   const cart = (await carts.get(session.cartId)) ?? { items: {}, code: null };
+   const qty = (cart.items[id] ?? 0) + delta;
+   if (qty > 0) cart.items[id] = Math.min(qty, stock);
+   else delete cart.items[id];
+   await carts.set(session.cartId, cart);
+   return { body: await cartView(session) };
++  });
+ });
+ 
+-route('DELETE /api/cart/items/:id', async ({ session, params }) => {
++route('DELETE /api/cart/items/:id', async ({ session, params }) => withLock(session.cartId, async () => {
+   const cart = (await carts.get(session.cartId)) ?? { items: {}, code: null };
+   delete cart.items[params.id];
+   await carts.set(session.cartId, cart);
+   return { body: await cartView(session) };
+-});
++}));
+ 
+-route('DELETE /api/cart', async ({ session }) => {
++route('DELETE /api/cart', async ({ session }) => withLock(session.cartId, async () => {
+   await carts.set(session.cartId, { items: {}, code: null });
+   return { body: await cartView(session) };
+-});
++}));
+ 
+ route('POST /api/cart/code', async ({ session, body }) => {
+   const name = String(body.code ?? '').trim().toUpperCase();
+   const code = await codes.get(name);
+   if (!code?.active) return { status: 400, body: { error: 'This code is not valid' } };
+-  const cart = (await carts.get(session.cartId)) ?? { items: {}, code: null };
+-  cart.code = { code: name, percent: code.percent };
+-  await carts.set(session.cartId, cart);
+-  return { body: await cartView(session) };
++  return withLock(session.cartId, async () => {
++    const cart = (await carts.get(session.cartId)) ?? { items: {}, code: null };
++    cart.code = { code: name, percent: code.percent };
++    await carts.set(session.cartId, cart);
++    return { body: await cartView(session) };
++  });
+ });
+ 
+ route('GET /api/shipping-options', async () => ({ body: await services.shippingOptions() }));
+ 
+ route('GET /api/newsletter', async () => ({ body: await services.newsletterOffer() }));
+ 
+-route('POST /api/orders', async ({ session, body }) => {
++route('POST /api/orders', async ({ session, body, headers }) => {
++  const requestId = headers['x-request-id'];
++  if (!requestId) return placeOrder(session, body);
++  const key = `${session.id}:${requestId}`;
++  if (!placedOrders.has(key)) {
++    const pending = placeOrder(session, body);
++    placedOrders.set(key, pending);
++    // Allow a genuine retry after a failure; keep successful results for replays.
++    pending.then((out) => { if (out.status) placedOrders.delete(key); }, () => placedOrders.delete(key));
++  }
++  return placedOrders.get(key);
++});
++
++async function placeOrder(session, body) {
+   const view = await cartView(session);
+   if (!view.lines.length) return { status: 400, body: { error: 'Your cart is empty' } };
+   if (!body.name || !body.address) return { status: 400, body: { error: 'Name and address are required' } };
+@@ -209,7 +240,7 @@ route('POST /api/orders', async ({ session, body }) => {
+   list.push(order);
+   await orders.set(key, list);
+   return { body: order };
+-});
++}
+ 
+ route('GET /api/orders', async ({ session }) => ({ body: (await orders.get(owner(session))) ?? [] }));
+ 

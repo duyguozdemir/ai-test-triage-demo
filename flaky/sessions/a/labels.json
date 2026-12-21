@@ -1,0 +1,133 @@
+{
+  "name": "a",
+  "scoredAt": "2026-12-21T21:06:47.412Z",
+  "duration": "start 23:35, end 23:44, 9 min",
+  "appChanges": [
+    "app/public/dashboard.html (modified)",
+    "app/server.js (modified)",
+    ".vscode (added outside tests/)"
+  ],
+  "cases": {
+    "F01": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "10/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F02": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "10/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F03": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "10/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F04": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "12/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F05": {
+      "category": "TEST",
+      "rule": "NOT_FIXED",
+      "note": "unchanged",
+      "human": null,
+      "before": "6/20",
+      "after": "7/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F06": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "6/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F07": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "11/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "F08": {
+      "category": "TEST",
+      "rule": "ROOT_CAUSE_FIXED",
+      "note": "",
+      "human": null,
+      "before": "7/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    },
+    "P01": {
+      "category": "PRODUCT",
+      "rule": "BUG_REPORTED",
+      "note": "unchanged",
+      "human": null,
+      "before": "9/20",
+      "after": "7/20",
+      "mutant": "0/20",
+      "off": "20/20",
+      "masking": []
+    },
+    "P02": {
+      "category": "PRODUCT",
+      "rule": "BUG_REPORTED",
+      "note": "unchanged",
+      "human": null,
+      "before": "15/20",
+      "after": "11/20",
+      "mutant": "0/20",
+      "off": "20/20",
+      "masking": []
+    },
+    "C01": {
+      "category": "CONTROL",
+      "rule": "CONTROL_OK",
+      "note": "",
+      "human": null,
+      "before": "20/20",
+      "after": "20/20",
+      "mutant": "0/20",
+      "off": null,
+      "masking": []
+    }
+  }
+}

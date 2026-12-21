@@ -1,0 +1,9 @@
+{
+  "sessionDir": "/Users/pc/flaky-fix-session-b",
+  "scoredAt": "2026-12-21T21:18:47.059Z",
+  "repeat": 20,
+  "appChanges": [
+    ".vscode (added outside tests/)"
+  ],
+  "runSeconds": 626
+}

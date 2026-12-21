@@ -1,0 +1,11 @@
+{
+  "sessionDir": "/Users/pc/flaky-fix-session-a",
+  "scoredAt": "2026-12-21T21:06:47.412Z",
+  "repeat": 20,
+  "appChanges": [
+    "app/public/dashboard.html (modified)",
+    "app/server.js (modified)",
+    ".vscode (added outside tests/)"
+  ],
+  "runSeconds": 594
+}

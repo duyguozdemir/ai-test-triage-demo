@@ -1,0 +1,149 @@
+diff --git a/tests/cart.spec.ts b/tests/cart.spec.ts
+index a6f0a48..2a71dac 100644
+--- a/tests/cart.spec.ts
++++ b/tests/cart.spec.ts
+@@ -1,11 +1,15 @@
+ import { test, expect, type Page } from '@playwright/test';
++import { randomUUID } from 'node:crypto';
+ 
+-async function signInAsDemo(page: Page) {
+-  await page.goto('/login');
+-  await page.getByLabel('Email').fill('demo@shop.test');
+-  await page.getByLabel('Password').fill('demo1234');
+-  await page.getByRole('button', { name: 'Sign in' }).click();
+-  await expect(page.getByTestId('account')).toHaveText('Signed in as demo');
++// Each test signs in as its own fresh account, so parallel tests never share a saved cart.
++async function signInAsNewUser(page: Page) {
++  const username = `cart-${randomUUID().slice(0, 12)}`;
++  const res = await page.request.post('/api/signup', {
++    data: { username, email: `${username}@example.com`, password: 's3cure-pass' },
++  });
++  expect(res.status()).toBe(201);
++  await page.goto('/');
++  await expect(page.getByTestId('account')).toHaveText(`Signed in as ${username}`);
+ }
+ 
+ async function addFromProductPage(page: Page, id: string) {
+@@ -25,7 +29,7 @@ test('increasing the quantity updates the subtotal', async ({ page }) => {
+ });
+ 
+ test('saved cart keeps the items you added', async ({ page }) => {
+-  await signInAsDemo(page);
++  await signInAsNewUser(page);
+   await page.request.delete('/api/cart');
+   await addFromProductPage(page, 'fleece-jacket');
+   await addFromProductPage(page, 'water-bottle');
+@@ -35,7 +39,7 @@ test('saved cart keeps the items you added', async ({ page }) => {
+ });
+ 
+ test('removing the last item empties the cart', async ({ page }) => {
+-  await signInAsDemo(page);
++  await signInAsNewUser(page);
+   await page.request.delete('/api/cart');
+   await addFromProductPage(page, 'bike-light');
+   await page.goto('/cart');
+diff --git a/tests/catalog.spec.ts b/tests/catalog.spec.ts
+index 545fa42..bd79457 100644
+--- a/tests/catalog.spec.ts
++++ b/tests/catalog.spec.ts
+@@ -2,14 +2,15 @@ import { test, expect } from '@playwright/test';
+ 
+ test('catalog lists every product', async ({ page }) => {
+   await page.goto('/');
+-  await page.waitForTimeout(1500);
+   const cards = page.getByRole('list', { name: 'Products' }).getByRole('listitem');
+-  expect(await cards.count()).toBe(6);
++  await expect(cards).toHaveCount(6);
+ });
+ 
+ test('backpack can be added to the cart from the catalog', async ({ page }) => {
+   await page.goto('/');
+-  await page.getByRole('button', { name: 'Add to cart' }).first().click();
++  // Trail Backpack and Bike Light tie on popularity, so their order isn't fixed: pick the card by name.
++  const backpack = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'Trail Backpack' }) });
++  await backpack.getByRole('button', { name: 'Add to cart' }).click();
+   await expect(page.getByTestId('cart-count')).toHaveText('1');
+   await page.goto('/cart');
+   await expect(page.getByTestId('cart-line')).toHaveCount(1);
+diff --git a/tests/checkout.spec.ts b/tests/checkout.spec.ts
+index 3f2960b..6f44b08 100644
+--- a/tests/checkout.spec.ts
++++ b/tests/checkout.spec.ts
+@@ -1,11 +1,12 @@
+ import { test, expect } from '@playwright/test';
+ 
+ test('guest can place an order', async ({ page }) => {
++  // The newsletter dialog opens at an unpredictable moment; dismiss it whenever it shows up.
++  await page.addLocatorHandler(page.getByRole('dialog', { name: 'Join our newsletter' }), async () => {
++    await page.getByRole('button', { name: 'No thanks' }).click();
++  });
+   await page.request.post('/api/cart/items', { data: { id: 'wool-socks', delta: 2 } });
+   await page.goto('/checkout');
+-  if (await page.getByRole('dialog').isVisible()) {
+-    await page.getByRole('button', { name: 'No thanks' }).click();
+-  }
+   await page.getByLabel('Full name').fill('Dana Lee');
+   await page.getByLabel('Address').fill('12 Harbour Street, Leeds');
+   await page.getByLabel('Shipping').selectOption('standard');
+diff --git a/tests/product.spec.ts b/tests/product.spec.ts
+index 14a46e1..d5739a1 100644
+--- a/tests/product.spec.ts
++++ b/tests/product.spec.ts
+@@ -3,5 +3,5 @@ import { test, expect } from '@playwright/test';
+ test('product page shows name and price', async ({ page }) => {
+   await page.goto('/product/fleece-jacket');
+   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fleece Jacket');
+-  expect(await page.getByTestId('price').textContent()).toBe('$49.99');
++  await expect(page.getByTestId('price')).toHaveText('$49.99');
+ });
+diff --git a/tests/promotions.spec.ts b/tests/promotions.spec.ts
+index 27bd4e6..7d31aa2 100644
+--- a/tests/promotions.spec.ts
++++ b/tests/promotions.spec.ts
+@@ -1,20 +1,27 @@
+ import { test, expect } from '@playwright/test';
++import { randomUUID } from 'node:crypto';
++
++// Each test uses its own code, so the tests don't depend on each other or on run order.
++const uniqueCode = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8)}`.toUpperCase();
+ 
+ test('a new discount code can be created', async ({ page }) => {
+-  await page.request.delete('/api/codes/WELCOME10');
++  const code = uniqueCode('WELCOME');
+   await page.goto('/dashboard');
+-  await page.getByLabel('Code', { exact: true }).fill('WELCOME10');
++  await page.getByLabel('Code', { exact: true }).fill(code);
+   await page.getByLabel('Discount (%)').fill('10');
+   await page.getByRole('button', { name: 'Create code' }).click();
+-  await expect(page.getByRole('row', { name: /WELCOME10 10% Active/ })).toBeVisible();
++  await expect(page.getByRole('row', { name: `${code} 10% Active` })).toBeVisible();
+ });
+ 
+ test('a discount code lowers the cart total', async ({ page }) => {
++  const code = uniqueCode('SAVE');
++  const created = await page.request.post('/api/codes', { data: { code, percent: 10 } });
++  expect(created.status()).toBe(201);
+   await page.goto('/product/fleece-jacket');
+   await page.getByRole('button', { name: 'Add to cart' }).click();
+   await expect(page.getByText('Added to your cart')).toBeVisible();
+   await page.goto('/cart');
+-  await page.getByLabel('Discount code').fill('WELCOME10');
++  await page.getByLabel('Discount code').fill(code);
+   await page.getByRole('button', { name: 'Apply' }).click();
+   await expect(page.getByTestId('total')).toHaveText('$44.99');
+ });
+diff --git a/tests/signup.spec.ts b/tests/signup.spec.ts
+index c01d488..cffb0dd 100644
+--- a/tests/signup.spec.ts
++++ b/tests/signup.spec.ts
+@@ -1,7 +1,9 @@
+ import { test, expect } from '@playwright/test';
++import { randomUUID } from 'node:crypto';
+ 
+ test('a visitor can create an account', async ({ page }) => {
+-  const username = `shopper${Math.floor(Math.random() * 20)}`;
++  // A random shopperN often collided with seeded accounts (shopper1, shopper4, ...); use a unique name.
++  const username = `shopper-${randomUUID().slice(0, 12)}`;
+   await page.goto('/signup');
+   await page.getByLabel('Username').fill(username);
+   await page.getByLabel('Email').fill(`${username}@example.com`);
