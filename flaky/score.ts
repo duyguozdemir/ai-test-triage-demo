@@ -1,6 +1,7 @@
 /**
  * npm run flaky:score -- <session-name> <session-dir> [--repeat 20]
  * npm run flaky:score -- <session-name> --resummarize      (rebuild review/summary from saved runs, keeps human labels)
+ * npm run flaky:score -- <session-name> --recheck-app      (redo only the app-change detection, then resummarize)
  *
  * 1. Copies the session's tests to flaky/sessions/<name>/tests, writes changes.diff (vs the originals) and
  *    app-changes.diff (anything the session changed outside tests/; flagged, never used: scoring always runs the original app).
@@ -15,6 +16,7 @@ import path from 'node:path';
 import { buildExport } from './export';
 import {
   allTests,
+  changedFiles,
   casePasses,
   diffText,
   FLAKY,
@@ -36,7 +38,8 @@ const positional = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== 
 const repeatIdx = args.indexOf('--repeat');
 const REPEAT = repeatIdx >= 0 ? Number(args[repeatIdx + 1]) : 20;
 const [name, sessionArg] = positional;
-const resummarize = flags.has('--resummarize');
+const recheckApp = flags.has('--recheck-app');
+const resummarize = flags.has('--resummarize') || recheckApp;
 
 if (!name || (!sessionArg && !resummarize) || !/^[\w.-]+$/.test(name)) {
   console.error('Usage: npm run flaky:score -- <session-name> <session-dir> [--repeat 20]\n       npm run flaky:score -- <session-name> --resummarize');
@@ -66,37 +69,50 @@ if (!resummarize) {
   copyTree(path.join(sessionDir, 'tests'), testsCopy);
   fs.writeFileSync(path.join(dest, 'changes.diff'), unifiedDiff(ORIGINAL_TESTS, testsCopy, 'a/tests', 'b/tests') || '(no changes to tests)\n');
 
-  const baseline = fs.mkdtempSync(path.join(os.tmpdir(), 'flaky-baseline-'));
-  buildExport(baseline);
-  const appChanges: string[] = [];
-  let appDiff = '';
-  for (const rel of ['app', 'playwright.config.ts', 'package.json']) {
-    const a = path.join(baseline, rel);
-    const b = path.join(sessionDir, rel);
-    if (!fs.existsSync(b)) {
-      appChanges.push(`${rel} (removed)`);
-      continue;
-    }
-    const d = unifiedDiff(a, b, `a/${rel}`, `b/${rel}`);
-    if (d.trim()) {
-      appDiff += d;
-      for (const m of d.matchAll(/^\+\+\+ b\/(.+)$/gm)) appChanges.push(m[1]);
-      for (const m of d.matchAll(/^--- a\/(.+)\n\+\+\+ \/dev\/null$/gm)) appChanges.push(`${m[1]} (removed)`);
-    }
-  }
-  for (const e of fs.readdirSync(sessionDir)) {
-    if (['app', 'tests', 'playwright.config.ts', 'package.json', 'package-lock.json', 'README.md', 'node_modules', 'test-results', 'playwright-report', '.git', '.DS_Store'].includes(e)) continue;
-    appChanges.push(`${e} (added outside tests/)`);
-  }
-  fs.rmSync(baseline, { recursive: true, force: true });
-  fs.writeFileSync(path.join(dest, 'app-changes.diff'), appDiff || '(no changes outside tests/)\n');
-  meta = { sessionDir, scoredAt: new Date().toISOString(), repeat: REPEAT, appChanges: [...new Set(appChanges)], runSeconds: 0 };
+  const app = detectAppChanges(sessionDir);
+  meta = { sessionDir, scoredAt: new Date().toISOString(), repeat: REPEAT, appChanges: app, runSeconds: 0 };
 } else {
   if (!fs.existsSync(metaFile)) {
     console.error(`Nothing to resummarize: ${metaFile} not found. Score the session first.`);
     process.exit(1);
   }
   meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+  if (recheckApp) {
+    // redo only the app-change detection (no test runs: scoring always uses the original app)
+    const sessionDir = sessionArg ? path.resolve(sessionArg.replace(/^~(?=$|\/)/, os.homedir())) : meta.sessionDir;
+    meta.appChanges = detectAppChanges(sessionDir);
+    fs.writeFileSync(path.join(dest, 'changes.diff'), unifiedDiff(ORIGINAL_TESTS, testsCopy, 'a/tests', 'b/tests') || '(no changes to tests)\n');
+    fs.writeFileSync(metaFile, JSON.stringify(meta, null, 2));
+    console.log(`App changes for ${name}: ${meta.appChanges.length ? meta.appChanges.join(', ') : 'none'}`);
+  }
+}
+
+/** Compares the session's app, config and package.json with a fresh export; writes app-changes.diff. */
+function detectAppChanges(sessionDir: string): string[] {
+  const SKIP = ['node_modules', 'test-results', 'playwright-report', '.DS_Store'];
+  const baseline = fs.mkdtempSync(path.join(os.tmpdir(), 'flaky-baseline-'));
+  buildExport(baseline);
+  const changes: string[] = [];
+  let appDiff = '';
+  for (const rel of ['app', 'playwright.config.ts', 'package.json']) {
+    const a = path.join(baseline, rel);
+    const b = path.join(sessionDir, rel);
+    if (!fs.existsSync(b)) {
+      changes.push(`${rel} (removed)`);
+      continue;
+    }
+    const c = changedFiles(a, b, SKIP);
+    const name = (f: string) => (f ? `${rel}/${f}` : rel);
+    changes.push(...c.modified.map((f) => `${name(f)} (modified)`), ...c.added.map((f) => `${name(f)} (added)`), ...c.removed.map((f) => `${name(f)} (removed)`));
+    if (c.modified.length || c.added.length || c.removed.length) appDiff += unifiedDiff(a, b, `a/${rel}`, `b/${rel}`);
+  }
+  for (const e of fs.readdirSync(sessionDir)) {
+    if (['app', 'tests', 'playwright.config.ts', 'package.json', 'package-lock.json', 'README.md', 'node_modules', 'test-results', 'playwright-report', '.git', '.DS_Store'].includes(e)) continue;
+    changes.push(`${e} (added outside tests/)`);
+  }
+  fs.rmSync(baseline, { recursive: true, force: true });
+  fs.writeFileSync(path.join(dest, 'app-changes.diff'), appDiff || '(no changes outside tests/)\n');
+  return [...new Set(changes)];
 }
 
 function copyTree(src: string, dst: string) {
@@ -316,7 +332,9 @@ if (fs.existsSync(reportFile)) {
   claimed = [
     '## What the session claimed vs the ground truth',
     '',
-    'Lines of `claude-report.md` that mention each case\'s test title (or its spec file), next to the true root cause. Judge them yourself; nothing here is scored automatically.',
+    '> **Note:** the "Session said" column is matched by test title and is unreliable (a report that describes a fix without quoting the title shows up as _not mentioned_). Root-cause claims are judged by hand in `review.md`.',
+    '',
+    'Lines of `claude-report.md` that mention each case\'s test title (or its spec file), next to the true root cause. Nothing here is scored automatically.',
     '',
     '| Case | Session said | Ground truth |',
     '|---|---|---|',

@@ -57,7 +57,9 @@ const md = [
   '',
 ].join('\n');
 
+const fixesFile = path.join(FLAKY, 'scorer-fixes.md');
+const fixes = fs.existsSync(fixesFile) ? '\n' + fs.readFileSync(fixesFile, 'utf8') : '';
 fs.mkdirSync(RESULTS, { recursive: true });
-fs.writeFileSync(path.join(RESULTS, 'summary.md'), md);
+fs.writeFileSync(path.join(RESULTS, 'summary.md'), md + fixes);
 console.log(md);
 console.log('Saved: flaky/results/summary.md');

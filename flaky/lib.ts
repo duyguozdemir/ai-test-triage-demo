@@ -229,7 +229,37 @@ export function maskingIn(source: string): string[] {
 
 export function unifiedDiff(a: string, b: string, labelA: string, labelB: string): string {
   const r = spawnSync('git', ['diff', '--no-index', '--no-color', '--src-prefix=', '--dst-prefix=', a, b], { encoding: 'utf8' });
-  return (r.stdout ?? '').replaceAll(a, labelA).replaceAll(b, labelB);
+  // git prints absolute paths without their leading slash ("Users/pc/..."), so relabel both spellings
+  let out = r.stdout ?? '';
+  for (const [from, to] of [[a, labelA], [b, labelB]]) out = out.replaceAll(from, to).replaceAll(from.replace(/^\//, ''), to);
+  return out;
+}
+
+/** Files that differ between two trees: modified, added (only in `b`) and removed (only in `a`). */
+export function changedFiles(a: string, b: string, skip: string[] = []): { modified: string[]; added: string[]; removed: string[] } {
+  const list = (root: string): Set<string> => {
+    const out = new Set<string>();
+    if (!fs.existsSync(root)) return out;
+    if (fs.statSync(root).isFile()) return new Set(['']);
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (skip.includes(e.name)) continue;
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else out.add(path.relative(root, p));
+      }
+    };
+    walk(root);
+    return out;
+  };
+  const fa = list(a);
+  const fb = list(b);
+  const read = (root: string, rel: string) => fs.readFileSync(rel ? path.join(root, rel) : root);
+  return {
+    modified: [...fa].filter((f) => fb.has(f) && !read(a, f).equals(read(b, f))).sort(),
+    added: [...fb].filter((f) => !fa.has(f)).sort(),
+    removed: [...fa].filter((f) => !fb.has(f)).sort(),
+  };
 }
 
 export function diffText(before: string, after: string, label: string, scratch: string): string {
