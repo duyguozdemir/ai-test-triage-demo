@@ -11,3 +11,8 @@ generation/results/
 __pycache__/
 # compiled output from .ts sources
 healing/**/*.js
+
+# flaky experiment: raw Playwright runs (summaries are kept)
+flaky/results/runs/
+flaky/sessions/*/runs/
+flaky/sessions/*/.tmp/

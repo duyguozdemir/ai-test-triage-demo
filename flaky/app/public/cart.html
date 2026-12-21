@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cart · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <h1>Your cart</h1>
+  <p class="muted" id="empty" hidden>Your cart is empty</p>
+  <table id="lines" hidden>
+    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="totals" id="totals" hidden>
+    <span>Subtotal</span><strong data-testid="subtotal"></strong>
+    <span id="discount-label" hidden></span><strong data-testid="discount" hidden></strong>
+    <span>Total</span><strong data-testid="total"></strong>
+  </div>
+  <form id="code-form" hidden>
+    <label for="code">Discount code</label>
+    <input id="code" name="code" autocomplete="off">
+    <button type="submit">Apply</button>
+    <p class="error" id="code-error" hidden></p>
+  </form>
+  <p>
+    <button type="button" class="secondary" id="clear" hidden>Empty cart</button>
+    <a href="/checkout" id="checkout" hidden>Go to checkout</a>
+  </p>
+</main>
+<script type="module">
+import { api, el, money, renderHeader, setCartCount, showError } from '/app.js';
+
+renderHeader();
+const body = document.querySelector('#lines tbody');
+let pending = 0;
+
+function render(cart) {
+  setCartCount(cart.count);
+  const has = cart.lines.length > 0;
+  document.getElementById('empty').hidden = has;
+  for (const id of ['lines', 'totals', 'code-form', 'clear', 'checkout']) document.getElementById(id).hidden = !has;
+  body.replaceChildren(...cart.lines.map(row));
+  document.querySelector('[data-testid="subtotal"]').textContent = money(cart.subtotal);
+  document.querySelector('[data-testid="total"]').textContent = money(cart.total);
+  const label = document.getElementById('discount-label');
+  const discount = document.querySelector('[data-testid="discount"]');
+  label.hidden = discount.hidden = !cart.code;
+  label.textContent = cart.code ? `Discount (${cart.code})` : '';
+  discount.textContent = cart.code ? `-${money(cart.discount)}` : '';
+}
+
+function change(id, delta) {
+  pending++;
+  document.querySelector('[data-testid="subtotal"]').textContent = 'Updating…';
+  document.querySelector('[data-testid="total"]').textContent = 'Updating…';
+  api('/api/cart/items', { method: 'POST', body: { id, delta } })
+    .catch(() => null)
+    .finally(() => {
+      pending--;
+      if (!pending) load();
+    });
+}
+
+function row(line) {
+  return el('tr', { 'data-testid': 'cart-line' },
+    el('td', { text: line.name }),
+    el('td', { text: money(line.price) }),
+    el('td', {},
+      el('span', { class: 'qty' },
+        el('button', { type: 'button', class: 'secondary', 'aria-label': `Decrease quantity of ${line.name}`, text: '−', onclick: () => change(line.id, -1) }),
+        el('output', { 'aria-label': `Quantity of ${line.name}`, text: String(line.qty) }),
+        el('button', { type: 'button', class: 'secondary', 'aria-label': `Increase quantity of ${line.name}`, text: '+', onclick: () => change(line.id, 1) }),
+      ),
+    ),
+    el('td', {}, el('button', {
+      type: 'button',
+      class: 'secondary',
+      text: 'Remove',
+      'aria-label': `Remove ${line.name}`,
+      onclick: async () => render(await api(`/api/cart/items/${line.id}`, { method: 'DELETE' })),
+    })),
+  );
+}
+
+async function load() {
+  render(await api('/api/cart'));
+}
+
+document.getElementById('clear').addEventListener('click', async () => render(await api('/api/cart', { method: 'DELETE' })));
+
+document.getElementById('code-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const error = document.getElementById('code-error');
+  error.hidden = true;
+  try {
+    render(await api('/api/cart/code', { method: 'POST', body: { code: document.getElementById('code').value } }));
+  } catch (err) {
+    showError(error, err);
+  }
+});
+
+load();
+</script>
+</body>
+</html>

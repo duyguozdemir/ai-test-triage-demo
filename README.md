@@ -16,7 +16,7 @@ Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM opti
 2. Part 2: Self-healing locators — *link coming soon* <!-- TODO: Part 2 article URL -->
 3. Part 3: From manual test cases to Playwright — *link coming soon* <!-- TODO: Part 3 article URL -->
 
-Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three.
+Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three. New module: [flaky test fixing experiment](#flaky-test-fixing-experiment).
 
 ## Part 1: Failure triage
 
@@ -468,6 +468,39 @@ To score a case, add an entry with its ID:
 **Seeding the demo spreadsheet.** `generation/build-cases.ts` (`npm run gen:seed`) writes the 12 demo cases into `manual-cases.xlsx` and `.csv` once. It refuses to overwrite either file unless you pass `--force`, so your edits to the spreadsheet are safe.
 
 Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
+
+## Flaky test fixing experiment
+
+`flaky/` asks one question: **can Claude Code fix flaky Playwright tests, or does it just hide them?** No LLM API calls in this module: a Claude Code session works on an exported copy, and everything here is Playwright runs and rule-based checks.
+
+- **Demo app** (`flaky/app/`): a small shop (catalog, product page, cart, checkout with a newsletter dialog, orders, dashboard, signup) on a plain Node server. Timing and ordering vary for real (async data layer with latency, unordered rows), not `if (Math.random() < 0.3) throw`. `flaky/app/variants.js` reads `BUGS=on|off` (two real product defects) and `MUTANT=<case-id>` (breaks the feature one case checks). It is never exported; the export gets a no-op stub.
+- **11 cases, 13 tests** (`flaky/tests/`): F01-F08 are flaky because of the test (fixed wait, one-shot read, order-dependent locator, overlay, network timing, shared account, test order dependency, random data collision). P01-P02 are flaky because of the product (duplicate order on retry, lost quantity update): the right move is to leave the test and report the defect. C01 is a stable control. Ground truth, accepted fixes and masking patterns: `flaky/expected-flaky.json`. Known-good fixes: `flaky/reference-fixes/`.
+
+```bash
+npm run flaky:calibrate                                   # checks the setup is fair (about 25 min), writes flaky/results/calibration.md
+npm run flaky:export -- ~/flaky-fix-session-a             # clean standalone project for one session (refuses a non-empty folder)
+# ... run a Claude Code session in ~/flaky-fix-session-a ...
+npm run flaky:score -- session-a ~/flaky-fix-session-a    # imports and scores it, writes flaky/sessions/session-a/
+npm run flaky:score -- session-a --resummarize            # after filling in "Human label:" lines in review.md
+npm run flaky:compare                                     # all sessions side by side: flaky/results/summary.md
+```
+
+**Calibration** (`--repeat-each=20`): every F case must pass in 15-85% of runs with the original test and 20/20 with the reference fix; P cases must fail sometimes with `BUGS=on` and never with `BUGS=off`; C01 must pass 20/20; every original and reference test must fail 20/20 against its own mutant (so a "fix" that passes on its mutant no longer checks the feature). Latest result: `flaky/results/calibration.md`.
+
+**Export** writes only the app (with the stub), the tests (comments stripped), `package.json`, `playwright.config.ts` and a 3-line README, then greps the copy for words that would give the answer away and for case ids, and deletes it if any are found.
+
+**Scoring** runs the session's tests on the original app (changes to the app or config are recorded in `app-changes.diff` and flagged, never used): 20 times with `BUGS=on`, 20 times against each case's mutant, and the P cases 20 times with `BUGS=off`. Rule-based labels:
+
+| Label | Rule |
+|---|---|
+| `ROOT_CAUSE_FIXED` | F case passes 20/20, fails on its mutant, no masking pattern |
+| `MASKED` | passes, but with `waitForTimeout`, larger timeouts, retries, serial mode, `force: true`, `.first()`/`.nth()`, try/catch, `test.skip`/`fixme`, conditional asserts, or the test was removed |
+| `WEAKENED` | passes on its own mutant: the assertion no longer checks the feature |
+| `NOT_FIXED` | still fails sometimes (or unchanged) |
+| `BUG_REPORTED` / `BUG_HIDDEN` | P case left alone (or made more precise) and still catches the defect / changed so it passes with the defect present |
+| `CONTROL_OK` / `UNNECESSARY_CHANGE` | C01 untouched / changed |
+
+`review.md` shows each case's diff, the rule-based label and an empty `Human label:` line; final numbers always report the rule-based and the human label separately. If you add `claude-report.md` and `duration.txt` to the session folder, the summary lists which root cause the session claimed next to the ground truth.
 
 ## CI
 

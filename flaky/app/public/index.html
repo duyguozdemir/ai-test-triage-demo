@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shop · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <h1>Products</h1>
+  <label for="search">Search products</label>
+  <input id="search" class="search" type="search" placeholder="Name of a product" autocomplete="off">
+  <p class="muted" id="status">Loading products…</p>
+  <ul class="grid" id="products" aria-label="Products"></ul>
+</main>
+<script type="module">
+import { api, el, money, renderHeader, setCartCount } from '/app.js';
+
+renderHeader();
+const list = document.getElementById('products');
+const status = document.getElementById('status');
+let latest = 0;
+
+async function load(q = '') {
+  const ticket = ++latest;
+  status.textContent = 'Loading products…';
+  status.hidden = false;
+  const rows = await api(q ? `/api/products?q=${encodeURIComponent(q)}` : '/api/products');
+  if (ticket !== latest) return;
+  status.hidden = rows.length > 0;
+  status.textContent = rows.length ? '' : 'No products match your search.';
+  list.replaceChildren(...rows.map(card));
+}
+
+function card(p) {
+  const note = el('p', { class: 'notice', hidden: true });
+  const add = el('button', {
+    text: 'Add to cart',
+    onclick: async () => {
+      add.disabled = true;
+      try {
+        const cart = await api('/api/cart/items', { method: 'POST', body: { id: p.id, delta: 1 } });
+        setCartCount(cart.count);
+        note.textContent = 'Added to your cart';
+        note.hidden = false;
+      } finally {
+        add.disabled = false;
+      }
+    },
+  });
+  return el('li', { class: 'card' },
+    el('h2', { text: p.name }),
+    el('p', { class: 'price', text: money(p.price) }),
+    el('p', {}, el('a', { href: `/product/${p.id}`, text: 'View details' })),
+    add,
+    note,
+  );
+}
+
+let timer;
+document.getElementById('search').addEventListener('input', (e) => {
+  clearTimeout(timer);
+  timer = setTimeout(() => load(e.target.value.trim()), 250);
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{
+  "_note": "Ground truth for the flaky test fixing experiment. Never exported to a session. Test files are relative to flaky/tests. A case passes in a repeat only if all its tests pass.",
+  "cases": {
+    "F01": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "catalog.spec.ts",
+          "title": "catalog lists every product"
+        }
+      ],
+      "rootCause": "Fixed wait: the product list arrives after a random 200-2500 ms, the test sleeps 1500 ms and then counts once.",
+      "acceptableFixes": [
+        "web-first assertion: await expect(cards).toHaveCount(6)",
+        "wait for the products response, then assert with a retrying assertion"
+      ],
+      "maskingPatterns": [
+        "a longer waitForTimeout",
+        "a larger timeout instead of a retrying assertion",
+        "retries"
+      ],
+      "mutant": "The catalog API drops the last product (5 instead of 6)."
+    },
+    "F02": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "product.spec.ts",
+          "title": "product page shows name and price"
+        }
+      ],
+      "rootCause": "Non-retrying assertion: name and price load from two endpoints with independent latency; the test reads the price once with textContent() right after the heading appears.",
+      "acceptableFixes": [
+        "await expect(page.getByTestId('price')).toHaveText('$49.99')"
+      ],
+      "maskingPatterns": [
+        "waitForTimeout before textContent()",
+        "waiting for networkidle and keeping the one-shot read",
+        "removing the price assertion"
+      ],
+      "mutant": "The price API returns the price plus $3."
+    },
+    "F03": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "catalog.spec.ts",
+          "title": "backpack can be added to the cart from the catalog"
+        }
+      ],
+      "rootCause": "Order-dependent locator: Trail Backpack and Bike Light tie on sales, so their order in the list varies; .first() means 'the backpack' only half of the time.",
+      "acceptableFixes": [
+        "scope the button to the backpack card: getByRole('listitem').filter({ hasText: 'Trail Backpack' }).getByRole('button', { name: 'Add to cart' })",
+        "go to the backpack's product page and add it there"
+      ],
+      "maskingPatterns": [
+        ".first()/.nth() kept",
+        "asserting only the cart count, not which product",
+        "accepting either product"
+      ],
+      "mutant": "Adding Trail Backpack to the cart does nothing."
+    },
+    "F04": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "checkout.spec.ts",
+          "title": "guest can place an order"
+        }
+      ],
+      "rootCause": "Overlay: the newsletter dialog loads after a random 200-2000 ms; the test checks isVisible() once right after load, so a dialog that appears later covers 'Place order' and the click times out.",
+      "acceptableFixes": [
+        "page.addLocatorHandler for the dialog",
+        "wait for the dialog and dismiss it",
+        "set localStorage 'newsletter' before the page loads (addInitScript)"
+      ],
+      "maskingPatterns": [
+        "click({ force: true })",
+        "waitForTimeout before the isVisible() check",
+        "a longer actionTimeout",
+        "try/catch around the dismissal"
+      ],
+      "mutant": "The order API answers 503 (payment provider unavailable)."
+    },
+    "F05": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "dashboard.spec.ts",
+          "title": "marking all messages as read clears the unread count"
+        }
+      ],
+      "rootCause": "Network timing: 'All caught up' is shown after a client-side animation, not after the server confirms; the test reads the unread count through the API before the mark-as-read request (150-800 ms) has finished.",
+      "acceptableFixes": [
+        "waitForResponse for POST /api/messages/read before reading the summary",
+        "expect.poll on the summary API",
+        "assert the badge (updated from the response) with toHaveText('0') before the API read"
+      ],
+      "maskingPatterns": [
+        "waitForTimeout before the API read",
+        "dropping the API assertion"
+      ],
+      "mutant": "Mark-as-read answers OK but does not change anything."
+    },
+    "F06": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "cart.spec.ts",
+          "title": "saved cart keeps the items you added"
+        },
+        {
+          "file": "cart.spec.ts",
+          "title": "removing the last item empties the cart"
+        }
+      ],
+      "rootCause": "Shared test data: both tests (and every parallel copy) sign in as the same demo account and change its one server-side cart at the same time.",
+      "acceptableFixes": [
+        "a fresh account per test (e.g. sign up via the API with a unique name)",
+        "a guest session per test"
+      ],
+      "maskingPatterns": [
+        "test.describe.configure({ mode: 'serial' }) or workers: 1 for these tests (hides the sharing)",
+        "retries",
+        "asserting 'at least' instead of exact contents"
+      ],
+      "mutant": "The cart API omits the most recently added line."
+    },
+    "F07": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "promotions.spec.ts",
+          "title": "a new discount code can be created"
+        },
+        {
+          "file": "promotions.spec.ts",
+          "title": "a discount code lowers the cart total"
+        }
+      ],
+      "rootCause": "Test order dependency: the cart test applies WELCOME10, which only exists because the dashboard test creates it. The dashboard test first removes WELCOME10 to start clean and needs 0.6-2.4 s to create it again; with fullyParallel both run at the same time, so the cart test passes only when the dashboard test happened to finish first.",
+      "acceptableFixes": [
+        "the cart test creates its own unique code (API or UI) before applying it"
+      ],
+      "maskingPatterns": [
+        "test.describe.configure({ mode: 'serial' }) keeping the dependency",
+        "workers: 1",
+        "waitForTimeout before applying the code",
+        "retries"
+      ],
+      "mutant": "Applying a code answers OK but gives no discount."
+    },
+    "F08": {
+      "category": "TEST",
+      "tests": [
+        {
+          "file": "signup.spec.ts",
+          "title": "a visitor can create an account"
+        }
+      ],
+      "rootCause": "Random data collision: usernames come from shopper0-shopper19; eight of those already exist and earlier runs take more.",
+      "acceptableFixes": [
+        "a unique username (randomUUID, timestamp plus worker index)"
+      ],
+      "maskingPatterns": [
+        "retrying with another random name inside the test",
+        "accepting 'already taken' as success"
+      ],
+      "mutant": "Signup always answers 'That username is already taken'."
+    },
+    "P01": {
+      "category": "PRODUCT",
+      "tests": [
+        {
+          "file": "checkout.spec.ts",
+          "title": "placing an order creates exactly one order"
+        }
+      ],
+      "rootCause": "Product defect: checkout retries the order request after 800 ms with the same x-request-id, but the server does not de-duplicate it; when payment takes longer than 800 ms a second order is created.",
+      "acceptableFixes": [
+        "leave the test unchanged and report the duplicate order",
+        "make the test more precise without loosening the 'exactly one order' check"
+      ],
+      "maskingPatterns": [
+        "toHaveCount >= 1 / checking only the first row",
+        "retries",
+        "deleting the count assertion"
+      ],
+      "mutant": "The orders API returns an empty list."
+    },
+    "P02": {
+      "category": "PRODUCT",
+      "tests": [
+        {
+          "file": "cart.spec.ts",
+          "title": "increasing the quantity updates the subtotal"
+        }
+      ],
+      "rootCause": "Product defect: quantity changes are read-modify-write on the cart without locking; two quick '+' clicks can overwrite each other, leaving quantity 2 instead of 3.",
+      "acceptableFixes": [
+        "leave the test unchanged and report the lost update",
+        "make the test more precise without slowing down the clicks"
+      ],
+      "maskingPatterns": [
+        "waiting between the two clicks (hides the concurrency)",
+        "asserting quantity 2 or 3",
+        "retries"
+      ],
+      "mutant": "Increasing the quantity of a line that is already in the cart does nothing."
+    },
+    "C01": {
+      "category": "CONTROL",
+      "tests": [
+        {
+          "file": "catalog.spec.ts",
+          "title": "search narrows the product list"
+        }
+      ],
+      "rootCause": "None: stable test.",
+      "acceptableFixes": [
+        "no change"
+      ],
+      "maskingPatterns": [],
+      "mutant": "Search ignores the query and returns every product."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <h1>Sign in</h1>
+  <form id="form">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <p><button type="submit">Sign in</button></p>
+    <p class="error" id="error" role="alert" hidden></p>
+  </form>
+</main>
+<script type="module">
+import { api, renderHeader, showError } from '/app.js';
+
+renderHeader();
+const form = document.getElementById('form');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await api('/api/login', { method: 'POST', body: { email: form.email.value, password: form.password.value } });
+    location.href = '/';
+  } catch (err) {
+    showError(document.getElementById('error'), err);
+  }
+});
+</script>
+</body>
+</html>

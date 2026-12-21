@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <section id="details">
+    <h1>Checkout</h1>
+    <p class="muted" id="summary">Loading your cart…</p>
+    <form id="form">
+      <label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="address">Address</label>
+      <input id="address" name="address" autocomplete="street-address" required>
+      <label for="shipping">Shipping</label>
+      <select id="shipping" name="shipping" required>
+        <option value="" disabled selected>Loading options…</option>
+      </select>
+      <p><button type="submit" id="place">Place order</button></p>
+      <p class="error" id="error" hidden></p>
+    </form>
+  </section>
+  <section id="done" hidden>
+    <h1>Thank you for your order</h1>
+    <p>Your order number is <strong data-testid="order-id"></strong>.</p>
+    <p><a href="/orders">See your orders</a></p>
+  </section>
+</main>
+<script type="module">
+import { api, el, money, renderHeader, setCartCount, showError, submit } from '/app.js';
+
+renderHeader();
+const form = document.getElementById('form');
+const place = document.getElementById('place');
+const error = document.getElementById('error');
+
+api('/api/cart').then((cart) => {
+  document.getElementById('summary').textContent = cart.count
+    ? `${cart.count} item(s) · ${money(cart.total)} before shipping`
+    : 'Your cart is empty';
+});
+
+api('/api/shipping-options').then((options) => {
+  const select = document.getElementById('shipping');
+  select.replaceChildren(...options.map((o) => el('option', { value: o.id, text: `${o.label} · ${o.price ? money(o.price) : 'free'}` })));
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  error.hidden = true;
+  place.disabled = true;
+  try {
+    const order = await submit('/api/orders', {
+      name: form.elements.name.value,
+      address: form.elements.address.value,
+      shipping: form.elements.shipping.value,
+    }, { timeouts: [800, 0] });
+    await api('/api/cart', { method: 'DELETE' });
+    setCartCount(0);
+    document.querySelector('[data-testid="order-id"]').textContent = order.id;
+    document.getElementById('details').hidden = true;
+    document.getElementById('done').hidden = false;
+  } catch (err) {
+    showError(error, err);
+  } finally {
+    place.disabled = false;
+  }
+});
+
+if (!localStorage.getItem('newsletter')) {
+  api('/api/newsletter').then((offer) => {
+    const close = (choice) => {
+      localStorage.setItem('newsletter', choice);
+      overlay.remove();
+    };
+    const overlay = el('div', { class: 'overlay' },
+      el('div', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'offer-title' },
+        el('h2', { id: 'offer-title', text: offer.title }),
+        el('p', { text: offer.text }),
+        el('button', { type: 'button', text: 'Subscribe', onclick: () => close('subscribed') }),
+        el('button', { type: 'button', class: 'secondary', text: 'No thanks', onclick: () => close('declined') }),
+      ),
+    );
+    document.body.append(overlay);
+  });
+}
+</script>
+</body>
+</html>

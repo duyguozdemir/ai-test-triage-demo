@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <h1>Dashboard</h1>
+  <section class="card" aria-labelledby="inbox-title">
+    <h2 id="inbox-title">Inbox <span class="badge" data-testid="unread-count">…</span></h2>
+    <ul id="messages"></ul>
+    <p class="notice" id="caught-up" hidden>All caught up</p>
+    <button type="button" id="read-all" disabled>Mark all as read</button>
+  </section>
+  <section class="card" aria-labelledby="codes-title">
+    <h2 id="codes-title">Discount codes</h2>
+    <form id="code-form">
+      <label for="new-code">Code</label>
+      <input id="new-code" name="code" autocomplete="off">
+      <label for="percent">Discount (%)</label>
+      <input id="percent" name="percent" type="number" min="1" max="50">
+      <p><button type="submit">Create code</button></p>
+      <p class="error" id="code-error" hidden></p>
+    </form>
+    <table id="codes">
+      <thead><tr><th>Code</th><th>Discount</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+<script type="module">
+import { api, el, renderHeader, showError } from '/app.js';
+
+renderHeader();
+const unread = document.querySelector('[data-testid="unread-count"]');
+const list = document.getElementById('messages');
+const readAll = document.getElementById('read-all');
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function loadInbox() {
+  const data = await api('/api/messages');
+  unread.textContent = String(data.unread);
+  list.replaceChildren(...data.messages.filter((m) => !m.read).map((m) => el('li', { text: `${m.from}: ${m.subject}` })));
+  document.getElementById('caught-up').hidden = data.unread > 0;
+  readAll.disabled = data.unread === 0;
+}
+
+readAll.addEventListener('click', async () => {
+  readAll.disabled = true;
+  api('/api/messages/read', { method: 'POST' }).then((r) => { unread.textContent = String(r.unread); });
+  for (const item of [...list.children]) {
+    item.classList.add('leaving');
+    await pause(80);
+    item.remove();
+  }
+  document.getElementById('caught-up').hidden = false;
+});
+
+async function loadCodes() {
+  const codes = await api('/api/codes');
+  document.querySelector('#codes tbody').replaceChildren(...codes.map((c) => el('tr', {},
+    el('td', { text: c.code }),
+    el('td', { text: `${c.percent}%` }),
+    el('td', { text: c.active ? 'Active' : 'Inactive' }),
+  )));
+}
+
+document.getElementById('code-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const error = document.getElementById('code-error');
+  error.hidden = true;
+  try {
+    await api('/api/codes', { method: 'POST', body: { code: e.target.code.value, percent: Number(e.target.percent.value) } });
+    e.target.reset();
+    await loadCodes();
+  } catch (err) {
+    showError(error, err);
+  }
+});
+
+loadInbox();
+loadCodes();
+</script>
+</body>
+</html>

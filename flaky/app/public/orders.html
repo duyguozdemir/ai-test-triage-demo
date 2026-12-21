@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <h1>Your orders</h1>
+  <p class="muted" id="status">Loading orders…</p>
+  <table id="orders" hidden>
+    <thead><tr><th>Order</th><th>Items</th><th>Total</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script type="module">
+import { api, el, money, renderHeader } from '/app.js';
+
+renderHeader();
+const list = await api('/api/orders');
+const status = document.getElementById('status');
+status.textContent = list.length ? '' : 'You have no orders yet';
+status.hidden = list.length > 0;
+document.getElementById('orders').hidden = !list.length;
+document.querySelector('#orders tbody').replaceChildren(...list.map((o) => el('tr', { 'data-testid': 'order-row' },
+  el('td', { text: o.id }),
+  el('td', { text: o.items.map((i) => `${i.qty} × ${i.name}`).join(', ') }),
+  el('td', { text: money(o.total) }),
+)));
+</script>
+</body>
+</html>

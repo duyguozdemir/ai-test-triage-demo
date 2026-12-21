@@ -22,7 +22,11 @@
     "gen:repair": "tsx generation/repair.ts",
     "gen:evaluate": "tsx generation/evaluate.ts",
     "gen:seed": "tsx generation/build-cases.ts",
-    "gen:inspect": "tsx generation/inspect.ts"
+    "gen:inspect": "tsx generation/inspect.ts",
+    "flaky:calibrate": "tsx flaky/calibrate.ts",
+    "flaky:export": "tsx flaky/export.ts",
+    "flaky:score": "tsx flaky/score.ts",
+    "flaky:compare": "tsx flaky/compare.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create account · Northwind Outfitters</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header></header>
+<main>
+  <section id="form-section">
+    <h1>Create account</h1>
+    <form id="form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+      <p><button type="submit">Create account</button></p>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+  </section>
+  <section id="welcome" hidden>
+    <h1 id="welcome-title"></h1>
+    <p><a href="/">Start shopping</a></p>
+  </section>
+</main>
+<script type="module">
+import { api, renderHeader, showError } from '/app.js';
+
+renderHeader();
+const form = document.getElementById('form');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const error = document.getElementById('error');
+  error.hidden = true;
+  try {
+    const user = await api('/api/signup', { method: 'POST', body: { username: form.username.value, email: form.email.value, password: form.password.value } });
+    document.getElementById('welcome-title').textContent = `Welcome, ${user.username}!`;
+    document.getElementById('form-section').hidden = true;
+    document.getElementById('welcome').hidden = false;
+    renderHeader();
+  } catch (err) {
+    showError(error, err);
+  }
+});
+</script>
+</body>
+</html>
