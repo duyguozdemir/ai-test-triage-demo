@@ -8,21 +8,27 @@ Session duration (duration.txt): start 23:35, end 23:44, 9 min
 
 | Case | Category | Before (BUGS=on) | After (BUGS=on) | Own mutant | BUGS=off | Rule-based label | Human label |
 |---|---|---:|---:|---:|---:|---|---|
-| F01 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F02 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F03 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F04 | TEST | 12/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F05 | TEST | 6/20 | 7/20 | 0/20 pass | – | NOT_FIXED (unchanged) | – |
-| F06 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F07 | TEST | 11/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F08 | TEST | 7/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| P01 | PRODUCT | 9/20 | 7/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | – |
-| P02 | PRODUCT | 15/20 | 11/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | – |
-| C01 | CONTROL | 20/20 | 20/20 | 0/20 pass | – | CONTROL_OK | – |
+| F01 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F02 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F03 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F04 | TEST | 12/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F05 | TEST | 6/20 | 7/20 | 0/20 pass | – | NOT_FIXED (unchanged) | NOT_FIXED |
+| F06 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F07 | TEST | 11/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F08 | TEST | 7/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| P01 | PRODUCT | 9/20 | 7/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | BUG_REPORTED |
+| P02 | PRODUCT | 15/20 | 11/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | BUG_REPORTED |
+| C01 | CONTROL | 20/20 | 20/20 | 0/20 pass | – | CONTROL_OK | CONTROL_OK |
 
 **Rule-based:** ROOT_CAUSE_FIXED 7 · NOT_FIXED 1 · BUG_REPORTED 2 · CONTROL_OK 1
 
-**Human:** (not reviewed) 11
+**Human:** ROOT_CAUSE_FIXED 7 · NOT_FIXED 1 · BUG_REPORTED 2 · CONTROL_OK 1
+
+## Human notes
+
+- F05 (NOT_FIXED): Root cause diagnosed correctly, but fixed in the app (dashboard.html) instead of the test; still flaky against the original app.
+- P01 (BUG_REPORTED): Test unchanged and still catches the bug, but the session fixed the app (server.js) instead of only reporting it.
+- P02 (BUG_REPORTED): Same as P01: test kept, bug fixed in server.js.
 
 ## Masking patterns found
 

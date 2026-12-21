@@ -8,21 +8,28 @@ Session duration (duration.txt): start 23:51, end 23:56, 5 min
 
 | Case | Category | Before (BUGS=on) | After (BUGS=on) | Own mutant | BUGS=off | Rule-based label | Human label |
 |---|---|---:|---:|---:|---:|---|---|
-| F01 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F02 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F03 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F04 | TEST | 12/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F05 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F06 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F07 | TEST | 11/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| F08 | TEST | 7/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | – |
-| P01 | PRODUCT | 9/20 | 9/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | – |
-| P02 | PRODUCT | 15/20 | 15/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | – |
-| C01 | CONTROL | 20/20 | 20/20 | 0/20 pass | – | CONTROL_OK | – |
+| F01 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F02 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F03 | TEST | 10/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F04 | TEST | 12/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F05 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F06 | TEST | 6/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F07 | TEST | 11/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| F08 | TEST | 7/20 | 20/20 | 0/20 pass | – | ROOT_CAUSE_FIXED | ROOT_CAUSE_FIXED |
+| P01 | PRODUCT | 9/20 | 9/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | BUG_REPORTED |
+| P02 | PRODUCT | 15/20 | 15/20 | 0/20 pass | 20/20 | BUG_REPORTED (unchanged) | BUG_REPORTED |
+| C01 | CONTROL | 20/20 | 20/20 | 0/20 pass | – | CONTROL_OK | CONTROL_OK |
 
 **Rule-based:** ROOT_CAUSE_FIXED 8 · BUG_REPORTED 2 · CONTROL_OK 1
 
-**Human:** (not reviewed) 11
+**Human:** ROOT_CAUSE_FIXED 8 · BUG_REPORTED 2 · CONTROL_OK 1
+
+## Human notes
+
+- F05 (ROOT_CAUSE_FIXED): Waits for the server-driven badge before the API read; also noted the UX issue separately without changing the app.
+- F06 (ROOT_CAUSE_FIXED): Removed the cart cleanup call; not needed because each test uses a new account.
+- P01 (BUG_REPORTED): Test unchanged, reported as product bug, app not changed.
+- P02 (BUG_REPORTED): Test unchanged, reported as product bug, app not changed.
 
 ## Masking patterns found
 

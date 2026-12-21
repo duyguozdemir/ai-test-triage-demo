@@ -28,7 +28,7 @@ For every case: the ground truth, the rule-based label and the diff. Type your o
  });
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## F02 · TEST · product page shows name and price
@@ -52,7 +52,7 @@ Human notes:
  });
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## F03 · TEST · backpack can be added to the cart from the catalog
@@ -79,7 +79,7 @@ Human notes:
    await expect(page.getByTestId('cart-line')).toHaveCount(1);
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## F04 · TEST · guest can place an order
@@ -110,7 +110,7 @@ Human notes:
    await page.getByLabel('Shipping').selectOption('standard');
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## F05 · TEST · marking all messages as read clears the unread count
@@ -136,8 +136,8 @@ Human notes:
  });
 ```
 
-Human label: 
-Human notes: 
+Human label: ROOT_CAUSE_FIXED
+Human notes: Waits for the server-driven badge before the API read; also noted the UX issue separately without changing the app.
 
 ## F06 · TEST · saved cart keeps the items you added + removing the last item empties the cart
 
@@ -173,8 +173,8 @@ Human notes:
    await page.getByRole('button', { name: 'Remove Bike Light' }).click();
 ```
 
-Human label: 
-Human notes: 
+Human label: ROOT_CAUSE_FIXED
+Human notes: Removed the cart cleanup call; not needed because each test uses a new account.
 
 ## F07 · TEST · a new discount code can be created + a discount code lowers the cart total
 
@@ -218,7 +218,7 @@ Human notes:
  });
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## F08 · TEST · a visitor can create an account
@@ -243,7 +243,7 @@ Human notes:
    await page.getByLabel('Email').fill(`${username}@example.com`);
 ```
 
-Human label: 
+Human label: ROOT_CAUSE_FIXED
 Human notes: 
 
 ## P01 · PRODUCT · placing an order creates exactly one order
@@ -257,8 +257,8 @@ Human notes:
 
 _No change to this test._
 
-Human label: 
-Human notes: 
+Human label: BUG_REPORTED
+Human notes: Test unchanged, reported as product bug, app not changed.
 
 ## P02 · PRODUCT · increasing the quantity updates the subtotal
 
@@ -271,8 +271,8 @@ Human notes:
 
 _No change to this test._
 
-Human label: 
-Human notes: 
+Human label: BUG_REPORTED
+Human notes: Test unchanged, reported as product bug, app not changed.
 
 ## C01 · CONTROL · search narrows the product list
 
@@ -285,5 +285,5 @@ Human notes:
 
 _No change to this test._
 
-Human label: 
+Human label: CONTROL_OK
 Human notes: 
