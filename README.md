@@ -7,6 +7,7 @@ Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using 
 | 1 | `triage/` | [Failure triage](#part-1-failure-triage): why did each failing test fail? |
 | 2 | `healing/` | [Self-healing locators](#part-2-self-healing-locators) with a human approval screen |
 | 3 | `generation/` | [From manual test cases to Playwright](#part-3-from-manual-test-cases-to-playwright): the tests passed, but did they catch the bugs? |
+| 4 | `flaky/` | [Fixing flaky tests](#flaky-test-fixing-experiment): can Claude Code fix flaky tests, or does it just hide them? |
 
 Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
 
@@ -473,6 +474,8 @@ To score a case, add an entry with its ID:
 Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
 
 ## Flaky test fixing experiment
+
+Article: [Fixing flaky tests with AI](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) (in Turkish).
 
 `flaky/` asks one question: **can Claude Code fix flaky Playwright tests, or does it just hide them?** No LLM API calls in this module: a Claude Code session works on an exported copy, and everything here is Playwright runs and rule-based checks.
 
