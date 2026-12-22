@@ -4,10 +4,10 @@ Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using 
 
 | Part | Module | Topic |
 |---|---|---|
-| 1 | `triage/` | [Classifying failing tests with AI](#part-1-failure-triage): why did each failing test fail? |
-| 2 | `healing/` | [Self-healing locators with AI](#part-2-self-healing-locators), with a human approval screen |
-| 3 | `generation/` | [Turning manual test cases into automation with AI](#part-3-from-manual-test-cases-to-playwright): the tests passed, but did they catch the bugs? |
-| 4 | `flaky/` | [Fixing flaky tests with AI](#flaky-test-fixing-experiment): can Claude Code fix flaky tests, or does it just hide them? |
+| 1 | `triage/` | [Classifying failing tests with AI](#part-1-classifying-failing-tests-with-ai): why did each failing test fail? |
+| 2 | `healing/` | [Self-healing locators with AI](#part-2-self-healing-locators-with-ai), with a human approval screen |
+| 3 | `generation/` | [Turning manual test cases into automation with AI](#part-3-turning-manual-test-cases-into-automation-with-ai): the tests passed, but did they catch the bugs? |
+| 4 | `flaky/` | [Fixing flaky tests with AI](#part-4-fixing-flaky-tests-with-ai): can Claude Code fix flaky tests, or does it just hide them? |
 
 Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
 
@@ -20,9 +20,9 @@ Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM opti
 
 > The articles are in Turkish; the code is in English.
 
-Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three. New module: [flaky test fixing experiment](#flaky-test-fixing-experiment).
+Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three. New module: [flaky test fixing experiment](#part-4-fixing-flaky-tests-with-ai).
 
-## Part 1: Failure triage
+## Part 1: Classifying failing tests with AI
 
 A small demo that asks an LLM to **classify why each failing test failed** in a nightly regression run:
 
@@ -172,7 +172,7 @@ If an LLM call fails, that test falls back to the rule-based classifier and the 
 | `Answer was cut off at max_tokens` | Thinking counts toward `max_tokens` on current Claude models. For healing, raise `HEAL_MAX_TOKENS` |
 | `results/latest.json` no longer holds the last test run after `npx playwright test --list` | Older versions wrote the JSON report on `--list` as well. Update `playwright.config.ts` (it now skips the JSON reporter for `--list`), then run the tests again to rebuild the report |
 
-## Part 2: Self-healing locators
+## Part 2: Self-healing locators with AI
 
 When a locator stops matching, `heal()` asks the LLM to find the element the test meant, **validates** the answer, and records it as a suggestion. Nothing is written to your code until a human approves it.
 
@@ -307,7 +307,7 @@ npm run heal:repeat -- --compare before after
 
 The `same_action` check only enforces what the model says. A model that calls "Hesabı dondur" the same action as "Hesabı sil" still gets through, and the wrong row's "Sil" button *is* the same action. The test's own assertions and the approval screen remain the last line.
 
-## Part 3: From manual test cases to Playwright
+## Part 3: Turning manual test cases into automation with AI
 
 A QA team's spreadsheet of manual test cases goes in, one Playwright test per case comes out. The generated tests usually pass. The real question is whether they **catch bugs**.
 
@@ -473,7 +473,7 @@ To score a case, add an entry with its ID:
 
 Generated tests are excluded from `npm run typecheck`, because they are model output and the point is to see how they behave as-is. `generation/results/` (raw responses, durations, reports) is git-ignored.
 
-## Flaky test fixing experiment
+## Part 4: Fixing flaky tests with AI
 
 Article: [Fixing flaky tests with AI](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) (in Turkish).
 
