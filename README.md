@@ -12,9 +12,12 @@ Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM opti
 
 ## Series
 
-1. Part 1: Failure triage — *link coming soon* <!-- TODO: Part 1 article URL -->
-2. Part 2: Self-healing locators — *link coming soon* <!-- TODO: Part 2 article URL -->
-3. Part 3: From manual test cases to Playwright — *link coming soon* <!-- TODO: Part 3 article URL -->
+1. [Classifying failing tests with AI](https://medium.com/@kduygu.ozdemir/fail-eden-testleri-ai-ile-s%C4%B1n%C4%B1fland%C4%B1rmak-a4357a0c05b2) · [`triage/`](triage/)
+2. Self-healing locators with AI — *link coming soon* <!-- TODO: Part 2 article URL --> · [`healing/`](healing/)
+3. Turning manual test cases into automation with AI — *link coming soon* <!-- TODO: Part 3 article URL --> · [`generation/`](generation/)
+4. [Fixing flaky tests with AI](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) · [`flaky/`](flaky/)
+
+> The articles are in Turkish; the code is in English.
 
 Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three. New module: [flaky test fixing experiment](#flaky-test-fixing-experiment).
 
