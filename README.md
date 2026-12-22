@@ -1,5 +1,18 @@
 # AI-Assisted Test Automation with Playwright 🤖
 
+## At a glance
+
+AI-assisted Playwright test automation, measured against ground truth.
+
+| Part | Question | Key result | Folder | Article |
+|---|---|---|---|---|
+| 1 | Can AI tell why a test failed? | 9 failing tests: the LLM got 8/9 and 7/9 in two runs, rules 8/9; only the LLM caught the test-name-vs-code bug | [`triage/`](triage/) | [Turkish](https://medium.com/@kduygu.ozdemir/fail-eden-testleri-ai-ile-s%C4%B1n%C4%B1fland%C4%B1rmak-a4357a0c05b2) |
+| 2 | When should AI repair a broken locator, and when should it refuse? | qwen2.5:7b, 7 scenarios × 10 runs: 0 false heals, both traps refused in all 40 runs; 20 of 30 missed heals were invented selectors | [`healing/`](healing/) | [Turkish](https://medium.com/@kduygu.ozdemir/self-healing-locator-ai-testi-ne-zaman-onarmal%C4%B1-ne-zaman-onarmamal%C4%B1-8044e1c74579) |
+| 3 | Do AI-generated tests catch the bugs, or just pass? | 12 manual cases: 6 caught the bug, 2 passed despite it (false confidence); good cases were never fooled | [`generation/`](generation/) | [Turkish](https://medium.com/@kduygu.ozdemir/manuel-test-caselerini-ai-ile-otomasyona-%C3%A7evirmek-1bbf6cfab3d7) |
+| 4 | Does AI fix flaky tests or hide them? | 2 Claude Code sessions: 7/8 and 8/8 flaky tests fixed at the root cause, both app bugs reported, 0 masked; human labels agree in all 22 cases | [`flaky/`](flaky/) | [Turkish](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) |
+
+Every part scores the AI against ground truth written before the runs and repeats runs instead of trusting one; Part 1 adds a rule-based baseline, Part 4 human-reviewed labels.
+
 Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using LLMs in a Playwright + TypeScript test suite. Each part is a separate module in this repo:
 
 | Part | Module | Topic |
