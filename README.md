@@ -13,8 +13,8 @@ Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM opti
 ## Series
 
 1. [Classifying failing tests with AI](https://medium.com/@kduygu.ozdemir/fail-eden-testleri-ai-ile-s%C4%B1n%C4%B1fland%C4%B1rmak-a4357a0c05b2) · [`triage/`](triage/)
-2. Self-healing locators with AI — *link coming soon* <!-- TODO: Part 2 article URL --> · [`healing/`](healing/)
-3. Turning manual test cases into automation with AI — *link coming soon* <!-- TODO: Part 3 article URL --> · [`generation/`](generation/)
+2. [Self-healing locators with AI](https://medium.com/@kduygu.ozdemir/self-healing-locator-ai-testi-ne-zaman-onarmal%C4%B1-ne-zaman-onarmamal%C4%B1-8044e1c74579) · [`healing/`](healing/)
+3. [Turning manual test cases into automation with AI](https://medium.com/@kduygu.ozdemir/manuel-test-caselerini-ai-ile-otomasyona-%C3%A7evirmek-1bbf6cfab3d7) · [`generation/`](generation/)
 4. [Fixing flaky tests with AI](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) · [`flaky/`](flaky/)
 
 > The articles are in Turkish; the code is in English.
