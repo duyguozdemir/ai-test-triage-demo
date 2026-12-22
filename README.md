@@ -4,10 +4,10 @@ Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using 
 
 | Part | Module | Topic |
 |---|---|---|
-| 1 | `triage/` | [Failure triage](#part-1-failure-triage): why did each failing test fail? |
-| 2 | `healing/` | [Self-healing locators](#part-2-self-healing-locators) with a human approval screen |
-| 3 | `generation/` | [From manual test cases to Playwright](#part-3-from-manual-test-cases-to-playwright): the tests passed, but did they catch the bugs? |
-| 4 | `flaky/` | [Fixing flaky tests](#flaky-test-fixing-experiment): can Claude Code fix flaky tests, or does it just hide them? |
+| 1 | `triage/` | [Classifying failing tests with AI](#part-1-failure-triage): why did each failing test fail? |
+| 2 | `healing/` | [Self-healing locators with AI](#part-2-self-healing-locators), with a human approval screen |
+| 3 | `generation/` | [Turning manual test cases into automation with AI](#part-3-from-manual-test-cases-to-playwright): the tests passed, but did they catch the bugs? |
+| 4 | `flaky/` | [Fixing flaky tests with AI](#flaky-test-fixing-experiment): can Claude Code fix flaky tests, or does it just hide them? |
 
 Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
 
@@ -170,7 +170,7 @@ If an LLM call fails, that test falls back to the rule-based classifier and the 
 | `404 Workspace not found` | `ANTHROPIC_WORKSPACE_ID` belongs to a different organization than the key |
 | `rejected the parameter "temperature"` | The model doesn't accept `temperature`. Unset `LLM_TEMPERATURE` or set it to `none` |
 | `Answer was cut off at max_tokens` | Thinking counts toward `max_tokens` on current Claude models. For healing, raise `HEAL_MAX_TOKENS` |
-| `npx playwright test --list` and `results/latest.json` | `--list` no longer overwrites the last run's report |
+| `results/latest.json` no longer holds the last test run after `npx playwright test --list` | Older versions wrote the JSON report on `--list` as well. Update `playwright.config.ts` (it now skips the JSON reporter for `--list`), then run the tests again to rebuild the report |
 
 ## Part 2: Self-healing locators
 
