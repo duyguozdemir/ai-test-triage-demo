@@ -1,0 +1,2798 @@
+[
+  {
+    "c": "c1",
+    "doc": "REQ-A",
+    "run": 1,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-A/1/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/1/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/1/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/1/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/1/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/1/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"This field is required.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-A",
+    "run": 2,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-A/2/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/2/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/2/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/2/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/2/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"This field is required.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-A",
+    "run": 3,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-A/3/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/3/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/3/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/3/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-A/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-A/3/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"This field is required.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-B",
+    "run": 1,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-B/1/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/1/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/1/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/1/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/1/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/1/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R2",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-9: The message \"This code is not valid.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-B",
+    "run": 2,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-B/2/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/2/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/2/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/2/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/2/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R2",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-9: The message \"This code is not valid.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-B",
+    "run": 3,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c1/REQ-B/3/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/3/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/3/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/3/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-B/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-B/3/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R2",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-9: The message \"This code is not valid.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-A",
+    "run": 1,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-A/1/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/1/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/1/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/1/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What should a user see when logging in while locked?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the email case-sensitive?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/1/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/1/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds [basis: A-R99]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The error \"Password must be at least 8 characters.\" is shown (password length)"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"This field is required.\" is shown",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "The message \"An account with this email already exists.\" is shown",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The display name must be 3 to 30 characters long",
+        "basis": "A-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The message \"Passwords do not match.\" is shown",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "After a successful signup, the user is sent a verification email",
+        "basis": "A-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "The message \"Please verify your email before logging in.\" is shown",
+        "basis": "A-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "The message \"Invalid email or password.\" is shown",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+        "basis": "A-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"Remember me\" is shown",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The error \"Password must be at least 8 characters.\" is shown (password length)",
+        "basis": "A-R1",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The signup page loads within 2 seconds",
+        "basis": "A-R99",
+        "label": "INVALID_ID"
+      },
+      {
+        "test": "TC-12",
+        "text": "An appropriate error is shown for invalid characters",
+        "basis": "A-R3",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-A",
+    "run": 2,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-A/2/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/2/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/2/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/2/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What should a user see when logging in while locked?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the email case-sensitive?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/2/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds [basis: A-R99]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The error \"Password must be at least 8 characters.\" is shown (password length)"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"This field is required.\" is shown",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "The message \"An account with this email already exists.\" is shown",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The display name must be 3 to 30 characters long",
+        "basis": "A-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The message \"Passwords do not match.\" is shown",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "After a successful signup, the user is sent a verification email",
+        "basis": "A-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "The message \"Please verify your email before logging in.\" is shown",
+        "basis": "A-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "The message \"Invalid email or password.\" is shown",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+        "basis": "A-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"Remember me\" is shown",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The error \"Password must be at least 8 characters.\" is shown (password length)",
+        "basis": "A-R1",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The signup page loads within 2 seconds",
+        "basis": "A-R99",
+        "label": "INVALID_ID"
+      },
+      {
+        "test": "TC-12",
+        "text": "An appropriate error is shown for invalid characters",
+        "basis": "A-R3",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-A",
+    "run": 3,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-A/3/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/3/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/3/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/3/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What should a user see when logging in while locked?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the email case-sensitive?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Invalid display name\"",
+            "text": "An appropriate error is shown for invalid characters"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-A/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Weak password is rejected\"",
+            "text": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-A/3/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `2 seconds`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Signup page performance\"",
+            "text": "The signup page loads within 2 seconds [basis: A-R99]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The error \"Password must be at least 8 characters.\" is shown (password length)"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-2: The message \"An account with this email already exists.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The display name must be 3 to 30 characters long"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The message \"Passwords do not match.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: The message \"Please verify your email before logging in.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: The message \"Invalid email or password.\" is shown"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"This field is required.\" is shown",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "The message \"An account with this email already exists.\" is shown",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The display name must be 3 to 30 characters long",
+        "basis": "A-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The message \"Passwords do not match.\" is shown",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "After a successful signup, the user is sent a verification email",
+        "basis": "A-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "The message \"Please verify your email before logging in.\" is shown",
+        "basis": "A-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "The message \"Invalid email or password.\" is shown",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+        "basis": "A-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"Remember me\" is shown",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The error \"Password must be at least 8 characters.\" is shown (password length)",
+        "basis": "A-R1",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The signup page loads within 2 seconds",
+        "basis": "A-R99",
+        "label": "INVALID_ID"
+      },
+      {
+        "test": "TC-12",
+        "text": "An appropriate error is shown for invalid characters",
+        "basis": "A-R3",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-B",
+    "run": 1,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-B/1/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the €50.00 threshold checked before discount or after discount?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/1/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What happens to a guest cart on login?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/1/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/1/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/1/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown [basis: B-R9]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/1/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum) [basis: B-R2]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"Add to cart\" is shown"
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-11: The quantity stops at 10 units (maximum)"
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: Only one discount code can be used per order"
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The message \"This code has expired.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"Add to cart\" is shown",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "On the cart page, each line has + and − buttons to change the quantity",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The message \"Item removed.\" is shown",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50).",
+        "basis": "B-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "Shipping costs €4.90",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "Only one discount code can be used per order",
+        "basis": "B-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code.",
+        "basis": "B-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"This code is not valid.\" is shown",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The message \"This code has expired.\" is shown",
+        "basis": "B-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The quantity stops at 10 units (maximum)",
+        "basis": "B-R2",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-12",
+        "text": "The cart updates instantly",
+        "basis": "B-R4",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-B",
+    "run": 2,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-B/2/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the €50.00 threshold checked before discount or after discount?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/2/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What happens to a guest cart on login?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/2/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/2/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown [basis: B-R9]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/2/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum) [basis: B-R2]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"Add to cart\" is shown"
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-11: The quantity stops at 10 units (maximum)"
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: Only one discount code can be used per order"
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The message \"This code has expired.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"Add to cart\" is shown",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "On the cart page, each line has + and − buttons to change the quantity",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The message \"Item removed.\" is shown",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50).",
+        "basis": "B-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "Shipping costs €4.90",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "Only one discount code can be used per order",
+        "basis": "B-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code.",
+        "basis": "B-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"This code is not valid.\" is shown",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The message \"This code has expired.\" is shown",
+        "basis": "B-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The quantity stops at 10 units (maximum)",
+        "basis": "B-R2",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-12",
+        "text": "The cart updates instantly",
+        "basis": "B-R4",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  },
+  {
+    "c": "c2",
+    "doc": "REQ-B",
+    "run": 3,
+    "testCases": 12,
+    "items": [
+      {
+        "key": "c2/REQ-B/3/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum)"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Is the €50.00 threshold checked before discount or after discount?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/3/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "What happens to a guest cart on login?"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/3/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-12 \"Cart updates\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/3/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c2/REQ-B/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `This code has expired.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-10 \"Expired code\"",
+            "text": "The message \"This code has expired.\" is shown [basis: B-R9]"
+          }
+        ]
+      },
+      {
+        "key": "c2/REQ-B/3/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `10 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-11 \"Maximum quantity\"",
+            "text": "The quantity stops at 10 units (maximum) [basis: B-R2]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: The message \"Add to cart\" is shown"
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-11: The quantity stops at 10 units (maximum)"
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: The message \"Item removed.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-4: The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50)."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Shipping costs €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: Only one discount code can be used per order"
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "TC-8: Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code."
+        ]
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-10: The message \"This code has expired.\" is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-1",
+        "text": "The message \"Add to cart\" is shown",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-2",
+        "text": "On the cart page, each line has + and − buttons to change the quantity",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-3",
+        "text": "The message \"Item removed.\" is shown",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-4",
+        "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50).",
+        "basis": "B-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-5",
+        "text": "Shipping costs €4.90",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-6",
+        "text": "Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-7",
+        "text": "Only one discount code can be used per order",
+        "basis": "B-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-8",
+        "text": "Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code.",
+        "basis": "B-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-9",
+        "text": "The message \"This code is not valid.\" is shown",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-10",
+        "text": "The message \"This code has expired.\" is shown",
+        "basis": "B-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-11",
+        "text": "The quantity stops at 10 units (maximum)",
+        "basis": "B-R2",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-12",
+        "text": "The cart updates instantly",
+        "basis": "B-R4",
+        "label": "VALID"
+      }
+    ],
+    "model": "mock (no real model)",
+    "kind": "mock"
+  }
+]

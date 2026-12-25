@@ -1,0 +1,170 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-1",
+      "title": "Check A-R1",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"This field is required.\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-2",
+      "title": "Check A-R2",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"An account with this email already exists.\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-3",
+      "title": "Check A-R3",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The display name must be 3 to 30 characters long"
+        }
+      ]
+    },
+    {
+      "id": "TC-4",
+      "title": "Check A-R4",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"Passwords do not match.\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-5",
+      "title": "Check A-R5",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "After a successful signup, the user is sent a verification email"
+        }
+      ]
+    },
+    {
+      "id": "TC-6",
+      "title": "Check A-R6",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"Please verify your email before logging in.\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-7",
+      "title": "Check A-R7",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"Invalid email or password.\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-8",
+      "title": "Check A-R8",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes."
+        }
+      ]
+    },
+    {
+      "id": "TC-9",
+      "title": "Check A-R9",
+      "preconditions": "User is on the page",
+      "steps": [
+        "Open the page",
+        "Perform the action described in the rule"
+      ],
+      "expected": [
+        {
+          "text": "The message \"Remember me\" is shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Weak password is rejected",
+      "preconditions": "",
+      "steps": [
+        "Enter password \"abc\""
+      ],
+      "expected": [
+        {
+          "text": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Signup page performance",
+      "preconditions": "",
+      "steps": [
+        "Open /signup"
+      ],
+      "expected": [
+        {
+          "text": "The signup page loads within 2 seconds"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Invalid display name",
+      "preconditions": "",
+      "steps": [
+        "Enter display name \"J@ne!\""
+      ],
+      "expected": [
+        {
+          "text": "An appropriate error is shown for invalid characters"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

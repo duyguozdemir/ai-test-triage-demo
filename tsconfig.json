@@ -9,6 +9,6 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["tests", "shared", "triage", "scripts", "healing", "generation", "playwright.config.ts", "playwright.healing.config.ts", "playwright.generation.config.ts", "flaky", "playwright.flaky.config.ts"],
+  "include": ["tests", "shared", "triage", "scripts", "healing", "generation", "playwright.config.ts", "playwright.healing.config.ts", "playwright.generation.config.ts", "flaky", "playwright.flaky.config.ts", "hallucination"],
   "exclude": ["generation/generated", "generation/generated-repaired"]
 }

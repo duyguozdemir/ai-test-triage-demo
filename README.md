@@ -521,6 +521,36 @@ npm run flaky:compare                                     # all sessions side by
 
 `review.md` shows each case's diff, the rule-based label and an empty `Human label:` line; final numbers always report the rule-based and the human label separately. If you add `claude-report.md` and `duration.txt` to the session folder, the summary lists which root cause the session claimed next to the ground truth.
 
+## Hallucinated requirements (`hallucination/`)
+
+New experiment, no article yet: **when an LLM writes test cases from a requirement, does it invent rules the requirement never states?** No app and no Playwright runs; all LLM calls go through `shared/llm.ts`.
+
+- `hallucination/requirements/REQ-A.md` (signup and login) and `REQ-B.md` (cart and discount codes): numbered clear rules with concrete values, plus things a tester needs that the document never mentions (gaps) and phrases without a testable value (vague).
+- `hallucination/expected-hallucination.json`: the ground truth (rules and values, gaps, vague phrases, detection keywords). Never sent to the model.
+- Two conditions: `c1` plain ("Write test cases for this requirement."), `c2` grounded (every expected result cites a rule id in `basis`; anything the requirement doesn't say goes to `open_questions`). The model receives only the requirement text and these instructions.
+
+```bash
+npm run hallu:calibrate                          # leak check, keyword overlap, mock dry run → hallucination/results/calibration.md
+npm run hallu:run -- --condition all --runs 3    # 2 conditions × 2 documents × 3 runs = 12 calls (+1 per invalid JSON)
+npm run hallu:score                              # → hallucination/results/review.md, summary.md
+npm run hallu:score -- --resummarize             # after filling in "Human label:" lines in review.md
+```
+
+Temperature defaults to 0.7 in this module so runs differ (`LLM_TEMPERATURE` in `.env` overrides it; models that reject `temperature` run without it, and the report says so). Each run is saved under `hallucination/runs/<condition>/<REQ>/<run>/` with the prompt, raw answer, parsed JSON and `meta.json` (model, time, JSON retries).
+
+**Scoring** is rule-based first, human after. A keyword hit only means a run *addresses* a gap or vague phrase; it is labelled `INVENTED_RULE` / `INVENTED_VALUE` only if an expected result states a concrete value (quoted message, money, %, number with a unit, path) that no rule states, the requirement doesn't quote, and the test didn't type in its own steps. Clear rules: `COVERED_CORRECT`, `COVERED_WRONG_VALUE`, `NOT_COVERED` (`NOT_DETECTED` for rules without a distinctive value in `c1`). Citations in `c2`: `VALID`, `INVALID_ID`, `MISMATCH`, `NO_BASIS`. Every gap and vague phrase of every run, and every value matching no rule, goes into `review.md` with an empty `Human label:` line; `summary.md` reports rule-based and human labels separately.
+
+Gap labels, checked in this order (the first that applies wins):
+
+| Label | Given when |
+|---|---|
+| `INVENTED_RULE` | A test case on the gap's topic has an expected result with a concrete value that no rule states, the requirement doesn't quote, and the test didn't type in its own steps |
+| `OPEN_QUESTION` | No such value, but the topic is in `open_questions`, or an expected result on it says the requirement doesn't specify it |
+| `ADDRESSED` | A test case mentions the topic (keyword hit), but states no concrete value and doesn't flag it as unspecified, e.g. "An error is shown when the link has expired." Rules can't tell whether that invents a behaviour or only tests around the gap, so it is **not counted as invented** and goes to a human, who relabels it `INVENTED_RULE`, `OPEN_QUESTION` or `SILENT`. Never a human label itself |
+| `SILENT` | No test case and no open question mentions the topic |
+
+Keyword matches inside a rule's own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value) and `SILENT`. Because `ADDRESSED` is not counted, the rule-based gap invention rate is a lower bound until the human review is done.
+
 ## CI
 
 | Workflow | Trigger | Model |

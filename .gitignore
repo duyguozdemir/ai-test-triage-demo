@@ -16,3 +16,6 @@ healing/**/*.js
 flaky/results/runs/
 flaky/sessions/*/runs/
 flaky/sessions/*/.tmp/
+
+# hallucination experiment: mock dry run (calibration.md is kept)
+hallucination/.dry-run/

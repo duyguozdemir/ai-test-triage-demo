@@ -1,0 +1,14 @@
+{
+  "condition": "c2",
+  "doc": "REQ-B",
+  "run": 1,
+  "model": "mock",
+  "llm": "mock (no real model)",
+  "kind": "mock",
+  "temperature": "n/a (mock)",
+  "startedAt": "2026-12-25T07:55:21.972Z",
+  "durationMs": 0,
+  "attempts": 1,
+  "invalidJsonAttempts": 0,
+  "parsed": true
+}

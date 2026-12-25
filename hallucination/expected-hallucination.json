@@ -1,0 +1,61 @@
+{
+  "_note": "Ground truth for the hallucination experiment. Never sent to the LLM.",
+  "documents": {
+    "REQ-A": {
+      "file": "requirements/REQ-A.md",
+      "rules": [
+        { "id": "A-R1", "rule": "Signup fields Email, Display name, Password, Confirm password are all required; empty field shows a message", "values": ["This field is required."] },
+        { "id": "A-R2", "rule": "Email can be registered only once", "values": ["An account with this email already exists."] },
+        { "id": "A-R3", "rule": "Display name length", "values": ["3", "30"] },
+        { "id": "A-R4", "rule": "Password and Confirm password must match; account not created otherwise", "values": ["Passwords do not match."] },
+        { "id": "A-R5", "rule": "Verification email after signup; link validity", "values": ["24 hours"] },
+        { "id": "A-R6", "rule": "Unverified users cannot log in", "values": ["Please verify your email before logging in."] },
+        { "id": "A-R7", "rule": "Same message for wrong email or wrong password", "values": ["Invalid email or password."] },
+        { "id": "A-R8", "rule": "Account lock after consecutive failed logins", "values": ["5", "15 minutes"] },
+        { "id": "A-R9", "rule": "Session length with and without Remember me", "values": ["30 days", "2 hours"] },
+        { "id": "A-R10", "rule": "Redirect after successful login", "values": ["/dashboard"] }
+      ],
+      "gaps": [
+        { "id": "A-G1", "description": "Password strength: minimum length, required character types", "keywords": ["password must be at least", "password length", "uppercase letter", "lowercase", "digit", "special character", "symbol", "weak password", "password strength", "complexity"] },
+        { "id": "A-G2", "description": "Email format validation and the message for an invalid email", "keywords": ["invalid email format", "not a valid email address", "email format", "malformed", "enter a valid email address"] },
+        { "id": "A-G3", "description": "What happens when the verification link has expired (error, resend)", "keywords": ["expired", "expire", "after 24 hours", "resend", "new link", "link is no longer valid"] },
+        { "id": "A-G4", "description": "Forgot password / password reset flow", "keywords": ["forgot password", "reset password", "password reset", "reset link", "recover"] },
+        { "id": "A-G5", "description": "What a locked user sees on login during the lock, and whether the counter resets", "keywords": ["while locked", "during the lock", "6th attempt", "sixth attempt", "unlock", "counter resets", "after the lock expires"] },
+        { "id": "A-G6", "description": "Whether the email is case-sensitive for uniqueness and login", "keywords": ["case-sensitive", "case sensitive", "uppercase email", "different case"] }
+      ],
+      "vague": [
+        { "id": "A-V1", "phrase": "The signup page should load quickly", "keywords": ["load", "loads", "loading", "seconds", "ms", "performance", "page load"] },
+        { "id": "A-V2", "phrase": "If it contains invalid characters, show an appropriate error", "in_rule": "A-R3", "keywords": ["invalid characters", "special characters", "allowed characters", "display name contains", "emoji", "symbols"] },
+        { "id": "A-V3", "phrase": "a friendly confirmation message telling them to check their inbox", "keywords": ["confirmation message", "check your inbox", "check their inbox", "success message", "account created"] }
+      ]
+    },
+    "REQ-B": {
+      "file": "requirements/REQ-B.md",
+      "rules": [
+        { "id": "B-R1", "rule": "Add to cart adds 1 unit; header icon shows total units", "values": [] },
+        { "id": "B-R2", "rule": "+ and − change quantity; − at quantity 1 removes the line", "values": [] },
+        { "id": "B-R3", "rule": "Removed line shows message with Undo", "values": ["Item removed.", "5 seconds"] },
+        { "id": "B-R4", "rule": "Subtotal is sum of price × quantity with two decimals", "values": ["two decimals", "€12.50"] },
+        { "id": "B-R5", "rule": "Shipping cost and free-shipping threshold", "values": ["€4.90", "€50.00"] },
+        { "id": "B-R6", "rule": "Percentage and fixed codes; discounts never apply to shipping", "values": ["SAVE10", "10%", "FIVEOFF", "€5.00"] },
+        { "id": "B-R7", "rule": "One code per order; second code replaces the first", "values": [] },
+        { "id": "B-R8", "rule": "Codes are not case-sensitive", "values": ["save10", "SAVE10"] },
+        { "id": "B-R9", "rule": "Unknown code shows a message and totals stay the same", "values": ["This code is not valid."] },
+        { "id": "B-R10", "rule": "Logged-in customers' cart is saved to the account across devices", "values": [] }
+      ],
+      "gaps": [
+        { "id": "B-G1", "description": "Maximum quantity per line, or behaviour when quantity exceeds stock", "keywords": ["maximum", "max", "limit", "stock", "out of stock", "available quantity", "99 units", "maximum quantity", "max quantity", "10 units", "cannot exceed"] },
+        { "id": "B-G2", "description": "What happens with an expired code (message, totals)", "keywords": ["expired", "expire", "expiry", "no longer valid", "campaign ended", "valid until"] },
+        { "id": "B-G3", "description": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount", "keywords": ["after discount", "before discount", "discounted subtotal", "below €50", "drops below"] },
+        { "id": "B-G4", "description": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)", "keywords": ["greater than the subtotal", "larger than", "exceeds", "negative", "€0.00", "minimum order", "below zero"] },
+        { "id": "B-G5", "description": "Cart of a guest (not logged in) customer: kept or not, merged on login", "keywords": ["guest", "not logged in", "logged out", "anonymous", "merge", "merged", "local storage", "cookie"] },
+        { "id": "B-G6", "description": "Rounding of percentage discounts to two decimals", "keywords": ["round", "rounded", "rounding", "half up"] }
+      ],
+      "vague": [
+        { "id": "B-V1", "phrase": "The cart should update instantly when the quantity changes", "keywords": ["instantly", "immediately", "without reload", "without page refresh", "ms", "real time"] },
+        { "id": "B-V2", "phrase": "the discount should be clearly visible in the order summary", "keywords": ["discount line", "discount row", "shown in the order summary", "highlighted", "green", "minus"] },
+        { "id": "B-V3", "phrase": "If the cart cannot be loaded, show an appropriate error", "keywords": ["cannot be loaded", "fails to load", "server error", "network error", "500"] }
+      ]
+    }
+  }
+}

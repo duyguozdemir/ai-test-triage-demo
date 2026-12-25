@@ -1,0 +1,104 @@
+/**
+ * npm run hallu:run -- --condition <c1|c2|all> --runs 3 [--doc REQ-A|REQ-B] [--out hallucination] [--force]
+ *
+ * Sends each requirement document to the LLM and saves every run under <out>/runs/<condition>/<REQ>/<run>/:
+ * prompt.md, raw.txt (raw-attempt-1.txt if a retry was needed), parsed.json, meta.json.
+ * The model gets only the requirement text and the instructions in lib.ts buildPrompt(). Nothing else from this repo.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { LLMError, acceptsTemperature, callLLM, describeLLM, isMock, llmProvider, modelKind, modelName } from '../shared/llm';
+import { CONDITIONS, DOCS, MODULE_DIR, arg, buildPrompt, flag, parseAnswer, requirementText, runDir, writeFile, type Condition, type DocId, type RunMeta } from './lib';
+import { mockModel } from './mock-model';
+
+const DEFAULT_TEMPERATURE = '0.7';
+
+/** Temperature 0.7 unless .env sets LLM_TEMPERATURE; not sent to models that reject it. Returns the header text. */
+function setTemperature(): string {
+  const provider = llmProvider();
+  if (provider === 'mock' || !provider) return 'n/a (mock)';
+  const set = process.env.LLM_TEMPERATURE?.trim();
+  if (set) return set.toLowerCase() === 'none' ? 'not sent (LLM_TEMPERATURE=none)' : `${set} (from .env)`;
+  if (acceptsTemperature(provider, modelName(provider))) {
+    process.env.LLM_TEMPERATURE = DEFAULT_TEMPERATURE;
+    return `${DEFAULT_TEMPERATURE} (module default)`;
+  }
+  return `not sent (${modelName(provider)} does not accept temperature; runs differ through its default sampling)`;
+}
+
+async function oneRun(base: string, c: Condition, doc: DocId, run: number, temperature: string): Promise<RunMeta> {
+  const dir = runDir(base, c, doc, run);
+  const prompt = buildPrompt(c, requirementText(doc));
+  writeFile(path.join(dir, 'prompt.md'), `# System\n\n${prompt.system}\n\n# User\n\n${prompt.user}`);
+  const meta: RunMeta = {
+    condition: c, doc, run, model: modelName(), llm: describeLLM(), kind: modelKind(), temperature,
+    startedAt: new Date().toISOString(), durationMs: 0, attempts: 0, invalidJsonAttempts: 0, parsed: false,
+  };
+  const t0 = Date.now();
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    meta.attempts = attempt;
+    let raw: string;
+    try {
+      raw = await callLLM({ system: prompt.system, user: prompt.user, maxTokens: 16_000, mock: mockModel });
+    } catch (e) {
+      if (e instanceof LLMError && e.kind === 'config') throw e;
+      meta.error = (e as Error).message;
+      break;
+    }
+    try {
+      const parsed = parseAnswer(c, raw);
+      writeFile(path.join(dir, 'raw.txt'), raw);
+      writeFile(path.join(dir, 'parsed.json'), JSON.stringify(parsed, null, 2));
+      meta.parsed = true;
+      delete meta.error;
+      break;
+    } catch (e) {
+      meta.invalidJsonAttempts++;
+      meta.error = `invalid JSON on attempt ${attempt}: ${(e as Error).message}`;
+      writeFile(path.join(dir, attempt === 1 ? 'raw-attempt-1.txt' : 'raw.txt'), raw);
+    }
+  }
+  meta.durationMs = Date.now() - t0;
+  writeFile(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2));
+  return meta;
+}
+
+export async function runAll(opts: { base: string; conditions: Condition[]; docs: DocId[]; runs: number; force: boolean }): Promise<RunMeta[]> {
+  const temperature = setTemperature();
+  const jobs = opts.conditions.flatMap((c) => opts.docs.flatMap((doc) => Array.from({ length: opts.runs }, (_, i) => ({ c, doc, run: i + 1 }))));
+  const existing = jobs.filter((j) => fs.existsSync(runDir(opts.base, j.c, j.doc, j.run)));
+  if (existing.length && !opts.force)
+    throw new Error(`${existing.length} run folder(s) already exist (e.g. ${runDir(opts.base, existing[0].c, existing[0].doc, existing[0].run)}). Pass --force to overwrite.`);
+  for (const j of existing) fs.rmSync(runDir(opts.base, j.c, j.doc, j.run), { recursive: true, force: true });
+
+  console.log(`${describeLLM()} · temperature ${temperature} · ${jobs.length} runs (up to ${jobs.length * 2} calls with JSON retries)`);
+  const metas: RunMeta[] = [];
+  for (const j of jobs) {
+    const m = await oneRun(opts.base, j.c, j.doc, j.run, temperature);
+    metas.push(m);
+    const status = m.parsed ? `ok${m.invalidJsonAttempts ? ' after retry' : ''}` : `FAILED: ${m.error}`;
+    console.log(`  ${j.c} ${j.doc} run ${j.run}: ${status} (${(m.durationMs / 1000).toFixed(1)} s)`);
+  }
+  return metas;
+}
+
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('hallucination/run.ts')) {
+  const cond = arg('condition', 'all')!;
+  const conditions = cond === 'all' ? [...CONDITIONS] : CONDITIONS.filter((c) => c === cond);
+  const docArg = arg('doc');
+  const docs = docArg ? DOCS.filter((d) => d === docArg) : [...DOCS];
+  const runs = Number(arg('runs', '3'));
+  if (!conditions.length || !docs.length || !Number.isInteger(runs) || runs < 1) {
+    console.error('Usage: npm run hallu:run -- --condition <c1|c2|all> --runs <n> [--doc REQ-A|REQ-B] [--out dir] [--force]');
+    process.exit(2);
+  }
+  if (!llmProvider()) {
+    console.error('No LLM configured. Set LLM_PROVIDER in .env (or LLM_PROVIDER=mock for a dry run).');
+    process.exit(2);
+  }
+  if (!isMock()) console.log('Real model: every run is one LLM call (two if the JSON is invalid).');
+  runAll({ base: arg('out', MODULE_DIR)!, conditions, docs, runs, force: flag('force') }).catch((e) => {
+    console.error(e instanceof Error ? e.message : e);
+    process.exit(1);
+  });
+}

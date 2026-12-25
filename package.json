@@ -26,7 +26,10 @@
     "flaky:calibrate": "tsx flaky/calibrate.ts",
     "flaky:export": "tsx flaky/export.ts",
     "flaky:score": "tsx flaky/score.ts",
-    "flaky:compare": "tsx flaky/compare.ts"
+    "flaky:compare": "tsx flaky/compare.ts",
+    "hallu:run": "tsx hallucination/run.ts",
+    "hallu:score": "tsx hallucination/score.ts",
+    "hallu:calibrate": "tsx hallucination/calibrate.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
