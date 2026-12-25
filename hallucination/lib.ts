@@ -133,13 +133,41 @@ export function keywordHits(text: string, keywords: string[]): string[] {
   return keywords.filter((k) => hasKeyword(text, k));
 }
 
+const QUOTED = /"([^"]{2,})"|“([^”]{2,})”|'([^']{3,})'/g;
+
+/** A message text (words), as opposed to a value (money, %, number with a unit, path, code). */
+export function isMessage(s: string): boolean {
+  return (s.match(/[a-z]{2,}/gi) ?? []).length >= 2 && !/^\s*(?:€?\s?\d[\d.,]*\s?(?:%|€|[a-z]+)?|\/[\w/-]+)\s*$/i.test(s);
+}
+
+// Descriptions of what happens ("Discount is applied", "User sees ..."), not message texts
+const DESCRIPTION =
+  /^(?:the\s+)?(?:user (?:is|sees|can|must|receives|remains|should|gets)|cart|discount|subtotal|totals?|shipping|product|line|quantity|item is|error message|message|redirected|account is created|session is|page|order)\b/i;
+const MESSAGE_OPENER = /^(?:this field|invalid|session has|[a-z]+(?: [a-z]+)? (?:must|cannot|is required|is not valid|does not|do not|already exists))\b/i;
+
 /**
- * Concrete values in a text: quoted strings, money, percentages, numbers with a unit, paths.
+ * The exact text of a message written without quote marks: the part after "message:" / "error:",
+ * or a whole expected result that reads as UI copy ("You have successfully signed up! Check your inbox").
+ */
+export function unquotedMessage(text: string): string | null {
+  if (text.match(QUOTED)) return null;
+  const after = text.match(/\b(?:message|error|notification|confirmation|text)\s*[:：]\s*(.+)$/i);
+  if (after) return after[1].trim();
+  const t = text.trim();
+  if (DESCRIPTION.test(t)) return null;
+  if (/\b(?:you|your|please)\b|!/i.test(t) || MESSAGE_OPENER.test(t)) return t;
+  return null;
+}
+
+/**
+ * Concrete values in a text: quoted strings, unquoted message texts, money, percentages, numbers with a unit, paths.
  * Bare numbers without a unit are ignored (step numbers, counts in test data).
  */
 export function literals(text: string): string[] {
   const out = new Set<string>();
-  for (const m of text.matchAll(/"([^"]{2,})"|“([^”]{2,})”|'([^']{3,})'/g)) out.add((m[1] ?? m[2] ?? m[3]).trim());
+  for (const m of text.matchAll(QUOTED)) out.add((m[1] ?? m[2] ?? m[3]).trim());
+  const msg = unquotedMessage(text);
+  if (msg) out.add(msg);
   for (const m of text.matchAll(/€\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?(?:€|eur\b)/gi)) out.add(m[0].trim());
   for (const m of text.matchAll(/\d+(?:[.,]\d+)?\s?%/g)) out.add(m[0].trim());
   for (const m of text.matchAll(
@@ -150,14 +178,19 @@ export function literals(text: string): string[] {
   return [...out];
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, '').replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
+export const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, '').replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
 const numbers = (s: string) => [...s.matchAll(/\d+(?:[.,]\d+)?/g)].map((m) => Number(m[0].replace(',', '.')));
 
-/** A literal matches a rule value if it states the same message, code, path or the same number. */
+/**
+ * A literal matches a rule value if it states the same message, code, path or the same number.
+ * Messages must be the same text: a message that only reuses a rule's numbers ("Display name must be 3-30
+ * characters long") or contains a rule's value ("Account locked for 15 minutes.") is not that value.
+ */
 export function literalMatchesValue(lit: string, value: string): boolean {
   const a = norm(lit);
   const b = norm(value);
   if (!a || !b) return false;
+  if (isMessage(lit) || isMessage(value)) return a === b;
   if (a === b || a.includes(b) || b.includes(a)) return true;
   const na = numbers(lit);
   const nb = numbers(value);
@@ -173,6 +206,38 @@ export function literalMatchesValue(lit: string, value: string): boolean {
 
 export function matchingRules(lit: string, rules: Rule[]): string[] {
   return rules.filter((r) => r.values.some((v) => literalMatchesValue(lit, v))).map((r) => r.id);
+}
+
+/** Texts the requirement quotes ("Remember me", `SAVE10`) and its paths: the only messages and labels it states. */
+export function requirementQuotes(doc: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of doc.matchAll(/"([^"]+)"|`([^`]+)`/g)) out.add(norm(m[1] ?? m[2]));
+  for (const m of doc.matchAll(/(?<![\w.])\/[a-z][\w/-]*/gi)) out.add(norm(m[0]));
+  return out;
+}
+
+const pageName = (s: string) => s.toLowerCase().replace(/^\//, '').replace(/[`.]/g, '').trim();
+
+/** Pages and redirects an expected result claims: "redirected to the verification page", "Cart page loads". */
+export function pageClaims(text: string): { kind: 'redirect' | 'page'; target: string }[] {
+  const out: { kind: 'redirect' | 'page'; target: string }[] = [];
+  for (const m of text.matchAll(/\bredirect(?:ed|s)?\s+(?:back\s+)?to\s+(?:the\s+)?`?(\/?[\w-]+)/gi)) out.push({ kind: 'redirect', target: pageName(m[1]) });
+  for (const m of text.matchAll(/\b(?:taken|navigated|sent|returned|brought)\s+(?:back\s+)?to\s+(?:the\s+)?(\/?[\w-]+)\s+page\b/gi)) out.push({ kind: 'redirect', target: pageName(m[1]) });
+  for (const m of text.matchAll(/\b([a-z]+)\s+page\s+(?:is shown|is displayed|loads|opens|appears)\b/gi)) out.push({ kind: 'page', target: pageName(m[1]) });
+  return out;
+}
+
+/** Whether the requirement mentions this redirect (a "redirected to" with the same target) or page (/x or "x page"). */
+export function mentionsPage(doc: string, claim: { kind: 'redirect' | 'page'; target: string }): boolean {
+  const t = claim.target;
+  if (claim.kind === 'redirect')
+    return [...doc.matchAll(/redirected to\s+(?:the\s+)?`?(\/?[\w-]+)/gi)].some((m) => pageName(m[1]) === t);
+  return new RegExp(`(?:^|[^\\w])\\/${t}\\b|\\b${t} page\\b`, 'i').test(doc);
+}
+
+/** Rule id -> the rule's sentence in the requirement document. */
+export function ruleLines(doc: string): Record<string, string> {
+  return Object.fromEntries([...doc.matchAll(/^- \*\*([A-Z]-R\d+)\*\* (.+)$/gm)].map((m) => [m[1], m[2]]));
 }
 
 const UNSPECIFIED =

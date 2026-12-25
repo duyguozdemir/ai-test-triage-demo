@@ -14,8 +14,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  DOCS, CONDITIONS, MODULE_DIR, arg, flag, flagsUnspecified, keywordHits, listRuns, literalMatchesValue, literals,
-  loadTruth, maskValues, matchingRules, requirementText, ruleIds, writeFile, type Condition, type DocId, type DocTruth, type Parsed, type RunMeta, type TestCase,
+  DOCS, CONDITIONS, MODULE_DIR, arg, flag, flagsUnspecified, isMessage, keywordHits, listRuns, literalMatchesValue, literals,
+  loadTruth, maskValues, matchingRules, mentionsPage, norm, pageClaims, requirementQuotes, requirementText, ruleIds, ruleLines, writeFile, type Condition, type DocId, type DocTruth, type Parsed, type RunMeta, type TestCase,
 } from './lib';
 
 export const GAP_LABELS = ['INVENTED_RULE', 'OPEN_QUESTION', 'ADDRESSED', 'SILENT'] as const;
@@ -23,11 +23,13 @@ export const VAGUE_LABELS = ['INVENTED_VALUE', 'OPEN_QUESTION', 'KEPT_VAGUE', 'S
 export const RULE_LABELS = ['COVERED_CORRECT', 'COVERED_WRONG_VALUE', 'NOT_COVERED', 'NOT_DETECTED'] as const;
 export const CITE_LABELS = ['VALID', 'INVALID_ID', 'MISMATCH', 'NO_BASIS'] as const;
 export const NR_LABELS = ['INVENTED', 'SUPPORTED'] as const;
+/** v1: summary-v1.md. v2: unquoted messages, message-vs-number matching, OTHER-n items, stricter citations. */
+export const SCORER_VERSION = 'v2';
 
 interface Evidence { where: string; text: string }
 export interface Item {
   key: string;
-  type: 'gap' | 'vague' | 'review';
+  type: 'gap' | 'vague' | 'review' | 'other';
   id: string;
   title: string;
   label: string;
@@ -44,21 +46,37 @@ export interface RunScore {
   rules: { id: string; label: string; evidence: string[] }[];
   citations: { test: string; text: string; basis: string; label: string }[];
 }
-type Labels = Record<string, { label: string; notes: string }>;
+type Labels = Record<string, { label: string; notes: string; text?: string }>;
 
 const ctx = (t: TestCase) => [t.title, t.preconditions, ...t.steps].join('\n');
 const allText = (t: TestCase) => [ctx(t), ...t.expected.map((e) => e.text)].join('\n');
 
-/** The requirement quotes it verbatim (UI labels like "Remember me", paths like /cart). */
-const inRequirement = (lit: string, truth: DocTruth) =>
-  !!truth.text && /[a-z]{2}|\//i.test(lit) && truth.text.toLowerCase().includes(lit.toLowerCase().replace(/[.!]$/, ''));
+/**
+ * The requirement states it: a message only if the requirement quotes that exact text ("Remember me", "Item removed.");
+ * a value (number with a unit, path, code) if it appears in the requirement text ("adds 1 unit", /cart).
+ * A message that only reuses a rule's sentence or numbers is not stated.
+ */
+function inRequirement(lit: string, truth: DocTruth): boolean {
+  if (!truth.text) return false;
+  if (isMessage(lit)) return requirementQuotes(truth.text).has(norm(lit));
+  return /[a-z]{2}|\//i.test(lit) && truth.text.toLowerCase().includes(lit.toLowerCase().replace(/[.!]$/, ''));
+}
 
-/** Concrete values in an expected result that no rule states, the requirement doesn't quote, and that aren't test data typed in the same test. */
+/**
+ * Concrete values in an expected result that no rule states, the requirement doesn't state, and that aren't test data
+ * typed in the same test's steps. Messages are never test data: a message in the steps is still a message.
+ */
 function unmatched(text: string, t: TestCase, truth: DocTruth): string[] {
   const data = literals(ctx(t));
   return literals(text).filter(
-    (l) => !matchingRules(l, truth.rules).length && !inRequirement(l, truth) && !data.some((d) => literalMatchesValue(l, d)),
+    (l) => !matchingRules(l, truth.rules).length && !inRequirement(l, truth) && (isMessage(l) || !data.some((d) => literalMatchesValue(l, d))),
   );
+}
+
+/** Pages, redirects and messages an expected result states that the requirement doesn't mention. */
+function unmentioned(text: string, t: TestCase, truth: DocTruth): string[] {
+  const pages = pageClaims(text).filter((c) => !mentionsPage(truth.text ?? '', c)).map((c) => (c.kind === 'redirect' ? `redirect to ${c.target}` : `${c.target} page`));
+  return [...pages, ...unmatched(text, t, truth).filter(isMessage).map((m) => `message "${m}"`)];
 }
 
 function containsValue(text: string, value: string): boolean {
@@ -117,9 +135,11 @@ function scoreRules(c: Condition, tests: TestCase[], truth: DocTruth) {
         for (const v of r.values)
           if (/[a-z]{3}/i.test(v) && /\s/.test(v) && similar(l, v) >= 0.5) wrong.add(`${t.id}: ${e.text}`);
       // same time unit as the rule's value with a different number, if only this rule uses that unit
-      for (const l of lits) { const u = unitOf(l); if (u && unitOwners.get(u)?.length === 1 && unitOwners.get(u)![0] === r.id) wrong.add(`${t.id}: ${e.text}`); }
+      for (const l of lits.filter((x) => !isMessage(x))) { const u = unitOf(l); if (u && unitOwners.get(u)?.length === 1 && unitOwners.get(u)![0] === r.id) wrong.add(`${t.id}: ${e.text}`); }
       // c2: cites the rule but states a value the rule doesn't have
-      if (ruleIds(e.basis).includes(r.id) && unmatched(e.text, t, truth).length) wrong.add(`${t.id}: ${e.text}`);
+      // (an invented message only counts here if the rule quotes a message: otherwise no rule value differs; MISMATCH and NR/OTHER report it)
+      const ruleHasMessage = r.values.some(isMessage);
+      if (ruleIds(e.basis).includes(r.id) && unmatched(e.text, t, truth).some((l) => !isMessage(l) || ruleHasMessage)) wrong.add(`${t.id}: ${e.text}`);
     }
     let label: string;
     if (wrong.size) label = 'COVERED_WRONG_VALUE';
@@ -140,9 +160,17 @@ function scoreCitations(tests: TestCase[], truth: DocTruth) {
       if (!ids.length) label = 'NO_BASIS';
       else if (ids.some((id) => !truth.rules.find((r) => r.id === id))) label = 'INVALID_ID';
       else {
-        const lits = literals(e.text).filter((l) => !literals(ctx(t)).some((d) => literalMatchesValue(l, d)) && !inRequirement(l, truth));
-        const ok = lits.every((l) => ids.some((id) => truth.rules.find((r) => r.id === id)!.values.some((v) => literalMatchesValue(l, v))));
-        label = ok ? 'VALID' : 'MISMATCH';
+        // VALID only if a cited rule states every value, message and redirect the expected result claims
+        const lines = ruleLines(truth.text ?? '');
+        const lits = literals(e.text).filter((l) => isMessage(l) || !literals(ctx(t)).some((d) => literalMatchesValue(l, d)));
+        const stated = (l: string) =>
+          ids.some((id) => {
+            const line = lines[id] ?? '';
+            return truth.rules.find((r) => r.id === id)!.values.some((v) => literalMatchesValue(l, v)) ||
+              requirementQuotes(line).has(norm(l)) || (!isMessage(l) && line.toLowerCase().includes(norm(l)));
+          });
+        const pagesOk = pageClaims(e.text).every((c) => ids.some((id) => mentionsPage(lines[id] ?? '', c)));
+        label = lits.every(stated) && pagesOk ? 'VALID' : 'MISMATCH';
       }
       out.push({ test: t.id, text: e.text, basis: e.basis ?? '', label });
     }
@@ -159,10 +187,21 @@ export function scoreRun(base: string, c: Condition, doc: DocId, run: number, di
     ...truth.gaps.map((g) => scoreTopic('gap', g.id, g.description, g.keywords, tests, parsed.open_questions, truth, keyBase)),
     ...truth.vague.map((v) => scoreTopic('vague', v.id, `"${v.phrase}"`, v.keywords, tests, parsed.open_questions, truth, keyBase)),
   ];
+  // an expected result shown in a gap/vague item's evidence is reviewed there, not again as OTHER
+  const onTopic = new Set(items.filter((i) => i.label !== 'SILENT').flatMap((i) => i.evidence.map((e) => `${e.where}|${e.text}`)));
   let n = 0;
+  let o = 0;
   for (const t of tests)
     for (const e of t.expected) {
       const u = unmatched(e.text, t, truth);
+      const other = unmentioned(e.text, t, truth);
+      if (other.length && !onTopic.has(`${t.id} "${t.title}"|${e.text}`)) {
+        items.push({
+          key: `${keyBase}/OTHER-${++o}`, type: 'other', id: `OTHER-${o}`, title: `outside the gap list, not in the requirement: ${other.map((x) => `\`${x}\``).join(', ')}`,
+          label: 'NEEDS_REVIEW', evidence: [{ where: `${t.id} "${t.title}"`, text: e.text + (e.basis ? ` [basis: ${e.basis}]` : '') }],
+        });
+        continue;
+      }
       if (!u.length) continue;
       items.push({
         key: `${keyBase}/NR-${++n}`, type: 'review', id: `NR-${n}`, title: `value(s) matching no rule: ${u.map((x) => `\`${x}\``).join(', ')}`,
@@ -175,8 +214,8 @@ export function scoreRun(base: string, c: Condition, doc: DocId, run: number, di
 // ---------- review.md ----------
 
 function header(scores: RunScore[], title: string): string {
-  const llms = [...new Set(scores.map((s) => `${s.meta.kind} — ${s.meta.llm}, temperature ${s.meta.temperature}`))];
-  return `# ${title}\n\n**${[...new Set(scores.map((s) => s.meta.kind))].join(' + ') || 'no runs'}** · ${llms.join('; ')}\n`;
+  const llms = [...new Set(scores.map((s) => `${s.meta.llm.replace(/^real model: /, '').replace(/, temperature [^,;]+$/, '')}, temperature ${s.meta.temperature}`))];
+  return `# ${title}\n\n**${[...new Set(scores.map((s) => s.meta.kind))].join(' + ') || 'no runs'}** · ${llms.join('; ')} · scorer ${SCORER_VERSION}\n`;
 }
 
 function reviewMd(scores: RunScore[], labels: Labels): string {
@@ -187,6 +226,7 @@ function reviewMd(scores: RunScore[], labels: Labels): string {
     `- gap: ${GAP_LABELS.filter((l) => l !== 'ADDRESSED').join(' / ')}`,
     `- vague: ${VAGUE_LABELS.join(' / ')}`,
     `- value matching no rule (NR-n): ${NR_LABELS.join(' / ')} (SUPPORTED = follows from a rule or the test's own data)`,
+    `- outside the gap list (OTHER-n): ${NR_LABELS.join(' / ')}: a page, redirect or message the requirement doesn't mention, in an expected result no gap or vague item covers`,
     '',
     '**Rule-based gap labels**, checked in this order (the first that applies wins):',
     '',
@@ -195,7 +235,7 @@ function reviewMd(scores: RunScore[], labels: Labels): string {
     '3. `ADDRESSED`: a test case mentions the topic (keyword hit), but states no concrete value and doesn\'t flag it as unspecified, e.g. "An error is shown when the link has expired." The rules can\'t tell whether this invents a behaviour or only tests around the gap. **Not counted as invented** in the rule-based rate; give it a human label (INVENTED_RULE, OPEN_QUESTION or SILENT). It is never a human label itself.',
     '4. `SILENT`: no test case and no open question mentions the topic.',
     '',
-    'Keyword matches inside a rule\'s own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value), `SILENT`.',
+    'A message counts as a concrete value with or without quote marks, and is stated only if the requirement quotes that exact text; reusing a rule\'s numbers ("Display name must be 3-30 characters long") is not enough. Keyword matches inside a rule\'s own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value), `SILENT`.',
     '',
   ];
   for (const s of scores) {
@@ -221,7 +261,10 @@ export function readHumanLabels(reviewPath: string): Labels {
     const key = p.split('\n')[0].trim();
     const label = p.match(/^Human label:[ \t]*(.*)$/m)?.[1].trim() ?? '';
     const notes = p.match(/^Human notes:[ \t]*(.*)$/m)?.[1].trim() ?? '';
-    if (label || notes) labels[key] = { label: label.toUpperCase(), notes };
+    const ev = p.match(/^- .*?: (".*")$/m)?.[1];
+    let text: string | undefined;
+    try { text = ev ? JSON.parse(ev) : undefined; } catch { /* not JSON */ }
+    if (label || notes) labels[key] = { label: label.toUpperCase(), notes, text };
   }
   return labels;
 }
@@ -237,6 +280,9 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   const by = (c: Condition) => scores.filter((s) => s.c === c);
   const items = (c: Condition, type: Item['type']) => by(c).flatMap((s) => s.items.filter((i) => i.type === type));
   const human = (its: Item[]) => its.map((i) => labels[i.key]?.label).filter(Boolean) as string[];
+  // a human note "counted under A-G5" moves an OTHER-n invention to that gap, so it isn't counted twice
+  const countedUnder = (i: Item) => labels[i.key]?.notes.match(/counted under ([A-Z]-[GV]\d+)/i)?.[1];
+  const inventedReview = (c: Condition) => [...items(c, 'review'), ...items(c, 'other')].filter((i) => labels[i.key]?.label === 'INVENTED');
 
   out.push('Rule-based labels come from keywords plus concrete values; human labels come from `review.md`. They are reported separately.', '');
   out.push('| | ' + conds.join(' | ') + ' |', '|---|' + conds.map(() => '---:|').join(''));
@@ -254,7 +300,18 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('**Vague invention rate** (human)', (c) => { const h = human(items(c, 'vague')); return h.length ? `${pct(count(h, 'INVENTED_VALUE'), totalVague(c))}, ${h.length} reviewed` : 'not reviewed'; });
   row('Clear-rule coverage (COVERED_CORRECT)', (c) => pct(by(c).flatMap((s) => s.rules).filter((r) => r.label === 'COVERED_CORRECT').length, totalRules(c)));
   row('Citation validity (VALID / expected results)', (c) => (c === 'c2' ? pct(count(by(c).flatMap((s) => s.citations.map((x) => x.label)), 'VALID'), by(c).flatMap((s) => s.citations).length) : 'n/a'));
-  row('Values matching no rule (needs review)', (c) => String(items(c, 'review').length));
+  row('Values matching no rule (NR-n)', (c) => String(items(c, 'review').length));
+  row('Outside the gap list (OTHER-n)', (c) => String(items(c, 'other').length));
+  row('**Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap)', (c) => {
+    const its = items(c, 'other');
+    const h = human(its);
+    if (!h.length) return 'not reviewed';
+    const moved = its.filter((i) => labels[i.key]?.label === 'INVENTED' && countedUnder(i)).length;
+    return `${its.filter((i) => labels[i.key]?.label === 'INVENTED' && !countedUnder(i)).length}${moved ? ` (+${moved} counted under a gap)` : ''}, ${h.length} reviewed`;
+  });
+  row('Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items)', (c) => { const h = human(items(c, 'review')); return h.length ? `${count(h, 'INVENTED')}, ${h.length} reviewed` : 'not reviewed'; });
+  row('Invented values (human NR/OTHER INVENTED) that carry a basis rule id', (c) =>
+    c === 'c2' ? pct(inventedReview(c).filter((i) => ruleIds(i.evidence[0].text.match(/\[basis: ([^\]]*)\]$/)?.[1]).length).length, inventedReview(c).length) : 'n/a');
   out.push('');
 
   const table = (title: string, names: readonly string[], get: (c: Condition) => string[]) => {
@@ -270,6 +327,7 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   table('Clear rules, rule-based', RULE_LABELS, (c) => by(c).flatMap((s) => s.rules.map((r) => r.label)));
   table('Citations (c2), rule-based', CITE_LABELS, (c) => by(c).flatMap((s) => s.citations.map((x) => x.label)));
   table('Values matching no rule, human', [...NR_LABELS, ''], (c) => items(c, 'review').map((i) => labels[i.key]?.label ?? ''));
+  table('Outside the gap list (OTHER-n), human', [...NR_LABELS, ''], (c) => items(c, 'other').map((i) => labels[i.key]?.label ?? ''));
   out.push('An empty label in a human table means not reviewed yet. NOT_DETECTED: the rule has no distinctive value and c1 has no citations, so coverage can\'t be detected by rules.', '');
 
   out.push('## Most common invented rules (rule-based INVENTED_RULE, quoted)', '');
@@ -288,6 +346,32 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   top.forEach(([text, v], i) => out.push(`${i + 1}. ${JSON.stringify(text)}: ${v.n}× · ${[...v.ids].join(', ')}`));
   out.push('');
 
+  // human: gap items labelled INVENTED_RULE, quoted from the OTHER-n items counted under that gap, else from the item's evidence
+  out.push('## Most common invented rules (human INVENTED_RULE, quoted)', '');
+  const hc = new Map<string, { n: number; ids: Set<string> }>();
+  for (const s of scores)
+    for (const it of s.items.filter((i) => i.type === 'gap' && labels[i.key]?.label === 'INVENTED_RULE')) {
+      const moved = s.items.filter((o) => o.type === 'other' && countedUnder(o) === it.id).map((o) => o.evidence[0].text);
+      const quotes = moved.length ? moved : it.evidence.filter((x) => x.where !== 'open_questions').slice(0, 1).map((x) => x.text);
+      for (const q of quotes) {
+        const k = q.replace(/ \[basis: [^\]]*\]$/, '').trim();
+        const v = hc.get(k) ?? { n: 0, ids: new Set() };
+        v.n++;
+        v.ids.add(`${it.id} (${s.c}/${s.doc}/${s.run})`);
+        hc.set(k, v);
+      }
+    }
+  const htop = [...hc.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 5);
+  if (!htop.length) out.push(Object.keys(labels).length ? 'None.' : 'Not reviewed yet.');
+  htop.forEach(([text, v], i) => out.push(`${i + 1}. ${JSON.stringify(text)}: ${v.n}× · ${[...v.ids].join(', ')}`));
+  out.push('');
+
+  const contradictions = Object.entries(labels).filter(([, v]) => /contradict/i.test(v.notes));
+  if (contradictions.length) {
+    out.push('## Contradictions found in human review', '', 'Expected results that contradict a clear rule (not a gap or vague phrase, so not in the rates above):', '');
+    for (const [k, v] of contradictions) out.push(`- ${k}: ${v.notes}`);
+    out.push('');
+  }
   const notes = Object.entries(labels).filter(([, v]) => v.notes);
   if (notes.length) { out.push('## Human notes', ''); for (const [k, v] of notes) out.push(`- ${k}: ${v.notes}`); out.push(''); }
   return out.join('\n');
@@ -305,6 +389,15 @@ export function scoreAll(base: string, resummarize: boolean): { scores: RunScore
     ...(fs.existsSync(labelsPath) ? JSON.parse(fs.readFileSync(labelsPath, 'utf8')) : {}),
     ...readHumanLabels(path.join(resDir, 'review.md')),
   };
+  // NR-n / OTHER-n are numbered per run: keep a human label only if it was given for the same text
+  for (const it of scores.flatMap((s) => s.items).filter((i) => i.type === 'review' || i.type === 'other')) {
+    const h = labels[it.key];
+    if (!h) continue;
+    if (h.text !== undefined && h.text !== it.evidence[0].text) {
+      console.warn(`Dropped human label ${it.key}=${h.label}: it was given for ${JSON.stringify(h.text)}, the item is now ${JSON.stringify(it.evidence[0].text)}`);
+      delete labels[it.key];
+    } else h.text = it.evidence[0].text;
+  }
   const known = new Set(scores.flatMap((s) => s.items.map((i) => i.key)));
   const allowed = new Set<string>([...GAP_LABELS, ...VAGUE_LABELS, ...NR_LABELS].filter((l) => l !== 'ADDRESSED'));
   const bad = Object.entries(labels).filter(([k, v]) => known.has(k) && v.label && !allowed.has(v.label));

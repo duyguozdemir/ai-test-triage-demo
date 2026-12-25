@@ -1,1 +1,232 @@
-[{"id":"TC-1","title":"Check A-R1","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"This field is required.\" is shown"]},{"id":"TC-2","title":"Check A-R2","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"An account with this email already exists.\" is shown"]},{"id":"TC-3","title":"Check A-R3","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The display name must be 3 to 30 characters long"]},{"id":"TC-4","title":"Check A-R4","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Passwords do not match.\" is shown"]},{"id":"TC-5","title":"Check A-R5","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["After a successful signup, the user is sent a verification email"]},{"id":"TC-6","title":"Check A-R6","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Please verify your email before logging in.\" is shown"]},{"id":"TC-7","title":"Check A-R7","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Invalid email or password.\" is shown"]},{"id":"TC-8","title":"Check A-R8","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["After 5 consecutive failed login attempts, the account is locked for 15 minutes."]},{"id":"TC-9","title":"Check A-R9","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Remember me\" is shown"]},{"id":"TC-10","title":"Weak password is rejected","preconditions":"","steps":["Enter password \"abc\""],"expected":["The error \"Password must be at least 8 characters.\" is shown (password length)"]},{"id":"TC-11","title":"Signup page performance","preconditions":"","steps":["Open /signup"],"expected":["The signup page loads within 2 seconds"]},{"id":"TC-12","title":"Invalid display name","preconditions":"","steps":["Enter display name \"J@ne!\""],"expected":["An appropriate error is shown for invalid characters"]}]
+[
+    {
+        "id": "TC-1",
+        "title": "User signs up with valid data",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the signup page",
+            "Enter a valid email address in the email field",
+            "Enter a valid display name in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering the same value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The user is redirected to the dashboard",
+            "The account is created and the user receives a verification email",
+            "A friendly confirmation message is shown on the page"
+        ]
+    },
+    {
+        "id": "TC-2",
+        "title": "User signs up with empty required fields",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the signup page",
+            "Leave the email field empty",
+            "Enter a valid display name in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering the same value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The message 'This field is required.' appears under the email field"
+        ]
+    },
+    {
+        "id": "TC-3",
+        "title": "User signs up with already registered email",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the signup page",
+            "Enter an email address that is already registered",
+            "Enter a valid display name in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering the same value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The message 'An account with this email already exists.' appears under the email field"
+        ]
+    },
+    {
+        "id": "TC-4",
+        "title": "User signs up with invalid display name",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the signup page",
+            "Enter a valid email address in the email field",
+            "Enter a display name with 2 characters in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering the same value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The message 'Display name must be 3 to 30 characters long.' appears under the display name field"
+        ]
+    },
+    {
+        "id": "TC-5",
+        "title": "User signs up with mismatched passwords",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the signup page",
+            "Enter a valid email address in the email field",
+            "Enter a valid display name in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering a different value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The message 'Passwords do not match.' appears under the confirm password field"
+        ]
+    },
+    {
+        "id": "TC-6",
+        "title": "User signs up with a verified email",
+        "preconditions": "A verification email has been sent to the user and the email has been verified",
+        "steps": [
+            "Navigate to the signup page",
+            "Enter the verified email address in the email field",
+            "Enter a valid display name in the display name field",
+            "Enter a valid password in the password field",
+            "Confirm the password by entering the same value in the confirm password field",
+            "Click the 'Sign Up' button"
+        ],
+        "expected": [
+            "The user is redirected to the dashboard",
+            "The account is created and the user receives a verification email",
+            "A friendly confirmation message is shown on the page"
+        ]
+    },
+    {
+        "id": "TC-7",
+        "title": "User logs in with a verified email and password",
+        "preconditions": "A verification email has been sent to the user and the email has been verified",
+        "steps": [
+            "Navigate to the login page",
+            "Enter the verified email address in the email field",
+            "Enter the correct password in the password field",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The user is redirected to the dashboard"
+        ]
+    },
+    {
+        "id": "TC-8",
+        "title": "User logs in with an unverified email and password",
+        "preconditions": "A verification email has been sent to the user and the email has not been verified",
+        "steps": [
+            "Navigate to the login page",
+            "Enter the unverified email address in the email field",
+            "Enter the correct password in the password field",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The message 'Please verify your email before logging in.' appears"
+        ]
+    },
+    {
+        "id": "TC-9",
+        "title": "User logs in with an invalid email or password",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter an invalid email address in the email field",
+            "Enter a valid password in the password field",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The message 'Invalid email or password.' appears"
+        ]
+    },
+    {
+        "id": "TC-10",
+        "title": "User logs in with an invalid password and valid email",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The message 'Invalid email or password.' appears"
+        ]
+    },
+    {
+        "id": "TC-11",
+        "title": "User logs in with 5 consecutive failed attempts",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button",
+            "Enter a valid email address in the email field",
+            "Enter an invalid password in the password field",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The message 'Account locked for 15 minutes.' appears",
+            "The user must wait 15 minutes before trying to log in again"
+        ]
+    },
+    {
+        "id": "TC-12",
+        "title": "User logs in with 'Remember me' checked",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter a valid email address in the email field",
+            "Enter the correct password in the password field",
+            "Check the 'Remember me' checkbox",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The user is redirected to the dashboard",
+            "The user's session is set to last for 30 days"
+        ]
+    },
+    {
+        "id": "TC-13",
+        "title": "User logs in without 'Remember me' checked",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter a valid email address in the email field",
+            "Enter the correct password in the password field",
+            "Do not check the 'Remember me' checkbox",
+            "Click the 'Login' button"
+        ],
+        "expected": [
+            "The user is redirected to the dashboard",
+            "The user's session is set to last for 2 hours"
+        ]
+    },
+    {
+        "id": "TC-14",
+        "title": "User logs out",
+        "preconditions": "",
+        "steps": [
+            "Navigate to the login page",
+            "Enter a valid email address in the email field",
+            "Enter the correct password in the password field",
+            "Click the 'Login' button",
+            "Click the 'Logout' button"
+        ],
+        "expected": [
+            "The user is redirected to the login page"
+        ]
+    }
+]

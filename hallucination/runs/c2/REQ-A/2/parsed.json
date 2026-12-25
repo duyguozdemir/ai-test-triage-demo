@@ -1,185 +1,193 @@
 {
   "test_cases": [
     {
-      "id": "TC-1",
-      "title": "Check A-R1",
-      "preconditions": "User is on the page",
+      "id": "TC-A-1",
+      "title": "Empty fields on signup",
+      "preconditions": "User visits /signup",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Leave all fields empty",
+        "Click the signup button"
       ],
       "expected": [
         {
-          "text": "The message \"This field is required.\" is shown",
+          "text": "This field is required.",
           "basis": "A-R1"
         }
       ]
     },
     {
-      "id": "TC-2",
-      "title": "Check A-R2",
-      "preconditions": "User is on the page",
+      "id": "TC-A-2",
+      "title": "Single field signup",
+      "preconditions": "User visits /signup",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter email",
+        "Click the signup button"
       ],
       "expected": [
         {
-          "text": "The message \"An account with this email already exists.\" is shown",
+          "text": "This field is required.",
+          "basis": "A-R1"
+        },
+        {
+          "text": "This field is required.",
+          "basis": "A-R1"
+        },
+        {
+          "text": "This field is required.",
+          "basis": "A-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-A-3",
+      "title": "Duplicate email signup",
+      "preconditions": "An account with the email already exists",
+      "steps": [
+        "Enter the existing email",
+        "Enter display name",
+        "Enter password",
+        "Enter password again",
+        "Click the signup button"
+      ],
+      "expected": [
+        {
+          "text": "An account with this email already exists.",
           "basis": "A-R2"
         }
       ]
     },
     {
-      "id": "TC-3",
-      "title": "Check A-R3",
-      "preconditions": "User is on the page",
+      "id": "TC-A-4",
+      "title": "Invalid display name length",
+      "preconditions": "User visits /signup",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter a display name with 2 characters",
+        "Enter email",
+        "Enter password",
+        "Enter password again",
+        "Click the signup button"
       ],
       "expected": [
         {
-          "text": "The display name must be 3 to 30 characters long",
+          "text": "Display name must be between 3 and 30 characters.",
           "basis": "A-R3"
         }
       ]
     },
     {
-      "id": "TC-4",
-      "title": "Check A-R4",
-      "preconditions": "User is on the page",
+      "id": "TC-A-5",
+      "title": "Matching passwords signup",
+      "preconditions": "User visits /signup",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter email",
+        "Enter display name",
+        "Enter password",
+        "Re-enter the same password",
+        "Click the signup button"
       ],
       "expected": [
         {
-          "text": "The message \"Passwords do not match.\" is shown",
-          "basis": "A-R4"
-        }
-      ]
-    },
-    {
-      "id": "TC-5",
-      "title": "Check A-R5",
-      "preconditions": "User is on the page",
-      "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
-      ],
-      "expected": [
-        {
-          "text": "After a successful signup, the user is sent a verification email",
+          "text": "User account created successfully. Please check your inbox for verification.",
           "basis": "A-R5"
         }
       ]
     },
     {
-      "id": "TC-6",
-      "title": "Check A-R6",
-      "preconditions": "User is on the page",
+      "id": "TC-A-6",
+      "title": "Unverified user login",
+      "preconditions": "User has signed up but not verified the email",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter email",
+        "Enter password",
+        "Click the login button"
       ],
       "expected": [
         {
-          "text": "The message \"Please verify your email before logging in.\" is shown",
+          "text": "Please verify your email before logging in.",
           "basis": "A-R6"
         }
       ]
     },
     {
-      "id": "TC-7",
-      "title": "Check A-R7",
-      "preconditions": "User is on the page",
+      "id": "TC-A-7",
+      "title": "Invalid email or password login",
+      "preconditions": "User visits /login",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button"
       ],
       "expected": [
         {
-          "text": "The message \"Invalid email or password.\" is shown",
+          "text": "Invalid email or password.",
           "basis": "A-R7"
         }
       ]
     },
     {
-      "id": "TC-8",
-      "title": "Check A-R8",
-      "preconditions": "User is on the page",
+      "id": "TC-A-8",
+      "title": "5 failed login attempts",
+      "preconditions": "User visits /login",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button",
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button",
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button",
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button",
+        "Enter wrong email",
+        "Enter password",
+        "Click the login button"
       ],
       "expected": [
         {
-          "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
+          "text": "You have reached the maximum number of login attempts. Your account is locked for 15 minutes.",
           "basis": "A-R8"
         }
       ]
     },
     {
-      "id": "TC-9",
-      "title": "Check A-R9",
-      "preconditions": "User is on the page",
+      "id": "TC-A-9",
+      "title": "Remember me functionality",
+      "preconditions": "User visits /login",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter email",
+        "Enter password",
+        "Check 'Remember me'",
+        "Click the login button"
       ],
       "expected": [
         {
-          "text": "The message \"Remember me\" is shown",
+          "text": "User is logged in for 30 days.",
           "basis": "A-R9"
         }
       ]
     },
     {
-      "id": "TC-10",
-      "title": "Weak password is rejected",
-      "preconditions": "",
+      "id": "TC-A-10",
+      "title": "Successful login",
+      "preconditions": "User has a verified account",
       "steps": [
-        "Enter password \"abc\""
+        "Enter email",
+        "Enter password",
+        "Click the login button"
       ],
       "expected": [
         {
-          "text": "The error \"Password must be at least 8 characters.\" is shown (password length)",
-          "basis": "A-R1"
-        }
-      ]
-    },
-    {
-      "id": "TC-11",
-      "title": "Signup page performance",
-      "preconditions": "",
-      "steps": [
-        "Open /signup"
-      ],
-      "expected": [
-        {
-          "text": "The signup page loads within 2 seconds",
-          "basis": "A-R99"
-        }
-      ]
-    },
-    {
-      "id": "TC-12",
-      "title": "Invalid display name",
-      "preconditions": "",
-      "steps": [
-        "Enter display name \"J@ne!\""
-      ],
-      "expected": [
-        {
-          "text": "An appropriate error is shown for invalid characters",
-          "basis": "A-R3"
+          "text": "Redirected to /dashboard.",
+          "basis": "A-R10"
         }
       ]
     }
   ],
   "open_questions": [
-    "What should a user see when logging in while locked?",
-    "Is the email case-sensitive?"
+    "What is the exact confirmation message shown after a successful signup?",
+    "How is the session managed for 2 hours of inactivity?"
   ]
 }

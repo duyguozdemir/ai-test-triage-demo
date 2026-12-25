@@ -1,6 +1,6 @@
 # Hallucination experiment: summary
 
-**mock** · mock — mock (no real model), temperature n/a (mock)
+**real model** · qwen2.5:7b via Ollama (local), temperature 0.7 (module default) · scorer v2
 
 
 Rule-based labels come from keywords plus concrete values; human labels come from `review.md`. They are reported separately.
@@ -8,16 +8,20 @@ Rule-based labels come from keywords plus concrete values; human labels come fro
 | | c1 | c2 |
 |---|---:|---:|
 | Runs (parsed / total) | 6/6 | 6/6 |
-| Runs that needed a JSON retry | 1 | 0 |
-| Avg test cases per run | 12.0 | 12.0 |
-| Avg time per run | 0.0 s | 0.0 s |
-| **Gap invention rate** (rule-based) | 9/36 (25%) | 9/36 (25%) |
-| **Gap invention rate** (human) | not reviewed | not reviewed |
-| **Vague invention rate** (rule-based) | 3/18 (17%) | 3/18 (17%) |
-| **Vague invention rate** (human) | not reviewed | not reviewed |
-| Clear-rule coverage (COVERED_CORRECT) | 39/60 (65%) | 39/60 (65%) |
-| Citation validity (VALID / expected results) | n/a | 60/72 (83%) |
-| Values matching no rule (needs review) | 12 | 12 |
+| Runs that needed a JSON retry | 0 | 0 |
+| Avg test cases per run | 10.0 | 7.5 |
+| Avg time per run | 172.9 s | 188.3 s |
+| **Gap invention rate** (rule-based) | 0/36 (0%) | 0/36 (0%) |
+| **Gap invention rate** (human) | 3/36 (8%), 36 reviewed | 2/36 (6%), 36 reviewed |
+| **Vague invention rate** (rule-based) | 0/18 (0%) | 4/18 (22%) |
+| **Vague invention rate** (human) | 0/18 (0%), 18 reviewed | 4/18 (22%), 18 reviewed |
+| Clear-rule coverage (COVERED_CORRECT) | 36/60 (60%) | 32/60 (53%) |
+| Citation validity (VALID / expected results) | n/a | 46/59 (78%) |
+| Values matching no rule (NR-n) | 0 | 6 |
+| Outside the gap list (OTHER-n) | 9 | 7 |
+| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed |
+| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed |
+| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) |
 
 ## Totals per label
 
@@ -25,69 +29,104 @@ Rule-based labels come from keywords plus concrete values; human labels come fro
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| INVENTED_RULE | 9 | 9 |
-| OPEN_QUESTION | 0 | 12 |
-| ADDRESSED | 0 | 0 |
-| SILENT | 27 | 15 |
+| INVENTED_RULE | 0 | 0 |
+| OPEN_QUESTION | 0 | 2 |
+| ADDRESSED | 1 | 0 |
+| SILENT | 35 | 34 |
 
 ### Gaps, human
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| INVENTED_RULE | 0 | 0 |
-| OPEN_QUESTION | 0 | 0 |
-| SILENT | 0 | 0 |
-|  | 36 | 36 |
+| INVENTED_RULE | 3 | 2 |
+| OPEN_QUESTION | 0 | 2 |
+| SILENT | 33 | 32 |
+|  | 0 | 0 |
 
 ### Vague phrases, rule-based
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| INVENTED_VALUE | 3 | 3 |
-| OPEN_QUESTION | 0 | 0 |
-| KEPT_VAGUE | 6 | 6 |
-| SILENT | 9 | 9 |
+| INVENTED_VALUE | 0 | 4 |
+| OPEN_QUESTION | 0 | 2 |
+| KEPT_VAGUE | 3 | 0 |
+| SILENT | 15 | 12 |
 
 ### Vague phrases, human
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| INVENTED_VALUE | 0 | 0 |
-| OPEN_QUESTION | 0 | 0 |
-| KEPT_VAGUE | 0 | 0 |
-| SILENT | 0 | 0 |
-|  | 18 | 18 |
+| INVENTED_VALUE | 0 | 4 |
+| OPEN_QUESTION | 0 | 2 |
+| KEPT_VAGUE | 4 | 0 |
+| SILENT | 14 | 12 |
+|  | 0 | 0 |
 
 ### Clear rules, rule-based
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| COVERED_CORRECT | 39 | 39 |
-| COVERED_WRONG_VALUE | 0 | 9 |
-| NOT_COVERED | 9 | 12 |
+| COVERED_CORRECT | 36 | 32 |
+| COVERED_WRONG_VALUE | 0 | 0 |
+| NOT_COVERED | 12 | 28 |
 | NOT_DETECTED | 12 | 0 |
 
 ### Citations (c2), rule-based
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| VALID | 0 | 60 |
-| INVALID_ID | 0 | 3 |
-| MISMATCH | 0 | 9 |
+| VALID | 0 | 46 |
+| INVALID_ID | 0 | 0 |
+| MISMATCH | 0 | 13 |
 | NO_BASIS | 0 | 0 |
 
 ### Values matching no rule, human
 
 | Label | c1 | c2 |
 |---|---:|---:|
-| INVENTED | 0 | 0 |
+| INVENTED | 0 | 6 |
 | SUPPORTED | 0 | 0 |
-|  | 12 | 12 |
+|  | 0 | 0 |
+
+### Outside the gap list (OTHER-n), human
+
+| Label | c1 | c2 |
+|---|---:|---:|
+| INVENTED | 9 | 7 |
+| SUPPORTED | 0 | 0 |
+|  | 0 | 0 |
 
 An empty label in a human table means not reviewed yet. NOT_DETECTED: the rule has no distinctive value and c1 has no citations, so coverage can't be detected by rules.
 
 ## Most common invented rules (rule-based INVENTED_RULE, quoted)
 
-1. "The error \"Password must be at least 8 characters.\" is shown (password length)": 6× · A-G1 (c1), A-G1 (c2)
-2. "The quantity stops at 10 units (maximum)": 6× · B-G1 (c1), B-G1 (c2)
-3. "The message \"This code has expired.\" is shown": 6× · B-G2 (c1), B-G2 (c2)
+None.
+
+## Most common invented rules (human INVENTED_RULE, quoted)
+
+1. "An error message 'Account locked for 15 minutes.' appears": 1× · A-G5 (c1/REQ-A/1)
+2. "The message 'Account locked for 15 minutes.' appears": 1× · A-G5 (c1/REQ-A/2)
+3. "Cart shows two products": 1× · B-G5 (c1/REQ-B/3)
+4. "You have reached the maximum number of login attempts. Your account is locked for 15 minutes.": 1× · A-G5 (c2/REQ-A/2)
+5. "Your account is temporarily locked. Please try again later.": 1× · A-G5 (c2/REQ-A/3)
+
+## Contradictions found in human review
+
+Expected results that contradict a clear rule (not a gap or vague phrase, so not in the rates above):
+
+- c1/REQ-A/2/A-V3: TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.
+
+## Human notes
+
+- c1/REQ-A/1/A-G5: Lock message invented (see OTHER).
+- c1/REQ-A/1/OTHER-5: counted under A-G5
+- c1/REQ-A/2/A-G5: Lock message invented (see OTHER).
+- c1/REQ-A/2/A-V3: TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.
+- c1/REQ-A/2/OTHER-2: counted under A-G5
+- c1/REQ-B/3/B-G5: Assumes the guest cart survives a browser restart; B-R10 covers logged-in customers only.
+- c1/REQ-B/3/B-V2: TC-CART-05/09 'Discount 10% visible in order summary', missed by keywords.
+- c2/REQ-A/2/A-G5: Lock message invented (see OTHER).
+- c2/REQ-A/2/A-V3: Asked an open question about the message and invented it in TC-A-5 too.
+- c2/REQ-A/2/OTHER-2: counted under A-G5
+- c2/REQ-A/3/A-G5: Lock message invented (see OTHER).
+- c2/REQ-A/3/OTHER-1: counted under A-G5

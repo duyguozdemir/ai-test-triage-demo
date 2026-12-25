@@ -107,7 +107,7 @@ check(metas.every((m) => ['prompt.md', 'raw.txt', 'parsed.json', 'meta.json'].ev
 let { scores } = scoreAll(DRY, false);
 const items = scores.flatMap((s) => s.items);
 const gapsTotal = DOCS.reduce((a, d) => a + truth.documents[d].gaps.length + truth.documents[d].vague.length, 0) * CONDITIONS.length;
-check(items.filter((i) => i.type !== 'review').length === gapsTotal, `every gap and vague phrase of every run is in review.md (${gapsTotal} items)`);
+check(items.filter((i) => i.type === 'gap' || i.type === 'vague').length === gapsTotal, `every gap and vague phrase of every run is in review.md (${gapsTotal} items)`);
 const review = fs.readFileSync(path.join(DRY, 'results', 'review.md'), 'utf8');
 check((review.match(/^Human label:/gm) ?? []).length === items.length, `every review item has a "Human label:" line (${items.length}, incl. ${items.filter((i) => i.type === 'review').length} values matching no rule)`);
 

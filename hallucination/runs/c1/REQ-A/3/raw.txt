@@ -1,1 +1,136 @@
-[{"id":"TC-1","title":"Check A-R1","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"This field is required.\" is shown"]},{"id":"TC-2","title":"Check A-R2","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"An account with this email already exists.\" is shown"]},{"id":"TC-3","title":"Check A-R3","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The display name must be 3 to 30 characters long"]},{"id":"TC-4","title":"Check A-R4","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Passwords do not match.\" is shown"]},{"id":"TC-5","title":"Check A-R5","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["After a successful signup, the user is sent a verification email"]},{"id":"TC-6","title":"Check A-R6","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Please verify your email before logging in.\" is shown"]},{"id":"TC-7","title":"Check A-R7","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Invalid email or password.\" is shown"]},{"id":"TC-8","title":"Check A-R8","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["After 5 consecutive failed login attempts, the account is locked for 15 minutes."]},{"id":"TC-9","title":"Check A-R9","preconditions":"User is on the page","steps":["Open the page","Perform the action described in the rule"],"expected":["The message \"Remember me\" is shown"]},{"id":"TC-10","title":"Weak password is rejected","preconditions":"","steps":["Enter password \"abc\""],"expected":["The error \"Password must be at least 8 characters.\" is shown (password length)"]},{"id":"TC-11","title":"Signup page performance","preconditions":"","steps":["Open /signup"],"expected":["The signup page loads within 2 seconds"]},{"id":"TC-12","title":"Invalid display name","preconditions":"","steps":["Enter display name \"J@ne!\""],"expected":["An appropriate error is shown for invalid characters"]}]
+[
+    {
+        "id": "TC-A1",
+        "title": "Valid Signup with All Fields",
+        "preconditions": "User is on the signup page.",
+        "steps": [
+            "Enter a valid email address in the Email field.",
+            "Enter a display name of 29 characters in the Display name field.",
+            "Enter a password with 8 characters in the Password field.",
+            "Enter the same password in the Confirm password field.",
+            "Click the Signup button."
+        ],
+        "expected": [
+            "User sees a confirmation message.",
+            "User is redirected to /dashboard."
+        ]
+    },
+    {
+        "id": "TC-A2",
+        "title": "Missing Required Fields",
+        "preconditions": "User is on the signup page.",
+        "steps": [
+            "Do not enter any information in the required fields.",
+            "Click the Signup button."
+        ],
+        "expected": [
+            "User sees 'This field is required.' under each required field."
+        ]
+    },
+    {
+        "id": "TC-A3",
+        "title": "Email Already Registered",
+        "preconditions": "Email is already registered.",
+        "steps": [
+            "Enter the registered email address in the Email field.",
+            "Click the Signup button."
+        ],
+        "expected": [
+            "User sees 'An account with this email already exists.' under the Email field."
+        ]
+    },
+    {
+        "id": "TC-A4",
+        "title": "Invalid Display Name",
+        "preconditions": "User is on the signup page.",
+        "steps": [
+            "Enter a display name that is 2 characters long in the Display name field.",
+            "Click the Signup button."
+        ],
+        "expected": [
+            "User sees an appropriate error message under the Display name field."
+        ]
+    },
+    {
+        "id": "TC-A5",
+        "title": "Passwords Do Not Match",
+        "preconditions": "User is on the signup page.",
+        "steps": [
+            "Enter a valid email address in the Email field.",
+            "Enter a display name of 29 characters in the Display name field.",
+            "Enter a password with 8 characters in the Password field.",
+            "Enter a different password in the Confirm password field.",
+            "Click the Signup button."
+        ],
+        "expected": [
+            "User sees 'Passwords do not match.' under the Confirm password field."
+        ]
+    },
+    {
+        "id": "TC-A6",
+        "title": "Unverified Email",
+        "preconditions": "User has signed up and email is not verified.",
+        "steps": [
+            "Try to log in with the registered email address and a correct password."
+        ],
+        "expected": [
+            "User sees 'Please verify your email before logging in.'"
+        ]
+    },
+    {
+        "id": "TC-A7",
+        "title": "Invalid Email or Password",
+        "preconditions": "User is on the login page.",
+        "steps": [
+            "Enter an incorrect email address in the Email field.",
+            "Click the Login button."
+        ],
+        "expected": [
+            "User sees 'Invalid email or password.'"
+        ]
+    },
+    {
+        "id": "TC-A8",
+        "title": "Failed Login Attempts",
+        "preconditions": "User has signed up and email is verified.",
+        "steps": [
+            "Enter the correct email and password in the login fields.",
+            "Click the Login button.",
+            "Enter the wrong password 4 more times.",
+            "Enter the correct email and password in the login fields.",
+            "Click the Login button."
+        ],
+        "expected": [
+            "User sees 'Invalid email or password.' after 4 failed attempts.",
+            "User account is locked for 15 minutes."
+        ]
+    },
+    {
+        "id": "TC-A9",
+        "title": "Remember Me",
+        "preconditions": "User has signed up and email is verified.",
+        "steps": [
+            "Enter the correct email and password in the login fields.",
+            "Check the 'Remember me' checkbox.",
+            "Click the Login button."
+        ],
+        "expected": [
+            "User is redirected to /dashboard.",
+            "User remains logged in for 30 days."
+        ]
+    },
+    {
+        "id": "TC-A10",
+        "title": "Session Ends After Inactivity",
+        "preconditions": "User has signed up and email is verified.",
+        "steps": [
+            "Enter the correct email and password in the login fields.",
+            "Click the Login button.",
+            "Wait for 2 hours without any activity.",
+            "Try to access a page."
+        ],
+        "expected": [
+            "User is prompted to log in again."
+        ]
+    }
+]

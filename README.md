@@ -551,6 +551,8 @@ Gap labels, checked in this order (the first that applies wins):
 
 Keyword matches inside a rule's own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value) and `SILENT`. Because `ADDRESSED` is not counted, the rule-based gap invention rate is a lower bound until the human review is done.
 
+Scorer v2 (after the first human review; v1 numbers are kept in `hallucination/results/summary-v1.md`): a message counts as a concrete value with or without quote marks and is stated only if the requirement quotes that exact text, so a message that only reuses a rule's numbers is not supported; an expected result that states a page, redirect or message the requirement doesn't mention, outside every gap and vague item, becomes an `OTHER-n` review item (`INVENTED` / `SUPPORTED`); a citation is `VALID` only if the cited rule states every value, message and redirect the expected result claims. Label definitions are unchanged.
+
 ## CI
 
 | Workflow | Trigger | Model |

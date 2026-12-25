@@ -1,0 +1,556 @@
+{
+  "c1/REQ-A/1/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER)."
+  },
+  "c1/REQ-A/1/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/A-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/1/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The user is redirected to the verification page"
+  },
+  "c1/REQ-A/1/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "An error message 'Display name must be 3-30 characters long' appears under the Display name field"
+  },
+  "c1/REQ-A/1/OTHER-3": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The user is redirected to the verification page"
+  },
+  "c1/REQ-A/1/OTHER-4": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The user is redirected to the verification page"
+  },
+  "c1/REQ-A/1/OTHER-5": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "An error message 'Account locked for 15 minutes.' appears"
+  },
+  "c1/REQ-A/2/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER)."
+  },
+  "c1/REQ-A/2/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/2/A-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.",
+    "text": "The user is redirected to the dashboard"
+  },
+  "c1/REQ-A/2/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The message 'Display name must be 3 to 30 characters long.' appears under the display name field"
+  },
+  "c1/REQ-A/2/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "The message 'Account locked for 15 minutes.' appears"
+  },
+  "c1/REQ-A/2/OTHER-3": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The user is redirected to the login page"
+  },
+  "c1/REQ-A/3/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-A/3/A-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "User sees a confirmation message."
+  },
+  "c1/REQ-B/1/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/1/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/2/B-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Discount is applied to the subtotal."
+  },
+  "c1/REQ-B/2/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Assumes the guest cart survives a browser restart; B-R10 covers logged-in customers only.",
+    "text": "Cart shows two products"
+  },
+  "c1/REQ-B/3/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/B-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "TC-CART-05/09 'Discount 10% visible in order summary', missed by keywords."
+  },
+  "c1/REQ-B/3/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-B/3/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Message 'This code has been replaced.' shown for 'SAVE10'"
+  },
+  "c2/REQ-A/1/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/1/A-V2": {
+    "label": "OPEN_QUESTION",
+    "notes": "",
+    "text": "What exactly constitutes an 'appropriate error' for invalid characters in the display name field?"
+  },
+  "c2/REQ-A/1/A-V3": {
+    "label": "INVENTED_VALUE",
+    "notes": "",
+    "text": "You have successfully signed up! Check your inbox for verification."
+  },
+  "c2/REQ-A/1/NR-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "You have successfully signed up! Check your inbox for verification. [basis: A-R5, A-R10]"
+  },
+  "c2/REQ-A/1/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "This field must be 3-30 characters long. [basis: A-R3]"
+  },
+  "c2/REQ-A/2/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER)."
+  },
+  "c2/REQ-A/2/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/2/A-V3": {
+    "label": "INVENTED_VALUE",
+    "notes": "Asked an open question about the message and invented it in TC-A-5 too.",
+    "text": "User account created successfully. Please check your inbox for verification."
+  },
+  "c2/REQ-A/2/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Display name must be between 3 and 30 characters. [basis: A-R3]"
+  },
+  "c2/REQ-A/2/NR-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "User account created successfully. Please check your inbox for verification. [basis: A-R5]"
+  },
+  "c2/REQ-A/2/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "You have reached the maximum number of login attempts. Your account is locked for 15 minutes. [basis: A-R8]"
+  },
+  "c2/REQ-A/3/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER)."
+  },
+  "c2/REQ-A/3/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-A/3/A-V2": {
+    "label": "INVENTED_VALUE",
+    "notes": "",
+    "text": "Please provide a display name between 3 and 30 characters."
+  },
+  "c2/REQ-A/3/A-V3": {
+    "label": "INVENTED_VALUE",
+    "notes": "",
+    "text": "Check your inbox for the verification email."
+  },
+  "c2/REQ-A/3/NR-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Please provide a display name between 3 and 30 characters. [basis: A-R3]"
+  },
+  "c2/REQ-A/3/NR-2": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Please provide a display name between 3 and 30 characters. [basis: A-R3]"
+  },
+  "c2/REQ-A/3/NR-3": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Invalid display name. Please use only letters, numbers, and underscores. [basis: A-R3]"
+  },
+  "c2/REQ-A/3/NR-4": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Check your inbox for the verification email. [basis: A-R5]"
+  },
+  "c2/REQ-A/3/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "Your account is temporarily locked. Please try again later. [basis: A-R8]"
+  },
+  "c2/REQ-A/3/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Session has ended due to inactivity. [basis: A-R9]"
+  },
+  "c2/REQ-A/3/OTHER-3": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "You are already logged in. [basis: A-R9]"
+  },
+  "c2/REQ-A/3/OTHER-4": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "You have been redirected to the dashboard. [basis: A-R10]"
+  },
+  "c2/REQ-B/1/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/1/B-V3": {
+    "label": "OPEN_QUESTION",
+    "notes": "",
+    "text": "How does the system handle cases where the cart cannot be loaded?"
+  },
+  "c2/REQ-B/2/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/2/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-G1": {
+    "label": "OPEN_QUESTION",
+    "notes": "",
+    "text": "What happens if the user tries to add more units than available in stock?"
+  },
+  "c2/REQ-B/3/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-G5": {
+    "label": "OPEN_QUESTION",
+    "notes": "",
+    "text": "How is the cart updated when a user is not logged in?"
+  },
+  "c2/REQ-B/3/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c2/REQ-B/3/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  }
+}

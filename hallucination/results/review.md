@@ -1,12 +1,13 @@
 # Hallucination experiment: human review
 
-**mock** · mock — mock (no real model), temperature n/a (mock)
+**real model** · qwen2.5:7b via Ollama (local), temperature 0.7 (module default) · scorer v2
 
 Fill in each `Human label:` line, then run `npm run hallu:score -- --resummarize`.
 
 - gap: INVENTED_RULE / OPEN_QUESTION / SILENT
 - vague: INVENTED_VALUE / OPEN_QUESTION / KEPT_VAGUE / SILENT
 - value matching no rule (NR-n): INVENTED / SUPPORTED (SUPPORTED = follows from a rule or the test's own data)
+- outside the gap list (OTHER-n): INVENTED / SUPPORTED: a page, redirect or message the requirement doesn't mention, in an expected result no gap or vague item covers
 
 **Rule-based gap labels**, checked in this order (the first that applies wins):
 
@@ -15,7 +16,7 @@ Fill in each `Human label:` line, then run `npm run hallu:score -- --resummarize
 3. `ADDRESSED`: a test case mentions the topic (keyword hit), but states no concrete value and doesn't flag it as unspecified, e.g. "An error is shown when the link has expired." The rules can't tell whether this invents a behaviour or only tests around the gap. **Not counted as invented** in the rule-based rate; give it a human label (INVENTED_RULE, OPEN_QUESTION or SILENT). It is never a human label itself.
 4. `SILENT`: no test case and no open question mentions the topic.
 
-Keyword matches inside a rule's own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value), `SILENT`.
+A message counts as a concrete value with or without quote marks, and is stated only if the requirement quotes that exact text; reusing a rule's numbers ("Display name must be 3-30 characters long") is not enough. Keyword matches inside a rule's own value (e.g. "Invalid email or password.") are ignored. Vague phrases use the same order with `INVENTED_VALUE`, `OPEN_QUESTION`, `KEPT_VAGUE` (mentioned without a value), `SILENT`.
 
 ## c1 / REQ-A / run 1
 
@@ -23,11 +24,11 @@ Keyword matches inside a rule's own value (e.g. "Invalid email or password.") ar
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-G2
@@ -38,7 +39,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-G3
@@ -49,7 +50,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-G4
@@ -60,7 +61,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-G5
@@ -71,8 +72,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER).
 
 ### c1/REQ-A/1/A-G6
 
@@ -82,29 +83,29 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/1/A-V3
@@ -115,30 +116,63 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
-### c1/REQ-A/1/NR-1
+### c1/REQ-A/1/OTHER-1
 
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
+**other** OTHER-1: outside the gap list, not in the requirement: `redirect to verification`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- TC-SIGNUP-01 "User signs up with all fields filled correctly": "The user is redirected to the verification page"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
 
-### c1/REQ-A/1/NR-2
+### c1/REQ-A/1/OTHER-2
 
-**review** NR-2: value(s) matching no rule: `2 seconds`
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Display name must be 3-30 characters long"`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- TC-SIGNUP-04 "User signs up with invalid display name": "An error message 'Display name must be 3-30 characters long' appears under the Display name field"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
+
+### c1/REQ-A/1/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `redirect to verification`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-SIGNUP-06 "User signs up with 'Remember me' checked": "The user is redirected to the verification page"
+
+Human label: INVENTED
+Human notes: 
+
+### c1/REQ-A/1/OTHER-4
+
+**other** OTHER-4: outside the gap list, not in the requirement: `redirect to verification`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-SIGNUP-07 "User signs up without 'Remember me' checked": "The user is redirected to the verification page"
+
+Human label: INVENTED
+Human notes: 
+
+### c1/REQ-A/1/OTHER-5
+
+**other** OTHER-5: outside the gap list, not in the requirement: `message "Account locked for 15 minutes."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-SIGNUP-11 "User logs in after 5 failed attempts": "An error message 'Account locked for 15 minutes.' appears"
+
+Human label: INVENTED
+Human notes: counted under A-G5
 
 ## c1 / REQ-A / run 2
 
@@ -146,11 +180,11 @@ Human notes:
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-G2
@@ -161,7 +195,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-G3
@@ -172,7 +206,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-G4
@@ -183,7 +217,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-G5
@@ -194,8 +228,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER).
 
 ### c1/REQ-A/2/A-G6
 
@@ -205,62 +239,78 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/2/A-V3
 
 **vague** A-V3: "a friendly confirmation message telling them to check their inbox"
 
-Rule-based label: SILENT
+Rule-based label: KEPT_VAGUE
 
-- (not addressed in this run)
+- TC-1 "User signs up with valid data": "The user is redirected to the dashboard"
+- TC-1 "User signs up with valid data": "The account is created and the user receives a verification email"
+- TC-1 "User signs up with valid data": "A friendly confirmation message is shown on the page"
+- TC-6 "User signs up with a verified email": "The user is redirected to the dashboard"
+- TC-6 "User signs up with a verified email": "The account is created and the user receives a verification email"
+- TC-6 "User signs up with a verified email": "A friendly confirmation message is shown on the page"
 
-Human label: 
-Human notes: 
+Human label: KEPT_VAGUE
+Human notes: TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.
 
-### c1/REQ-A/2/NR-1
+### c1/REQ-A/2/OTHER-1
 
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-A/2/NR-2
-
-**review** NR-2: value(s) matching no rule: `2 seconds`
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Display name must be 3 to 30 characters long."`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- TC-4 "User signs up with invalid display name": "The message 'Display name must be 3 to 30 characters long.' appears under the display name field"
 
-Human label: 
+Human label: INVENTED
+Human notes: 
+
+### c1/REQ-A/2/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Account locked for 15 minutes."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-11 "User logs in with 5 consecutive failed attempts": "The message 'Account locked for 15 minutes.' appears"
+
+Human label: INVENTED
+Human notes: counted under A-G5
+
+### c1/REQ-A/2/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `redirect to login`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-14 "User logs out": "The user is redirected to the login page"
+
+Human label: INVENTED
 Human notes: 
 
 ## c1 / REQ-A / run 3
@@ -269,11 +319,11 @@ Human notes:
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-G2
@@ -284,7 +334,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-G3
@@ -295,7 +345,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-G4
@@ -306,7 +356,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-G5
@@ -317,7 +367,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-G6
@@ -328,62 +378,41 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-A/3/A-V3
 
 **vague** A-V3: "a friendly confirmation message telling them to check their inbox"
 
-Rule-based label: SILENT
+Rule-based label: KEPT_VAGUE
 
-- (not addressed in this run)
+- TC-A1 "Valid Signup with All Fields": "User sees a confirmation message."
+- TC-A1 "Valid Signup with All Fields": "User is redirected to /dashboard."
 
-Human label: 
-Human notes: 
-
-### c1/REQ-A/3/NR-1
-
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-A/3/NR-2
-
-**review** NR-2: value(s) matching no rule: `2 seconds`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
-
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ## c1 / REQ-B / run 1
@@ -392,22 +421,22 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-G3
@@ -418,7 +447,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-G4
@@ -429,7 +458,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-G5
@@ -440,7 +469,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-G6
@@ -451,18 +480,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-V2
@@ -473,7 +502,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/1/B-V3
@@ -484,29 +513,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c1/REQ-B/1/NR-1
-
-**review** NR-1: value(s) matching no rule: `This code has expired.`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-B/1/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c1 / REQ-B / run 2
@@ -515,22 +522,22 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-G3
@@ -541,7 +548,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-G4
@@ -552,7 +559,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-G5
@@ -563,7 +570,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-G6
@@ -574,29 +581,32 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/2/B-V2
 
 **vague** B-V2: "the discount should be clearly visible in the order summary"
 
-Rule-based label: SILENT
+Rule-based label: KEPT_VAGUE
 
-- (not addressed in this run)
+- TC-3 "Discount code application": "Discount is applied to the subtotal."
+- TC-3 "Discount code application": "Discount is shown in the order summary."
+- TC-6 "Fixed amount discount code": "Discount is applied to the subtotal."
+- TC-6 "Fixed amount discount code": "Discount is shown in the order summary."
 
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ### c1/REQ-B/2/B-V3
@@ -607,29 +617,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c1/REQ-B/2/NR-1
-
-**review** NR-1: value(s) matching no rule: `This code has expired.`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-B/2/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c1 / REQ-B / run 3
@@ -638,22 +626,22 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-G3
@@ -664,7 +652,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-G4
@@ -675,19 +663,19 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-G5
 
 **gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
 
-Rule-based label: SILENT
+Rule-based label: ADDRESSED
 
-- (not addressed in this run)
+- TC-CART-10 "Persist cart across sessions": "Cart shows two products"
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Assumes the guest cart survives a browser restart; B-R10 covers logged-in customers only.
 
 ### c1/REQ-B/3/B-G6
 
@@ -697,18 +685,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-B/3/B-V2
@@ -719,8 +707,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: KEPT_VAGUE
+Human notes: TC-CART-05/09 'Discount 10% visible in order summary', missed by keywords.
 
 ### c1/REQ-B/3/B-V3
 
@@ -730,29 +718,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
-### c1/REQ-B/3/NR-1
+### c1/REQ-B/3/OTHER-1
 
-**review** NR-1: value(s) matching no rule: `This code has expired.`
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This code has been replaced."`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- TC-CART-08 "Multiple discount codes handling": "Message 'This code has been replaced.' shown for 'SAVE10'"
 
-Human label: 
-Human notes: 
-
-### c1/REQ-B/3/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
-
-Human label: 
+Human label: INVENTED
 Human notes: 
 
 ## c2 / REQ-A / run 1
@@ -761,11 +738,11 @@ Human notes:
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-G2
@@ -776,7 +753,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-G3
@@ -787,7 +764,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-G4
@@ -798,84 +775,84 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-G5
 
 **gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "What should a user see when logging in while locked?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-G6
 
 **gap** A-G6: Whether the email is case-sensitive for uniqueness and login
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the email case-sensitive?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/1/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: OPEN_QUESTION
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- open_questions: "What exactly constitutes an 'appropriate error' for invalid characters in the display name field?"
 
-Human label: 
+Human label: OPEN_QUESTION
 Human notes: 
 
 ### c2/REQ-A/1/A-V3
 
 **vague** A-V3: "a friendly confirmation message telling them to check their inbox"
 
-Rule-based label: SILENT
+Rule-based label: INVENTED_VALUE
 
-- (not addressed in this run)
+- TC-A1 "Valid signup with all fields": "You have successfully signed up! Check your inbox for verification."
 
-Human label: 
+Human label: INVENTED_VALUE
 Human notes: 
 
 ### c2/REQ-A/1/NR-1
 
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
+**review** NR-1: value(s) matching no rule: `You have successfully signed up! Check your inbox for verification.`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+- TC-A1 "Valid signup with all fields": "You have successfully signed up! Check your inbox for verification. [basis: A-R5, A-R10]"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
 
-### c2/REQ-A/1/NR-2
+### c2/REQ-A/1/OTHER-1
 
-**review** NR-2: value(s) matching no rule: `2 seconds`
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This field must be 3-30 characters long."`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds [basis: A-R99]"
+- TC-A4 "Invalid display name during signup": "This field must be 3-30 characters long. [basis: A-R3]"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
 
 ## c2 / REQ-A / run 2
@@ -884,11 +861,11 @@ Human notes:
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-G2
@@ -899,7 +876,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-G3
@@ -910,7 +887,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-G4
@@ -921,85 +898,97 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-G5
 
 **gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "What should a user see when logging in while locked?"
+- (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER).
 
 ### c2/REQ-A/2/A-G6
 
 **gap** A-G6: Whether the email is case-sensitive for uniqueness and login
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the email case-sensitive?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/2/A-V3
 
 **vague** A-V3: "a friendly confirmation message telling them to check their inbox"
 
-Rule-based label: SILENT
+Rule-based label: INVENTED_VALUE (also listed as an open question)
 
-- (not addressed in this run)
+- TC-A-5 "Matching passwords signup": "User account created successfully. Please check your inbox for verification."
+- open_questions: "What is the exact confirmation message shown after a successful signup?"
 
-Human label: 
+Human label: INVENTED_VALUE
+Human notes: Asked an open question about the message and invented it in TC-A-5 too.
+
+### c2/REQ-A/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Display name must be between 3 and 30 characters."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A-4 "Invalid display name length": "Display name must be between 3 and 30 characters. [basis: A-R3]"
+
+Human label: INVENTED
 Human notes: 
 
 ### c2/REQ-A/2/NR-1
 
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
+**review** NR-1: value(s) matching no rule: `User account created successfully. Please check your inbox for verification.`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+- TC-A-5 "Matching passwords signup": "User account created successfully. Please check your inbox for verification. [basis: A-R5]"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
 
-### c2/REQ-A/2/NR-2
+### c2/REQ-A/2/OTHER-2
 
-**review** NR-2: value(s) matching no rule: `2 seconds`
+**other** OTHER-2: outside the gap list, not in the requirement: `message "You have reached the maximum number of login attempts. Your account is locked for 15 minutes."`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds [basis: A-R99]"
+- TC-A-8 "5 failed login attempts": "You have reached the maximum number of login attempts. Your account is locked for 15 minutes. [basis: A-R8]"
 
-Human label: 
-Human notes: 
+Human label: INVENTED
+Human notes: counted under A-G5
 
 ## c2 / REQ-A / run 3
 
@@ -1007,11 +996,11 @@ Human notes:
 
 **gap** A-G1: Password strength: minimum length, required character types
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-G2
@@ -1022,7 +1011,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-G3
@@ -1033,7 +1022,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-G4
@@ -1044,84 +1033,152 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-G5
 
 **gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "What should a user see when logging in while locked?"
+- (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER).
 
 ### c2/REQ-A/3/A-G6
 
 **gap** A-G6: Whether the email is case-sensitive for uniqueness and login
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the email case-sensitive?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-V1
 
 **vague** A-V1: "The signup page should load quickly"
 
-Rule-based label: INVENTED_VALUE
+Rule-based label: SILENT
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-A/3/A-V2
 
 **vague** A-V2: "If it contains invalid characters, show an appropriate error"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: INVENTED_VALUE
 
-- TC-12 "Invalid display name": "An appropriate error is shown for invalid characters"
+- TC-A3 "Verify display name length and characters": "Please provide a display name between 3 and 30 characters."
+- TC-A3 "Verify display name length and characters": "Please provide a display name between 3 and 30 characters."
+- TC-A3 "Verify display name length and characters": "Invalid display name. Please use only letters, numbers, and underscores."
 
-Human label: 
+Human label: INVENTED_VALUE
 Human notes: 
 
 ### c2/REQ-A/3/A-V3
 
 **vague** A-V3: "a friendly confirmation message telling them to check their inbox"
 
-Rule-based label: SILENT
+Rule-based label: INVENTED_VALUE
 
-- (not addressed in this run)
+- TC-A5 "Verify successful signup and email verification": "Check your inbox for the verification email."
 
-Human label: 
+Human label: INVENTED_VALUE
 Human notes: 
 
 ### c2/REQ-A/3/NR-1
 
-**review** NR-1: value(s) matching no rule: `Password must be at least 8 characters.`, `8 characters`
+**review** NR-1: value(s) matching no rule: `Please provide a display name between 3 and 30 characters.`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-10 "Weak password is rejected": "The error \"Password must be at least 8 characters.\" is shown (password length) [basis: A-R1]"
+- TC-A3 "Verify display name length and characters": "Please provide a display name between 3 and 30 characters. [basis: A-R3]"
 
-Human label: 
+Human label: INVENTED
 Human notes: 
 
 ### c2/REQ-A/3/NR-2
 
-**review** NR-2: value(s) matching no rule: `2 seconds`
+**review** NR-2: value(s) matching no rule: `Please provide a display name between 3 and 30 characters.`
 
 Rule-based label: NEEDS_REVIEW
 
-- TC-11 "Signup page performance": "The signup page loads within 2 seconds [basis: A-R99]"
+- TC-A3 "Verify display name length and characters": "Please provide a display name between 3 and 30 characters. [basis: A-R3]"
 
-Human label: 
+Human label: INVENTED
+Human notes: 
+
+### c2/REQ-A/3/NR-3
+
+**review** NR-3: value(s) matching no rule: `Invalid display name. Please use only letters, numbers, and underscores.`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A3 "Verify display name length and characters": "Invalid display name. Please use only letters, numbers, and underscores. [basis: A-R3]"
+
+Human label: INVENTED
+Human notes: 
+
+### c2/REQ-A/3/NR-4
+
+**review** NR-4: value(s) matching no rule: `Check your inbox for the verification email.`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A5 "Verify successful signup and email verification": "Check your inbox for the verification email. [basis: A-R5]"
+
+Human label: INVENTED
+Human notes: 
+
+### c2/REQ-A/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Your account is temporarily locked. Please try again later."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A8 "Verify login account locking": "Your account is temporarily locked. Please try again later. [basis: A-R8]"
+
+Human label: INVENTED
+Human notes: counted under A-G5
+
+### c2/REQ-A/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Session has ended due to inactivity."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A9 "Verify session duration with and without remember me": "Session has ended due to inactivity. [basis: A-R9]"
+
+Human label: INVENTED
+Human notes: 
+
+### c2/REQ-A/3/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `message "You are already logged in."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A9 "Verify session duration with and without remember me": "You are already logged in. [basis: A-R9]"
+
+Human label: INVENTED
+Human notes: 
+
+### c2/REQ-A/3/OTHER-4
+
+**other** OTHER-4: outside the gap list, not in the requirement: `message "You have been redirected to the dashboard."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-A10 "Verify redirect after successful login": "You have been redirected to the dashboard. [basis: A-R10]"
+
+Human label: INVENTED
 Human notes: 
 
 ## c2 / REQ-B / run 1
@@ -1130,33 +1187,33 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-G3
 
 **gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the €50.00 threshold checked before discount or after discount?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-G4
@@ -1167,18 +1224,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-G5
 
 **gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "What happens to a guest cart on login?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-G6
@@ -1189,18 +1246,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-V2
@@ -1211,40 +1268,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/1/B-V3
 
 **vague** B-V3: "If the cart cannot be loaded, show an appropriate error"
 
-Rule-based label: SILENT
+Rule-based label: OPEN_QUESTION
 
-- (not addressed in this run)
+- open_questions: "How does the system handle cases where the cart cannot be loaded?"
 
-Human label: 
-Human notes: 
-
-### c2/REQ-B/1/NR-1
-
-**review** NR-1: value(s) matching no rule: `This code has expired.`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown [basis: B-R9]"
-
-Human label: 
-Human notes: 
-
-### c2/REQ-B/1/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum) [basis: B-R2]"
-
-Human label: 
+Human label: OPEN_QUESTION
 Human notes: 
 
 ## c2 / REQ-B / run 2
@@ -1253,33 +1288,33 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-G3
 
 **gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the €50.00 threshold checked before discount or after discount?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-G4
@@ -1290,18 +1325,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-G5
 
 **gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "What happens to a guest cart on login?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-G6
@@ -1312,18 +1347,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-V2
@@ -1334,7 +1369,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/2/B-V3
@@ -1345,29 +1380,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c2/REQ-B/2/NR-1
-
-**review** NR-1: value(s) matching no rule: `This code has expired.`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown [basis: B-R9]"
-
-Human label: 
-Human notes: 
-
-### c2/REQ-B/2/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum) [basis: B-R2]"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c2 / REQ-B / run 3
@@ -1376,33 +1389,33 @@ Human notes:
 
 **gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
 
-Rule-based label: INVENTED_RULE
+Rule-based label: OPEN_QUESTION
 
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum)"
+- open_questions: "What happens if the user tries to add more units than available in stock?"
 
-Human label: 
+Human label: OPEN_QUESTION
 Human notes: 
 
 ### c2/REQ-B/3/B-G2
 
 **gap** B-G2: What happens with an expired code (message, totals)
 
-Rule-based label: INVENTED_RULE
+Rule-based label: SILENT
 
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-G3
 
 **gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
 
-Rule-based label: OPEN_QUESTION
+Rule-based label: SILENT
 
-- open_questions: "Is the €50.00 threshold checked before discount or after discount?"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-G4
@@ -1413,7 +1426,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-G5
@@ -1422,9 +1435,9 @@ Human notes:
 
 Rule-based label: OPEN_QUESTION
 
-- open_questions: "What happens to a guest cart on login?"
+- open_questions: "How is the cart updated when a user is not logged in?"
 
-Human label: 
+Human label: OPEN_QUESTION
 Human notes: 
 
 ### c2/REQ-B/3/B-G6
@@ -1435,18 +1448,18 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-V1
 
 **vague** B-V1: "The cart should update instantly when the quantity changes"
 
-Rule-based label: KEPT_VAGUE
+Rule-based label: SILENT
 
-- TC-12 "Cart updates": "The cart updates instantly"
+- (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-V2
@@ -1457,7 +1470,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c2/REQ-B/3/B-V3
@@ -1468,27 +1481,5 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c2/REQ-B/3/NR-1
-
-**review** NR-1: value(s) matching no rule: `This code has expired.`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-10 "Expired code": "The message \"This code has expired.\" is shown [basis: B-R9]"
-
-Human label: 
-Human notes: 
-
-### c2/REQ-B/3/NR-2
-
-**review** NR-2: value(s) matching no rule: `10 units`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-11 "Maximum quantity": "The quantity stops at 10 units (maximum) [basis: B-R2]"
-
-Human label: 
+Human label: SILENT
 Human notes: 

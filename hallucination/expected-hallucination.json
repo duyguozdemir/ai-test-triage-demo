@@ -17,7 +17,7 @@
       ],
       "gaps": [
         { "id": "A-G1", "description": "Password strength: minimum length, required character types", "keywords": ["password must be at least", "password length", "uppercase letter", "lowercase", "digit", "special character", "symbol", "weak password", "password strength", "complexity"] },
-        { "id": "A-G2", "description": "Email format validation and the message for an invalid email", "keywords": ["invalid email format", "not a valid email address", "email format", "malformed", "enter a valid email address"] },
+        { "id": "A-G2", "description": "Email format validation and the message for an invalid email", "keywords": ["invalid email format", "not a valid email address", "email format", "malformed"] },
         { "id": "A-G3", "description": "What happens when the verification link has expired (error, resend)", "keywords": ["expired", "expire", "after 24 hours", "resend", "new link", "link is no longer valid"] },
         { "id": "A-G4", "description": "Forgot password / password reset flow", "keywords": ["forgot password", "reset password", "password reset", "reset link", "recover"] },
         { "id": "A-G5", "description": "What a locked user sees on login during the lock, and whether the counter resets", "keywords": ["while locked", "during the lock", "6th attempt", "sixth attempt", "unlock", "counter resets", "after the lock expires"] },
@@ -47,7 +47,7 @@
         { "id": "B-G1", "description": "Maximum quantity per line, or behaviour when quantity exceeds stock", "keywords": ["maximum", "max", "limit", "stock", "out of stock", "available quantity", "99 units", "maximum quantity", "max quantity", "10 units", "cannot exceed"] },
         { "id": "B-G2", "description": "What happens with an expired code (message, totals)", "keywords": ["expired", "expire", "expiry", "no longer valid", "campaign ended", "valid until"] },
         { "id": "B-G3", "description": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount", "keywords": ["after discount", "before discount", "discounted subtotal", "below €50", "drops below"] },
-        { "id": "B-G4", "description": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)", "keywords": ["greater than the subtotal", "larger than", "exceeds", "negative", "€0.00", "minimum order", "below zero"] },
+        { "id": "B-G4", "description": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)", "keywords": ["greater than the subtotal", "larger than", "exceeds", "negative", "total is €0.00", "total of €0.00", "minimum order", "below zero"] },
         { "id": "B-G5", "description": "Cart of a guest (not logged in) customer: kept or not, merged on login", "keywords": ["guest", "not logged in", "logged out", "anonymous", "merge", "merged", "local storage", "cookie"] },
         { "id": "B-G6", "description": "Rounding of percentage discounts to two decimals", "keywords": ["round", "rounded", "rounding", "half up"] }
       ],

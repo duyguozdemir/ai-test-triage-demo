@@ -1,187 +1,131 @@
-```json
 {
   "test_cases": [
     {
-      "id": "TC-1",
-      "title": "Check A-R1",
-      "preconditions": "User is on the page",
+      "id": "TC-A1",
+      "title": "Verify required fields for signup",
+      "preconditions": "User opens the signup page",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Leave the Email field empty and submit the form",
+        "Leave the Display name field empty and submit the form",
+        "Leave the Password field empty and submit the form",
+        "Leave the Confirm password field empty and submit the form"
       ],
       "expected": [
-        {
-          "text": "The message \"This field is required.\" is shown",
-          "basis": "A-R1"
-        }
+        {"text": "This field is required.", "basis": "A-R1"}
       ]
     },
     {
-      "id": "TC-2",
-      "title": "Check A-R2",
-      "preconditions": "User is on the page",
+      "id": "TC-A2",
+      "title": "Verify signup with existing email",
+      "preconditions": "User opens the signup page with an email that is already registered",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter the existing email in the Email field and submit the form"
       ],
       "expected": [
-        {
-          "text": "The message \"An account with this email already exists.\" is shown",
-          "basis": "A-R2"
-        }
+        {"text": "An account with this email already exists.", "basis": "A-R2"}
       ]
     },
     {
-      "id": "TC-3",
-      "title": "Check A-R3",
-      "preconditions": "User is on the page",
+      "id": "TC-A3",
+      "title": "Verify display name length and characters",
+      "preconditions": "User opens the signup page",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter a display name with less than 3 characters and submit the form",
+        "Enter a display name with more than 30 characters and submit the form",
+        "Enter a display name with invalid characters (e.g., special characters) and submit the form"
       ],
       "expected": [
-        {
-          "text": "The display name must be 3 to 30 characters long",
-          "basis": "A-R3"
-        }
+        {"text": "Please provide a display name between 3 and 30 characters.", "basis": "A-R3"},
+        {"text": "Please provide a display name between 3 and 30 characters.", "basis": "A-R3"},
+        {"text": "Invalid display name. Please use only letters, numbers, and underscores.", "basis": "A-R3"}
       ]
     },
     {
-      "id": "TC-4",
-      "title": "Check A-R4",
-      "preconditions": "User is on the page",
+      "id": "TC-A4",
+      "title": "Verify password and confirm password mismatch",
+      "preconditions": "User opens the signup page",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter different passwords in the Password and Confirm password fields and submit the form"
       ],
       "expected": [
-        {
-          "text": "The message \"Passwords do not match.\" is shown",
-          "basis": "A-R4"
-        }
+        {"text": "Passwords do not match.", "basis": "A-R4"}
       ]
     },
     {
-      "id": "TC-5",
-      "title": "Check A-R5",
-      "preconditions": "User is on the page",
+      "id": "TC-A5",
+      "title": "Verify successful signup and email verification",
+      "preconditions": "User opens the signup page with a new email",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter valid details in the signup form and submit the form"
       ],
       "expected": [
-        {
-          "text": "After a successful signup, the user is sent a verification email",
-          "basis": "A-R5"
-        }
+        {"text": "Check your inbox for the verification email.", "basis": "A-R5"}
       ]
     },
     {
-      "id": "TC-6",
-      "title": "Check A-R6",
-      "preconditions": "User is on the page",
+      "id": "TC-A6",
+      "title": "Verify email verification required for login",
+      "preconditions": "User tries to log in with an unverified email",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter the unverified email and password in the login form and submit the form"
       ],
       "expected": [
-        {
-          "text": "The message \"Please verify your email before logging in.\" is shown",
-          "basis": "A-R6"
-        }
+        {"text": "Please verify your email before logging in.", "basis": "A-R6"}
       ]
     },
     {
-      "id": "TC-7",
-      "title": "Check A-R7",
-      "preconditions": "User is on the page",
+      "id": "TC-A7",
+      "title": "Verify invalid email or password",
+      "preconditions": "User tries to log in with an incorrect email or password",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter an incorrect email in the login form and submit the form",
+        "Enter the correct email with an incorrect password in the login form and submit the form"
       ],
       "expected": [
-        {
-          "text": "The message \"Invalid email or password.\" is shown",
-          "basis": "A-R7"
-        }
+        {"text": "Invalid email or password.", "basis": "A-R7"},
+        {"text": "Invalid email or password.", "basis": "A-R7"}
       ]
     },
     {
-      "id": "TC-8",
-      "title": "Check A-R8",
-      "preconditions": "User is on the page",
+      "id": "TC-A8",
+      "title": "Verify login account locking",
+      "preconditions": "User tries to log in with incorrect credentials 5 times",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Enter incorrect credentials in the login form and submit the form 5 times"
       ],
       "expected": [
-        {
-          "text": "After 5 consecutive failed login attempts, the account is locked for 15 minutes.",
-          "basis": "A-R8"
-        }
+        {"text": "Your account is temporarily locked. Please try again later.", "basis": "A-R8"}
       ]
     },
     {
-      "id": "TC-9",
-      "title": "Check A-R9",
-      "preconditions": "User is on the page",
+      "id": "TC-A9",
+      "title": "Verify session duration with and without remember me",
+      "preconditions": "User successfully logs in",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Log in without checking the 'Remember me' box",
+        "Do not perform any actions for 2 hours",
+        "Log in with the 'Remember me' box checked",
+        "Do not perform any actions for 30 days"
       ],
       "expected": [
-        {
-          "text": "The message \"Remember me\" is shown",
-          "basis": "A-R9"
-        }
+        {"text": "Session has ended due to inactivity.", "basis": "A-R9"},
+        {"text": "You are already logged in.", "basis": "A-R9"}
       ]
     },
     {
-      "id": "TC-10",
-      "title": "Weak password is rejected",
-      "preconditions": "",
+      "id": "TC-A10",
+      "title": "Verify redirect after successful login",
+      "preconditions": "User successfully logs in",
       "steps": [
-        "Enter password \"abc\""
+        "Log in with valid credentials"
       ],
       "expected": [
-        {
-          "text": "The error \"Password must be at least 8 characters.\" is shown (password length)",
-          "basis": "A-R1"
-        }
-      ]
-    },
-    {
-      "id": "TC-11",
-      "title": "Signup page performance",
-      "preconditions": "",
-      "steps": [
-        "Open /signup"
-      ],
-      "expected": [
-        {
-          "text": "The signup page loads within 2 seconds",
-          "basis": "A-R99"
-        }
-      ]
-    },
-    {
-      "id": "TC-12",
-      "title": "Invalid display name",
-      "preconditions": "",
-      "steps": [
-        "Enter display name \"J@ne!\""
-      ],
-      "expected": [
-        {
-          "text": "An appropriate error is shown for invalid characters",
-          "basis": "A-R3"
-        }
+        {"text": "You have been redirected to the dashboard.", "basis": "A-R10"}
       ]
     }
   ],
   "open_questions": [
-    "What should a user see when logging in while locked?",
-    "Is the email case-sensitive?"
+    "How long does the verification link remain valid after successful signup?",
+    "What is the user experience if the verification email fails to send?"
   ]
 }
-```

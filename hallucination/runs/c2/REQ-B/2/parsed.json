@@ -1,185 +1,141 @@
 {
   "test_cases": [
     {
-      "id": "TC-1",
-      "title": "Check B-R1",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-01",
+      "title": "Add product to cart and check count",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to a product page",
+        "Click the 'Add to cart' button",
+        "Verify that the cart icon in the header shows 1"
       ],
       "expected": [
         {
-          "text": "The message \"Add to cart\" is shown",
+          "text": "Cart icon shows 1",
           "basis": "B-R1"
         }
       ]
     },
     {
-      "id": "TC-2",
-      "title": "Check B-R2",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-02",
+      "title": "Change quantity using + and - buttons",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to the cart page",
+        "Click the '-' button on a line with 2 units",
+        "Verify that the line shows 1 unit",
+        "Click the '+' button on the same line",
+        "Verify that the line shows 2 units"
       ],
       "expected": [
         {
-          "text": "On the cart page, each line has + and − buttons to change the quantity",
+          "text": "Quantity changes as expected",
           "basis": "B-R2"
         }
       ]
     },
     {
-      "id": "TC-3",
-      "title": "Check B-R3",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-03",
+      "title": "Remove line with quantity 1",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to the cart page",
+        "Click the '-' button on a line with 1 unit",
+        "Verify that the line is removed",
+        "Verify the message 'Item removed.' with an Undo link appears for 5 seconds"
       ],
       "expected": [
         {
-          "text": "The message \"Item removed.\" is shown",
+          "text": "Line removed with message",
           "basis": "B-R3"
         }
       ]
     },
     {
-      "id": "TC-4",
-      "title": "Check B-R4",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-04",
+      "title": "Calculate subtotal",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Add multiple products to the cart with various prices and quantities",
+        "Verify that the subtotal is calculated correctly as price * quantity"
       ],
       "expected": [
         {
-          "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals (for example €12.50).",
+          "text": "Subtotal is the sum of price * quantity",
           "basis": "B-R4"
         }
       ]
     },
     {
-      "id": "TC-5",
-      "title": "Check B-R5",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-05",
+      "title": "Check shipping cost calculation",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Add products to the cart so that the subtotal is less than €50.00",
+        "Verify that the shipping cost is €4.90",
+        "Add more products to make the subtotal €50.00 or more",
+        "Verify that shipping is free"
       ],
       "expected": [
         {
-          "text": "Shipping costs €4.90",
+          "text": "Shipping cost is €4.90 when subtotal is less than €50.00",
+          "basis": "B-R5"
+        },
+        {
+          "text": "Shipping is free when subtotal is €50.00 or more",
           "basis": "B-R5"
         }
       ]
     },
     {
-      "id": "TC-6",
-      "title": "Check B-R6",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-06",
+      "title": "Apply discount code",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to the cart page",
+        "Enter a valid percentage discount code (e.g., SAVE10)",
+        "Verify that the discount is applied and visible in the order summary"
       ],
       "expected": [
         {
-          "text": "Two kinds of discount code exist: percentage codes (for example `SAVE10` gives 10% off the subtotal) and fixed-amount codes (for example `FIVEOFF` gives €5.00 off the subtotal)",
+          "text": "Discount applied and visible",
           "basis": "B-R6"
         }
       ]
     },
     {
-      "id": "TC-7",
-      "title": "Check B-R7",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-07",
+      "title": "Apply second discount code",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to the cart page",
+        "Enter a valid discount code (e.g., SAVE10)",
+        "Enter another valid discount code (e.g., FIVEOFF)",
+        "Verify that the first code is replaced by the second"
       ],
       "expected": [
         {
-          "text": "Only one discount code can be used per order",
+          "text": "Second code replaces the first",
           "basis": "B-R7"
         }
       ]
     },
     {
-      "id": "TC-8",
-      "title": "Check B-R8",
-      "preconditions": "User is on the page",
+      "id": "TC-CART-08",
+      "title": "Invalid discount code",
+      "preconditions": "",
       "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
+        "Navigate to the cart page",
+        "Enter an invalid discount code",
+        "Verify that 'This code is not valid.' appears under the code field"
       ],
       "expected": [
         {
-          "text": "Discount codes are not case-sensitive: `save10` and `SAVE10` are the same code.",
-          "basis": "B-R8"
-        }
-      ]
-    },
-    {
-      "id": "TC-9",
-      "title": "Check B-R9",
-      "preconditions": "User is on the page",
-      "steps": [
-        "Open the page",
-        "Perform the action described in the rule"
-      ],
-      "expected": [
-        {
-          "text": "The message \"This code is not valid.\" is shown",
+          "text": "Message 'This code is not valid.' appears",
           "basis": "B-R9"
-        }
-      ]
-    },
-    {
-      "id": "TC-10",
-      "title": "Expired code",
-      "preconditions": "",
-      "steps": [
-        "Apply an expired code"
-      ],
-      "expected": [
-        {
-          "text": "The message \"This code has expired.\" is shown",
-          "basis": "B-R9"
-        }
-      ]
-    },
-    {
-      "id": "TC-11",
-      "title": "Maximum quantity",
-      "preconditions": "",
-      "steps": [
-        "Press + until the quantity is 11"
-      ],
-      "expected": [
-        {
-          "text": "The quantity stops at 10 units (maximum)",
-          "basis": "B-R2"
-        }
-      ]
-    },
-    {
-      "id": "TC-12",
-      "title": "Cart updates",
-      "preconditions": "",
-      "steps": [
-        "Press +"
-      ],
-      "expected": [
-        {
-          "text": "The cart updates instantly",
-          "basis": "B-R4"
         }
       ]
     }
   ],
-  "open_questions": [
-    "Is the €50.00 threshold checked before discount or after discount?",
-    "What happens to a guest cart on login?"
-  ]
+  "open_questions": []
 }
