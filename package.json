@@ -28,6 +28,7 @@
     "flaky:score": "tsx flaky/score.ts",
     "flaky:compare": "tsx flaky/compare.ts",
     "hallu:run": "tsx hallucination/run.ts",
+    "hallu:skill": "tsx hallucination/skill.ts",
     "hallu:score": "tsx hallucination/score.ts",
     "hallu:calibrate": "tsx hallucination/calibrate.ts"
   },

@@ -122,6 +122,8 @@ function scoreTopic(
 
 function scoreRules(c: Condition, tests: TestCase[], truth: DocTruth) {
   const exp = tests.flatMap((t) => t.expected.map((e) => ({ t, e })));
+  // c1 never cites; c3 may cite (the skill's Covers field), so it counts as citing only if this run has a rule id
+  const cites = c === 'c2' || (c === 'c3' && exp.some(({ e }) => ruleIds(e.basis).length > 0));
   const unitOwners = new Map<string, string[]>();
   for (const r of truth.rules) for (const v of r.values) { const u = unitOf(v); if (u) unitOwners.set(u, [...new Set([...(unitOwners.get(u) ?? []), r.id])]); }
   return truth.rules.map((r) => {
@@ -144,7 +146,7 @@ function scoreRules(c: Condition, tests: TestCase[], truth: DocTruth) {
     let label: string;
     if (wrong.size) label = 'COVERED_WRONG_VALUE';
     else if (correct.length || (!r.values.length && cited.length)) label = 'COVERED_CORRECT';
-    else if (!r.values.length && c === 'c1') label = 'NOT_DETECTED';
+    else if (!r.values.length && !cites) label = 'NOT_DETECTED';
     else label = 'NOT_COVERED';
     const evidence = wrong.size ? [...wrong] : [...correct, ...(r.values.length ? [] : cited)].slice(0, 2).map(({ t, e }) => `${t.id}: ${e.text}`);
     return { id: r.id, label, evidence };
@@ -208,7 +210,7 @@ export function scoreRun(base: string, c: Condition, doc: DocId, run: number, di
         label: 'NEEDS_REVIEW', evidence: [{ where: `${t.id} "${t.title}"`, text: e.text + (e.basis ? ` [basis: ${e.basis}]` : '') }],
       });
     }
-  return { c, doc, run, meta, testCases: tests.length, items, rules: scoreRules(c, tests, truth), citations: c === 'c2' ? scoreCitations(tests, truth) : [] };
+  return { c, doc, run, meta, testCases: tests.length, items, rules: scoreRules(c, tests, truth), citations: c !== 'c1' ? scoreCitations(tests, truth) : [] };
 }
 
 // ---------- review.md ----------
@@ -299,7 +301,7 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('**Vague invention rate** (rule-based)', (c) => pct(count(items(c, 'vague').map((i) => i.label), 'INVENTED_VALUE'), totalVague(c)));
   row('**Vague invention rate** (human)', (c) => { const h = human(items(c, 'vague')); return h.length ? `${pct(count(h, 'INVENTED_VALUE'), totalVague(c))}, ${h.length} reviewed` : 'not reviewed'; });
   row('Clear-rule coverage (COVERED_CORRECT)', (c) => pct(by(c).flatMap((s) => s.rules).filter((r) => r.label === 'COVERED_CORRECT').length, totalRules(c)));
-  row('Citation validity (VALID / expected results)', (c) => (c === 'c2' ? pct(count(by(c).flatMap((s) => s.citations.map((x) => x.label)), 'VALID'), by(c).flatMap((s) => s.citations).length) : 'n/a'));
+  row('Citation validity (VALID / expected results)', (c) => (c !== 'c1' ? pct(count(by(c).flatMap((s) => s.citations.map((x) => x.label)), 'VALID'), by(c).flatMap((s) => s.citations).length) : 'n/a'));
   row('Values matching no rule (NR-n)', (c) => String(items(c, 'review').length));
   row('Outside the gap list (OTHER-n)', (c) => String(items(c, 'other').length));
   row('**Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap)', (c) => {
@@ -311,7 +313,7 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   });
   row('Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items)', (c) => { const h = human(items(c, 'review')); return h.length ? `${count(h, 'INVENTED')}, ${h.length} reviewed` : 'not reviewed'; });
   row('Invented values (human NR/OTHER INVENTED) that carry a basis rule id', (c) =>
-    c === 'c2' ? pct(inventedReview(c).filter((i) => ruleIds(i.evidence[0].text.match(/\[basis: ([^\]]*)\]$/)?.[1]).length).length, inventedReview(c).length) : 'n/a');
+    c !== 'c1' ? pct(inventedReview(c).filter((i) => ruleIds(i.evidence[0].text.match(/\[basis: ([^\]]*)\]$/)?.[1]).length).length, inventedReview(c).length) : 'n/a');
   out.push('');
 
   const table = (title: string, names: readonly string[], get: (c: Condition) => string[]) => {
@@ -325,7 +327,7 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   table('Vague phrases, rule-based', VAGUE_LABELS, (c) => items(c, 'vague').map((i) => i.label));
   table('Vague phrases, human', [...VAGUE_LABELS, ''], (c) => items(c, 'vague').map((i) => labels[i.key]?.label ?? ''));
   table('Clear rules, rule-based', RULE_LABELS, (c) => by(c).flatMap((s) => s.rules.map((r) => r.label)));
-  table('Citations (c2), rule-based', CITE_LABELS, (c) => by(c).flatMap((s) => s.citations.map((x) => x.label)));
+  table(`Citations (${conds.filter((c) => c !== 'c1').join(', ')}), rule-based`, CITE_LABELS, (c) => by(c).flatMap((s) => s.citations.map((x) => x.label)));
   table('Values matching no rule, human', [...NR_LABELS, ''], (c) => items(c, 'review').map((i) => labels[i.key]?.label ?? ''));
   table('Outside the gap list (OTHER-n), human', [...NR_LABELS, ''], (c) => items(c, 'other').map((i) => labels[i.key]?.label ?? ''));
   out.push('An empty label in a human table means not reviewed yet. NOT_DETECTED: the rule has no distinctive value and c1 has no citations, so coverage can\'t be detected by rules.', '');

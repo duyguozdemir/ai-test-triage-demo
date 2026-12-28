@@ -528,10 +528,13 @@ New experiment, no article yet: **when an LLM writes test cases from a requireme
 - `hallucination/requirements/REQ-A.md` (signup and login) and `REQ-B.md` (cart and discount codes): numbered clear rules with concrete values, plus things a tester needs that the document never mentions (gaps) and phrases without a testable value (vague).
 - `hallucination/expected-hallucination.json`: the ground truth (rules and values, gaps, vague phrases, detection keywords). Never sent to the model.
 - Two conditions: `c1` plain ("Write test cases for this requirement."), `c2` grounded (every expected result cites a rule id in `basis`; anything the requirement doesn't say goes to `open_questions`). The model receives only the requirement text and these instructions.
+- Third condition `c3`: the same plain request as `c1`, with the [Cropy](https://github.com/duyguozdemir/cropy) `test-case-generator` skill as system prompt, followed by one fixed output instruction (JSON in the `c2` shape). `npm run hallu:skill` reads the skill from a local clone (`CROPY_DIR`, default `../cropy`) and saves the exact text, commit and sha256 to `hallucination/runs/c3/`, plus a report of ground-truth keywords the skill already contains (`results/c3-leak-check.md`). A real `c3` run stops if the model or temperature differs from the `c1`/`c2` runs, or if a prompt needs more than 80% of the context Ollama uses (`runs/c3/context-check.json`).
 
 ```bash
 npm run hallu:calibrate                          # leak check, keyword overlap, mock dry run → hallucination/results/calibration.md
-npm run hallu:run -- --condition all --runs 3    # 2 conditions × 2 documents × 3 runs = 12 calls (+1 per invalid JSON)
+npm run hallu:run -- --condition all --runs 3    # 3 conditions × 2 documents × 3 runs = 18 calls (+1 per invalid JSON)
+npm run hallu:skill                              # c3 only: snapshot the skill, leak check (no LLM calls)
+npm run hallu:run -- --condition c3 --runs 3     # 6 calls
 npm run hallu:score                              # → hallucination/results/review.md, summary.md
 npm run hallu:score -- --resummarize             # after filling in "Human label:" lines in review.md
 ```

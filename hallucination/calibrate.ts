@@ -10,7 +10,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONDITIONS, DOCS, MODULE_DIR, buildPrompt, hasKeyword, maskValues, listRuns, loadTruth, requirementText, writeFile } from './lib';
+import { DOCS, MODULE_DIR, buildPrompt, hasKeyword, maskValues, listRuns, loadTruth, requirementText, writeFile } from './lib';
+
+// c3 is not calibrated here: its system prompt is a third-party text, checked by npm run hallu:skill (results/c3-leak-check.md)
+const CONDITIONS = ['c1', 'c2'] as const;
 
 process.env.LLM_PROVIDER = 'mock'; // the dry run never calls a real model
 const { runAll } = await import('./run');

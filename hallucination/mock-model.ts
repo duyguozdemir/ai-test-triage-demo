@@ -10,7 +10,7 @@ let calls = 0;
 
 export function mockModel(req: LLMRequest): string {
   calls++;
-  const grounded = req.user.includes('open_questions');
+  const grounded = req.user.includes('open_questions') || req.system.includes('open_questions');
   const signup = /signup/i.test(req.user);
   // The very first call of a process returns broken JSON, to exercise the retry
   if (calls === 1) return '{"test_cases": [ {"id": "TC-1", "title": "cut off';

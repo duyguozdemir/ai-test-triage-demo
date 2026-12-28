@@ -1,15 +1,17 @@
 /**
- * npm run hallu:run -- --condition <c1|c2|all> --runs 3 [--doc REQ-A|REQ-B] [--out hallucination] [--force]
+ * npm run hallu:run -- --condition <c1|c2|c3|all> --runs 3 [--doc REQ-A|REQ-B] [--out hallucination] [--force]
  *
  * Sends each requirement document to the LLM and saves every run under <out>/runs/<condition>/<REQ>/<run>/:
  * prompt.md, raw.txt (raw-attempt-1.txt if a retry was needed), parsed.json, meta.json.
  * The model gets only the requirement text and the instructions in lib.ts buildPrompt(). Nothing else from this repo.
+ * c3 also gets the saved Cropy skill (npm run hallu:skill) as system prompt; see checkC3() for its extra checks.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { LLMError, acceptsTemperature, callLLM, describeLLM, isMock, llmProvider, modelKind, modelName } from '../shared/llm';
-import { CONDITIONS, DOCS, MODULE_DIR, arg, buildPrompt, flag, parseAnswer, requirementText, runDir, writeFile, type Condition, type DocId, type RunMeta } from './lib';
+import { CONDITIONS, DOCS, MODULE_DIR, arg, buildPrompt, flag, listRuns, parseAnswer, requirementText, runDir, writeFile, type Condition, type DocId, type RunMeta } from './lib';
 import { mockModel } from './mock-model';
+import { checkContext } from './skill';
 
 const DEFAULT_TEMPERATURE = '0.7';
 
@@ -24,6 +26,16 @@ function setTemperature(): string {
     return `${DEFAULT_TEMPERATURE} (module default)`;
   }
   return `not sent (${modelName(provider)} does not accept temperature; runs differ through its default sampling)`;
+}
+
+/** Before any c3 call: the snapshot is intact, the model and temperature are those of the c1/c2 runs, and the prompt fits the context. */
+async function checkC3(docs: DocId[]): Promise<void> {
+  buildPrompt('c3', '');
+  if (isMock()) return;
+  const earlier = [...new Set(listRuns(MODULE_DIR).filter((r) => r.c !== 'c3').map((r) => (JSON.parse(fs.readFileSync(path.join(r.dir, 'meta.json'), 'utf8')) as RunMeta).llm))];
+  if (earlier.length !== 1 || earlier[0] !== describeLLM())
+    throw new Error(`c3 must use the same model and temperature as c1/c2.\n  c1/c2 meta.json: ${earlier.join(' | ') || 'no runs'}\n  now:             ${describeLLM()}`);
+  await checkContext(docs);
 }
 
 async function oneRun(base: string, c: Condition, doc: DocId, run: number, temperature: string): Promise<RunMeta> {
@@ -69,6 +81,7 @@ export async function runAll(opts: { base: string; conditions: Condition[]; docs
   const existing = jobs.filter((j) => fs.existsSync(runDir(opts.base, j.c, j.doc, j.run)));
   if (existing.length && !opts.force)
     throw new Error(`${existing.length} run folder(s) already exist (e.g. ${runDir(opts.base, existing[0].c, existing[0].doc, existing[0].run)}). Pass --force to overwrite.`);
+  if (opts.conditions.includes('c3')) await checkC3(opts.docs);
   for (const j of existing) fs.rmSync(runDir(opts.base, j.c, j.doc, j.run), { recursive: true, force: true });
 
   console.log(`${describeLLM()} · temperature ${temperature} · ${jobs.length} runs (up to ${jobs.length * 2} calls with JSON retries)`);
@@ -89,7 +102,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   const docs = docArg ? DOCS.filter((d) => d === docArg) : [...DOCS];
   const runs = Number(arg('runs', '3'));
   if (!conditions.length || !docs.length || !Number.isInteger(runs) || runs < 1) {
-    console.error('Usage: npm run hallu:run -- --condition <c1|c2|all> --runs <n> [--doc REQ-A|REQ-B] [--out dir] [--force]');
+    console.error('Usage: npm run hallu:run -- --condition <c1|c2|c3|all> --runs <n> [--doc REQ-A|REQ-B] [--out dir] [--force]');
     process.exit(2);
   }
   if (!llmProvider()) {
