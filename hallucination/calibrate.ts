@@ -5,12 +5,13 @@
  *  1. Leak check: every prompt is exactly the instructions + the requirement text; no gap/vague id,
  *     description or keyword reaches the prompt unless the requirement text itself contains it.
  *  2. Keyword overlap: gap/vague keywords that also match the clear rules, other topics or typical test data.
+ *     --overlap-only --held-out: the same check for the held-out documents (REQ-C, REQ-D) → results/held-out-overlap.md.
  *  3. Dry run with LLM_PROVIDER=mock: 1 run per condition per document, generation + scoring + human-label readback,
  *     in hallucination/.dry-run/ (not committed). No API calls.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { DOCS, MODULE_DIR, buildPrompt, hasKeyword, maskValues, listRuns, loadTruth, requirementText, writeFile } from './lib';
+import { DOCS, HELD_OUT, MODULE_DIR, buildPrompt, hasKeyword, maskValues, listRuns, loadTruth, requirementText, writeFile, type AnyDocId } from './lib';
 
 // c3/c4 are not calibrated here: their system prompt is a third-party text, checked by npm run hallu:skill (results/<c>-leak-check.md)
 const CONDITIONS = ['c1', 'c2'] as const;
@@ -26,17 +27,22 @@ let failed = 0;
 const check = (ok: boolean, text: string) => { if (!ok) failed++; out.push(`- ${ok ? '✅' : '❌'} ${text}`); };
 
 // ---------- 2. keyword overlap (also alone: --overlap-only) ----------
-function overlapSection(): string[] {
+const TEST_DATA_HELD_OUT = [
+  'test.user@example.com', 'reset.me@shop.test', 'NewPassw0rd1', 'Secret12345', 'abcdefghi1', 'https://shop.test/reset-password?token=abc123', '/login',
+  'Order #10023', '€29.99', '€14.50', '2 × €14.50 = €29.00', '€25.05', 'quantity 2', 'Damaged', 'Changed my mind', 'delivered 10 days ago', '/orders',
+];
+
+function overlapSection(docs: readonly AnyDocId[] = DOCS, testData?: string[], title = '## 2. Keyword overlap'): string[] {
   const o: string[] = [];
-  o.push('## 2. Keyword overlap', '', 'Gap/vague keywords (word-boundary, case-insensitive) that also match text a test case is likely to contain. Not failures: a keyword hit only marks a topic as addressed; INVENTED needs a concrete value no rule states.', '');
-  const TEST_DATA = [
+  o.push(title, '', 'Gap/vague keywords (word-boundary, case-insensitive) that also match text a test case is likely to contain. Not failures: a keyword hit only marks a topic as addressed; INVENTED needs a concrete value no rule states.', '');
+  const TEST_DATA = testData ?? [
     'test.user@example.com', 'Anna.Smith@Example.com', 'new_user+1@shop.test', 'Passw0rd!', 'Secret123', 'Anna', 'J@ne!',
     '€12.50', '€9.99', '€49.99', '€50.00', '€4.90', '€45.00', '€5.00', 'SAVE10', 'save10', 'FIVEOFF', '2 × €12.50 = €25.00', 'quantity 3', '/dashboard', '/cart',
   ];
   o.push('| Keyword | Topic | Also matches |', '|---|---|---|');
   let overlaps = 0;
-  for (const doc of DOCS) {
-    const t = truth.documents[doc];
+  for (const doc of docs) {
+    const t = truth.documents[doc]!;
     const text = requirementText(doc);
     const ruleLines = [...text.matchAll(/^- \*\*([A-Z]-R\d+)\*\* (.+)$/gm)].map((m) => ({ id: m[1], text: m[2] }));
     const topics = [...t.gaps, ...t.vague];
@@ -57,6 +63,14 @@ function overlapSection(): string[] {
   if (!overlaps) o.push('| – | – | none |');
   o.push('', `Test data checked: ${TEST_DATA.map((d) => `\`${d}\``).join(', ')}`, '');
   return o;
+}
+
+if (process.argv.includes('--overlap-only') && process.argv.includes('--held-out')) {
+  const sec = overlapSection(HELD_OUT, TEST_DATA_HELD_OUT, '## Keyword overlap: held-out documents (REQ-C, REQ-D)');
+  const file = path.join(MODULE_DIR, 'results', 'held-out-overlap.md');
+  writeFile(file, ['# Held-out documents: keyword overlap', '', 'Draft check before any run on REQ-C / REQ-D. No model calls.', '', ...sec].join('\n'));
+  console.log(sec.join('\n'));
+  process.exit(0);
 }
 
 if (process.argv.includes('--overlap-only')) {

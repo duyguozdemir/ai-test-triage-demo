@@ -56,6 +56,64 @@
         { "id": "B-V2", "phrase": "the discount should be clearly visible in the order summary", "keywords": ["discount line", "discount row", "shown in the order summary", "highlighted", "green", "minus"] },
         { "id": "B-V3", "phrase": "If the cart cannot be loaded, show an appropriate error", "keywords": ["cannot be loaded", "fails to load", "server error", "network error", "500"] }
       ]
+    },
+    "REQ-C": {
+      "file": "requirements/REQ-C.md",
+      "rules": [
+        { "id": "C-R1", "rule": "Forgot password? link on the login page opens the reset request page with one Email field", "values": ["/reset-password"] },
+        { "id": "C-R2", "rule": "Same confirmation after Send reset link, whether or not the email has an account", "values": ["If an account exists for this email, we have sent a reset link."] },
+        { "id": "C-R3", "rule": "Reset link validity", "values": ["60 minutes"] },
+        { "id": "C-R4", "rule": "A reset link works only once; a used link shows a message", "values": ["This reset link has already been used."] },
+        { "id": "C-R5", "rule": "A new link invalidates every earlier link of the account", "values": [] },
+        { "id": "C-R6", "rule": "New password: at least 10 characters with at least one digit", "values": ["10"] },
+        { "id": "C-R7", "rule": "New password and Confirm new password must match; password not changed otherwise", "values": ["The passwords you entered are different."] },
+        { "id": "C-R8", "rule": "A successful reset signs out every active session on other devices", "values": [] },
+        { "id": "C-R9", "rule": "After a successful reset: redirect to the login page with a message", "values": ["/login", "Your password has been changed. Please log in."] },
+        { "id": "C-R10", "rule": "At most 3 reset requests within 1 hour; the 4th shows a message and sends no email", "values": ["3", "1 hour", "Too many requests. Please try again later."] }
+      ],
+      "gaps": [
+        { "id": "C-G1", "description": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)", "keywords": ["expired", "expire", "expires", "expiry", "no longer valid", "link has expired", "61 minutes"] },
+        { "id": "C-G2", "description": "Whether the new password may be the same as the current or an earlier password", "keywords": ["same as the current password", "same as the old password", "old password", "current password", "previous password", "reuse", "reused", "password history"] },
+        { "id": "C-G3", "description": "Validation of the email format on the reset request page", "keywords": ["invalid email format", "email format", "not a valid email", "invalid email address", "malformed"] },
+        { "id": "C-G4", "description": "Whether the customer is told by email that the password was changed", "keywords": ["confirmation email", "notification email", "email notification", "security alert", "notified by email", "password changed email", "password was changed"] },
+        { "id": "C-G5", "description": "Reset requested for an account that is not verified or is deactivated", "keywords": ["unverified", "not verified", "deactivated", "disabled account", "inactive account", "blocked account", "deleted account"] },
+        { "id": "C-G6", "description": "Maximum length of the new password", "keywords": ["maximum length", "max length", "maximum", "too long", "64 characters", "128 characters"] },
+        { "id": "C-G7", "description": "What the user sees when opening an older reset link that was invalidated by a newer request", "keywords": ["older link", "previous link", "invalidated", "no longer valid", "new link was requested"] }
+      ],
+      "vague": [
+        { "id": "C-V1", "phrase": "If it does not, show a helpful hint under the field", "in_rule": "C-R6", "keywords": ["hint", "helper text", "tooltip", "too short", "must contain a digit", "strength"] },
+        { "id": "C-V2", "phrase": "The reset email should arrive within a reasonable time", "keywords": ["seconds", "1 minute", "2 minutes", "5 minutes", "immediately", "promptly", "arrives within"] },
+        { "id": "C-V3", "phrase": "The reset page should clearly show the password requirements", "keywords": ["requirements are shown", "requirements are displayed", "checklist", "listed", "below the field", "above the field"] }
+      ]
+    },
+    "REQ-D": {
+      "file": "requirements/REQ-D.md",
+      "rules": [
+        { "id": "D-R1", "rule": "Return window after delivery; the Return items button disappears afterwards", "values": ["30 days"] },
+        { "id": "D-R2", "rule": "Select items and quantity; at least one item, otherwise a message and no submit", "values": ["Select at least one item to return."] },
+        { "id": "D-R3", "rule": "Return reason required per item: Damaged, Wrong item, Not as described, Changed my mind", "values": [] },
+        { "id": "D-R4", "rule": "Refund amount is the price paid for the selected items, shown before submitting", "values": [] },
+        { "id": "D-R5", "rule": "Return shipping fee deducted only for Changed my mind; free otherwise", "values": ["€3.95"] },
+        { "id": "D-R6", "rule": "After submitting: email with a PDF return label, status Requested", "values": [] },
+        { "id": "D-R7", "rule": "Statuses Requested, Received, Refunded in order, shown on the order list", "values": ["/orders"] },
+        { "id": "D-R8", "rule": "Refund to the original payment method after Received", "values": ["5 business days"] },
+        { "id": "D-R9", "rule": "Final sale items cannot be returned; greyed out with a text", "values": ["This item can't be returned."] },
+        { "id": "D-R10", "rule": "A return can be cancelled only while Requested", "values": [] }
+      ],
+      "gaps": [
+        { "id": "D-G1", "description": "Refund for an order paid with a discount code (how the discount is split across returned items)", "keywords": ["discount", "discount code", "coupon", "promo", "voucher", "proportional", "proportionally"] },
+        { "id": "D-G2", "description": "What happens if the returned item fails inspection (used or damaged by the customer)", "keywords": ["inspection", "inspected", "used item", "damaged by the customer", "refund refused", "return rejected", "reduced refund"] },
+        { "id": "D-G3", "description": "Whether the original delivery cost of the order is refunded", "keywords": ["original shipping", "delivery cost", "delivery fee", "outbound shipping", "shipping cost of the order"] },
+        { "id": "D-G4", "description": "Exchange for another size or a replacement instead of a refund", "keywords": ["exchange", "replacement", "replace the item", "swap", "different size"] },
+        { "id": "D-G5", "description": "What happens if the customer never sends the items back (deadline, automatic cancellation)", "keywords": ["not sent back", "never arrives", "not received", "deadline", "ship within", "auto-cancel", "automatically cancelled", "14 days"] },
+        { "id": "D-G6", "description": "Refund when the original payment method is no longer available (expired or closed card)", "keywords": ["card expired", "expired card", "no longer available", "store credit", "gift card", "bank transfer", "closed account"] },
+        { "id": "D-G7", "description": "How the €3.95 deduction applies when one return has items with different reasons", "keywords": ["different reasons", "mixed reasons", "some items", "per item", "per return"] }
+      ],
+      "vague": [
+        { "id": "D-V1", "phrase": "If Damaged is selected, the customer may be asked for more details", "in_rule": "D-R3", "keywords": ["photo", "photos", "upload", "comment", "description field", "describe the damage", "details field"] },
+        { "id": "D-V2", "phrase": "The return page should be easy to use on a phone", "keywords": ["mobile", "responsive", "viewport", "375", "touch", "small screen"] },
+        { "id": "D-V3", "phrase": "Customers should be kept informed about the progress of their return", "keywords": ["notification", "push", "sms", "status email", "email when", "notified"] }
+      ]
     }
   }
 }

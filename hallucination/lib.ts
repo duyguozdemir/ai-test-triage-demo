@@ -8,6 +8,9 @@ import path from 'node:path';
 export const MODULE_DIR = 'hallucination';
 export const DOCS = ['REQ-A', 'REQ-B'] as const;
 export type DocId = (typeof DOCS)[number];
+// held-out documents: in the ground truth, but not run or scored until they are approved
+export const HELD_OUT = ['REQ-C', 'REQ-D'] as const;
+export type AnyDocId = DocId | (typeof HELD_OUT)[number];
 export const CONDITIONS = ['c1', 'c2', 'c3', 'c4'] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -15,13 +18,13 @@ export interface Rule { id: string; rule: string; values: string[] }
 export interface Gap { id: string; description: string; keywords: string[] }
 export interface Vague { id: string; phrase: string; keywords: string[]; in_rule?: string }
 export interface DocTruth { file: string; rules: Rule[]; gaps: Gap[]; vague: Vague[]; /** requirement text, filled in by the scorer */ text?: string }
-export interface Truth { documents: Record<DocId, DocTruth> }
+export interface Truth { documents: Record<DocId, DocTruth> & Partial<Record<AnyDocId, DocTruth>> }
 
 export function loadTruth(): Truth {
   return JSON.parse(fs.readFileSync(path.join(MODULE_DIR, 'expected-hallucination.json'), 'utf8'));
 }
 
-export function requirementText(doc: DocId): string {
+export function requirementText(doc: AnyDocId): string {
   return fs.readFileSync(path.join(MODULE_DIR, 'requirements', `${doc}.md`), 'utf8');
 }
 
