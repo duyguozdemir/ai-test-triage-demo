@@ -1,0 +1,122 @@
+[
+    {
+        "id": "TC-01",
+        "title": "Return an order within 30 days",
+        "preconditions": "Order is delivered within 30 days.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Return items' button.",
+            "Select an item to return.",
+            "Enter the quantity to return.",
+            "Select the return reason 'Wrong item'.",
+            "Submit the return."
+        ],
+        "expected": [
+            "The return reason 'Wrong item' is selected.",
+            "The refund amount is calculated correctly.",
+            "A return label is generated and included in the email.",
+            "The return status is 'Requested'.",
+            "The customer receives an email with the return label."
+        ]
+    },
+    {
+        "id": "TC-02",
+        "title": "Attempt to return an order after 30 days",
+        "preconditions": "Order is delivered more than 30 days ago.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Return items' button.",
+        ],
+        "expected": [
+            "'Return items' button is not shown.",
+            "An error message is displayed."
+        ]
+    },
+    {
+        "id": "TC-03",
+        "title": "Return with no items selected",
+        "preconditions": "Order is delivered within 30 days.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Return items' button.",
+            "Do not select any items.",
+            "Try to submit the return."
+        ],
+        "expected": [
+            "An error message 'Select at least one item to return.' is displayed.",
+            "Return cannot be submitted."
+        ]
+    },
+    {
+        "id": "TC-04",
+        "title": "Return with multiple items",
+        "preconditions": "Order is delivered within 30 days.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Return items' button.",
+            "Select two items to return.",
+            "Enter the quantity for each item.",
+            "Select the return reason 'Damaged' for one item and 'Not as described' for the other.",
+            "Submit the return."
+        ],
+        "expected": [
+            "The refund amount is calculated correctly.",
+            "A return label is generated and included in the email.",
+            "The return status is 'Requested'.",
+            "The customer receives an email with the return label."
+        ]
+    },
+    {
+        "id": "TC-05",
+        "title": "Return with final sale item",
+        "preconditions": "Order is delivered within 30 days, and one item marked as final sale.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Return items' button.",
+            "Select the final sale item.",
+            "Try to submit the return."
+        ],
+        "expected": [
+            "The final sale item is greyed out.",
+            "An error message 'This item can't be returned.' is displayed.",
+            "Return cannot be submitted."
+        ]
+    },
+    {
+        "id": "TC-06",
+        "title": "Return cancellation",
+        "preconditions": "Return status is 'Requested'.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click on the 'Cancel return' button.",
+            "Confirm the cancellation."
+        ],
+        "expected": [
+            "The return status is changed to 'Cancelled'."
+        ]
+    },
+    {
+        "id": "TC-07",
+        "title": "Return status tracking",
+        "preconditions": "Return status is 'Received'.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Check the return status."
+        ],
+        "expected": [
+            "The return status is 'Received'."
+        ]
+    },
+    {
+        "id": "TC-08",
+        "title": "Refund processing",
+        "preconditions": "Return status is 'Received'.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Check the refund status."
+        ],
+        "expected": [
+            "The refund status is 'Refunded'."
+        ]
+    }
+]

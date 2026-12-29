@@ -8,7 +8,7 @@ import path from 'node:path';
 export const MODULE_DIR = 'hallucination';
 export const DOCS = ['REQ-A', 'REQ-B'] as const;
 export type DocId = (typeof DOCS)[number];
-// held-out documents: in the ground truth, but not run or scored until they are approved
+// held-out documents: written after the skill change, run with --held-out and reported apart from REQ-A/B
 export const HELD_OUT = ['REQ-C', 'REQ-D'] as const;
 export type AnyDocId = DocId | (typeof HELD_OUT)[number];
 export const CONDITIONS = ['c1', 'c2', 'c3', 'c4'] as const;
@@ -91,7 +91,7 @@ export interface TestCase { id: string; title: string; preconditions: string; st
 export interface Parsed { test_cases: TestCase[]; open_questions: string[] }
 export interface RunMeta {
   condition: Condition;
-  doc: DocId;
+  doc: AnyDocId;
   run: number;
   model: string;
   llm: string;
@@ -105,14 +105,15 @@ export interface RunMeta {
   error?: string;
 }
 
-export function runDir(base: string, c: Condition, doc: DocId, run: number): string {
+export function runDir(base: string, c: Condition, doc: AnyDocId, run: number): string {
   return path.join(base, 'runs', c, doc, String(run));
 }
 
-export function listRuns(base: string): { c: Condition; doc: DocId; run: number; dir: string }[] {
-  const out: { c: Condition; doc: DocId; run: number; dir: string }[] = [];
+/** Runs on REQ-A/B; pass HELD_OUT for the held-out documents, so the two are never mixed by default. */
+export function listRuns(base: string, docs: readonly AnyDocId[] = DOCS): { c: Condition; doc: AnyDocId; run: number; dir: string }[] {
+  const out: { c: Condition; doc: AnyDocId; run: number; dir: string }[] = [];
   for (const c of CONDITIONS)
-    for (const doc of DOCS) {
+    for (const doc of docs) {
       const d = path.join(base, 'runs', c, doc);
       if (!fs.existsSync(d)) continue;
       for (const r of fs.readdirSync(d).filter((x) => /^\d+$/.test(x)).map(Number).sort((a, b) => a - b))

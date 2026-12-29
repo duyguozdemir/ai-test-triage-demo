@@ -1,0 +1,124 @@
+[
+    {
+        "id": "TC-01",
+        "title": "Valid forgot password link",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'If an account exists for this email, we have sent a reset link.'",
+            "The password is reset successfully",
+            "Active sessions on other devices are signed out",
+            "The user is redirected to /login and sees 'Your password has been changed. Please log in.'"
+        ]
+    },
+    {
+        "id": "TC-02",
+        "title": "Expired reset link",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Wait for 61 minutes",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'This reset link has already been used.'"
+        ]
+    },
+    {
+        "id": "TC-03",
+        "title": "Invalid email in forgot password link",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Change the email address in the link",
+            "Click the modified reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'This reset link has already been used.'"
+        ]
+    },
+    {
+        "id": "TC-04",
+        "title": "Too many requests within 1 hour",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'",
+            "Click on 'Forgot password?' link on the login page",
+            "Enter the same email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'",
+            "Click on 'Forgot password?' link on the login page",
+            "Enter the same email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'",
+            "Click on 'Forgot password?' link on the login page",
+            "Enter the same email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm it",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'Your password has been changed. Please log in.'",
+            "The page shows 'Too many requests. Please try again later.'"
+        ]
+    },
+    {
+        "id": "TC-05",
+        "title": "Invalid password format",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that does not meet the requirements and confirm it",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field",
+            "The password is not changed"
+        ]
+    },
+    {
+        "id": "TC-06",
+        "title": "Password mismatch",
+        "preconditions": "User has an account and has forgotten their password.",
+        "steps": [
+            "Click on 'Forgot password?' link on the login page",
+            "Enter a valid email address and click 'Send reset link'",
+            "Check the email for a reset password link",
+            "Click the reset password link",
+            "Enter a new password that meets the requirements and confirm a different password",
+            "Click 'Submit'"
+        ],
+        "expected": [
+            "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field",
+            "The password is not changed"
+        ]
+    }
+]

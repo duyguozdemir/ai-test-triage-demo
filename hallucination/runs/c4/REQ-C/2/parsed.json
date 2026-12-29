@@ -1,0 +1,177 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-ACCOUNTS-001",
+      "title": "Verify user can click 'Forgot password?' link on login page",
+      "preconditions": "User is on the login page",
+      "steps": [
+        "Click 'Forgot password?' link",
+        "Verify URL is '/reset-password'"
+      ],
+      "expected": [
+        {
+          "text": "User is redirected to '/reset-password'",
+          "basis": "C-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-002",
+      "title": "Verify user sees expected message after sending reset link",
+      "preconditions": "User clicks 'Send reset link' on the '/reset-password' page",
+      "steps": [
+        "Click 'Send reset link'",
+        "Verify message 'If an account exists for this email, we have sent a reset link.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'If an account exists for this email, we have sent a reset link.' is shown",
+          "basis": "C-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-003",
+      "title": "Verify reset link validity",
+      "preconditions": "User follows a reset link that was sent 30 minutes ago",
+      "steps": [
+        "Follow the reset link",
+        "Verify URL is '/reset-password'"
+      ],
+      "expected": [
+        {
+          "text": "User is redirected to '/reset-password'",
+          "basis": "C-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-004",
+      "title": "Verify reset link is used only once",
+      "preconditions": "User follows a reset link",
+      "steps": [
+        "Follow the reset link",
+        "Verify message 'This reset link has already been used.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'This reset link has already been used.' is shown",
+          "basis": "C-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-005",
+      "title": "Verify new reset link invalidates previous ones",
+      "preconditions": "User follows a reset link and requests a new one",
+      "steps": [
+        "Follow the reset link",
+        "Click 'Send reset link'",
+        "Verify message 'This reset link has already been used.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'This reset link has already been used.' is shown",
+          "basis": "C-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-006",
+      "title": "Verify password requirements on reset page",
+      "preconditions": "User is on the '/reset-password' page",
+      "steps": [
+        "Enter a password with less than 10 characters and no digits",
+        "Click 'Confirm new password'",
+        "Verify message 'Password must be at least 10 characters long and contain at least one digit.' is shown",
+        "Enter a password with at least 10 characters and one digit",
+        "Click 'Confirm new password'",
+        "Verify no error message is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown",
+          "basis": "C-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-007",
+      "title": "Verify password confirmation mismatch",
+      "preconditions": "User is on the '/reset-password' page",
+      "steps": [
+        "Enter 'password123' in 'New password'",
+        "Enter 'password123' in 'Confirm new password'",
+        "Click 'Confirm new password'",
+        "Verify no error message is shown",
+        "Enter 'password1234' in 'Confirm new password'",
+        "Verify message 'The passwords you entered are different.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'The passwords you entered are different.' is shown",
+          "basis": "C-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-008",
+      "title": "Verify session sign-out after successful reset",
+      "preconditions": "User has an active session on another device",
+      "steps": [
+        "Follow a reset link",
+        "Verify message 'Your password has been changed. Please log in.' is shown",
+        "Verify session on other device is signed out"
+      ],
+      "expected": [
+        {
+          "text": "Message 'Your password has been changed. Please log in.' is shown",
+          "basis": "C-R8"
+        },
+        {
+          "text": "Session on other device is signed out",
+          "basis": "C-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-009",
+      "title": "Verify successful password reset redirects to login page",
+      "preconditions": "User follows a reset link",
+      "steps": [
+        "Follow the reset link",
+        "Verify message 'Your password has been changed. Please log in.' is shown",
+        "Verify URL is '/login'"
+      ],
+      "expected": [
+        {
+          "text": "Message 'Your password has been changed. Please log in.' is shown",
+          "basis": "C-R9"
+        },
+        {
+          "text": "URL is '/login'",
+          "basis": "C-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-010",
+      "title": "Verify rate limiting for password reset requests",
+      "preconditions": "User has sent 3 reset requests in the last hour",
+      "steps": [
+        "Try to send a 4th reset request",
+        "Verify message 'Too many requests. Please try again later.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "Message 'Too many requests. Please try again later.' is shown",
+          "basis": "C-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "What is the reasonable time for the reset email to arrive?",
+    "What specific hints should be shown for a password with less than 10 characters and no digits?"
+  ]
+}

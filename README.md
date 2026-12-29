@@ -538,6 +538,7 @@ npm run hallu:skill                              # c3 only: snapshot the skill, 
 npm run hallu:run -- --condition c3 --runs 3     # 6 calls
 npm run hallu:skill -- --condition c4            # c4 only: the same, from the tcg-grounding branch
 npm run hallu:run -- --condition c4 --runs 3     # 6 calls
+npm run hallu:run -- --condition c4 --runs 3 --held-out   # REQ-C and REQ-D instead of REQ-A and REQ-B; own table in summary.md
 npm run hallu:run -- --condition c3 --runs 3 --resume   # after an interruption: only the unfinished runs
 npm run hallu:score                              # → hallucination/results/review.md, summary.md
 npm run hallu:score -- --resummarize             # after filling in "Human label:" lines in review.md

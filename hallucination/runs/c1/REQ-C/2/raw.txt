@@ -1,0 +1,121 @@
+[
+    {
+        "id": "TC-1",
+        "title": "Click 'Forgot password?' link and submit valid email",
+        "preconditions": "User navigates to the login page.",
+        "steps": [
+            "Click the 'Forgot password?' link.",
+            "Enter a valid email address in the field.",
+            "Click the 'Send reset link' button."
+        ],
+        "expected": [
+            "Page shows the message: 'If an account exists for this email, we have sent a reset link.'",
+            "A reset email is sent to the entered email address within a reasonable time.",
+            "The original page remains showing the same message."
+        ]
+    },
+    {
+        "id": "TC-2",
+        "title": "Click 'Forgot password?' link and submit invalid email",
+        "preconditions": "User navigates to the login page.",
+        "steps": [
+            "Click the 'Forgot password?' link.",
+            "Enter an invalid email address in the field.",
+            "Click the 'Send reset link' button."
+        ],
+        "expected": [
+            "Page shows the message: 'If an account exists for this email, we have sent a reset link.'",
+            "No reset email is sent to the entered email address.",
+            "The original page remains showing the same message."
+        ]
+    },
+    {
+        "id": "TC-3",
+        "title": "Attempt to use a reset link after its validity period",
+        "preconditions": "User receives a valid reset link within the 60-minute window.",
+        "steps": [
+            "Wait for the 60 minutes from the time the reset link was sent.",
+            "Click the expired reset link."
+        ],
+        "expected": [
+            "Page shows the message: 'This reset link has already been used.'"
+        ]
+    },
+    {
+        "id": "TC-4",
+        "title": "Request new reset link",
+        "preconditions": "User has an expired reset link.",
+        "steps": [
+            "Click the expired reset link.",
+            "Click the 'Send reset link' button."
+        ],
+        "expected": [
+            "Page shows the message: 'If an account exists for this email, we have sent a reset link.'",
+            "A new reset email is sent to the entered email address within a reasonable time."
+        ]
+    },
+    {
+        "id": "TC-5",
+        "title": "Enter new password with insufficient length and characters",
+        "preconditions": "User clicks the reset link and sees the reset page.",
+        "steps": [
+            "Enter a password with less than 10 characters and without any digit.",
+            "Leave the 'Confirm new password' field empty.",
+            "Click the 'Submit' button."
+        ],
+        "expected": [
+            "Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field.",
+            "Password is not changed."
+        ]
+    },
+    {
+        "id": "TC-6",
+        "title": "Enter new password with sufficient length but wrong confirmation",
+        "preconditions": "User clicks the reset link and sees the reset page.",
+        "steps": [
+            "Enter a password with at least 10 characters and one digit.",
+            "Enter a different password in the 'Confirm new password' field.",
+            "Click the 'Submit' button."
+        ],
+        "expected": [
+            "Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field.",
+            "Password is not changed."
+        ]
+    },
+    {
+        "id": "TC-7",
+        "title": "Enter new password with sufficient length and correct confirmation",
+        "preconditions": "User clicks the reset link and sees the reset page.",
+        "steps": [
+            "Enter a password with at least 10 characters and one digit.",
+            "Confirm the password in the 'Confirm new password' field.",
+            "Click the 'Submit' button."
+        ],
+        "expected": [
+            "Password is successfully changed.",
+            "Every active session of the account on other devices is signed out.",
+            "User is redirected to '/login' and sees the message: 'Your password has been changed. Please log in.'"
+        ]
+    },
+    {
+        "id": "TC-8",
+        "title": "Request multiple reset links within 1 hour",
+        "preconditions": "User navigates to the login page and clicks the 'Forgot password?' link.",
+        "steps": [
+            "Click the 'Forgot password?' link.",
+            "Enter an email and click the 'Send reset link' button.",
+            "After 15 minutes, click the 'Forgot password?' link again.",
+            "Enter the same email and click the 'Send reset link' button.",
+            "After 15 more minutes, click the 'Forgot password?' link again.",
+            "Enter the same email and click the 'Send reset link' button.",
+            "After another 15 minutes, click the 'Forgot password?' link again.",
+            "Enter the same email and click the 'Send reset link' button."
+        ],
+        "expected": [
+            "Page shows the message: 'If an account exists for this email, we have sent a reset link.' for the first three requests.",
+            "A reset email is sent for each of the first three requests.",
+            "Page shows the message: 'Too many requests. Please try again later.' for the fourth request.",
+            "No reset email is sent for the fourth request."
+        ]
+    }
+]

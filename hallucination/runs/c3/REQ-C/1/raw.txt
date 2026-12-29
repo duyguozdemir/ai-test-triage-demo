@@ -1,0 +1,174 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-Accounts-001",
+      "title": "Verify the 'Forgot password?' link is present and functional",
+      "preconditions": "",
+      "steps": [
+        "Navigate to the login page",
+        "Click on the 'Forgot password?' link",
+        "Verify the URL is '/reset-password'",
+        "Verify the page contains one field, 'Email', and a 'Send reset link' button"
+      ],
+      "expected": [
+        {"text": "The page is displayed with the expected fields and button", "basis": "C-R1"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-002",
+      "title": "Verify the 'Send reset link' button shows the correct message",
+      "preconditions": "User inputs an email address that does not belong to an account",
+      "steps": [
+        "Enter an email address that does not belong to an account",
+        "Click on the 'Send reset link' button",
+        "Verify the message 'If an account exists for this email, we have sent a reset link.' is displayed",
+        "Wait for the email and verify it contains a reset link",
+        "Click on the reset link",
+        "Verify the message 'This reset link has already been used.' is displayed"
+      ],
+      "expected": [
+        {"text": "The correct message is shown and the link works as expected", "basis": "C-R2, C-R4, C-R5"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-003",
+      "title": "Verify the reset link is valid for 60 minutes",
+      "preconditions": "User requests a reset link and waits 60 minutes",
+      "steps": [
+        "Request a reset link",
+        "Wait for 60 minutes",
+        "Click on the reset link",
+        "Verify the message 'This reset link has already been used.' is displayed"
+      ],
+      "expected": [
+        {"text": "The link is invalid after 60 minutes", "basis": "C-R3"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-004",
+      "title": "Verify requesting a new link invalidates earlier links",
+      "preconditions": "User has a valid reset link",
+      "steps": [
+        "Click on the reset link",
+        "Wait for 59 minutes",
+        "Request a new reset link",
+        "Click on the new reset link",
+        "Verify the message 'If an account exists for this email, we have sent a reset link.' is displayed",
+        "Click on the new reset link",
+        "Verify the message 'If an account exists for this email, we have sent a reset link.' is displayed"
+      ],
+      "expected": [
+        {"text": "The earlier link is invalidated by a new request", "basis": "C-R5"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-005",
+      "title": "Verify password requirements on the reset page",
+      "preconditions": "",
+      "steps": [
+        "Click on the reset link",
+        "Enter a password that is 9 characters long and contains no digits",
+        "Enter the same password in the confirm field",
+        "Click the 'Save' button",
+        "Verify the hint 'Password must be at least 10 characters and contain at least one digit' is shown",
+        "Enter a password that is 10 characters long and contains no digits",
+        "Enter the same password in the confirm field",
+        "Click the 'Save' button",
+        "Verify the hint 'Password must be at least 10 characters and contain at least one digit' is shown",
+        "Enter a password that is 10 characters long and contains a digit",
+        "Enter the same password in the confirm field",
+        "Click the 'Save' button",
+        "Verify the page redirects to '/login'",
+        "Verify the message 'Your password has been changed. Please log in.' is shown"
+      ],
+      "expected": [
+        {"text": "The password requirements are enforced", "basis": "C-R6"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-006",
+      "title": "Verify password mismatch is handled correctly",
+      "preconditions": "",
+      "steps": [
+        "Click on the reset link",
+        "Enter a password in the 'New password' field",
+        "Enter a different password in the 'Confirm new password' field",
+        "Click the 'Save' button",
+        "Verify the message 'The passwords you entered are different.' is shown",
+        "Enter the same password in both fields",
+        "Click the 'Save' button",
+        "Verify the page redirects to '/login'",
+        "Verify the message 'Your password has been changed. Please log in.' is shown"
+      ],
+      "expected": [
+        {"text": "The passwords must match", "basis": "C-R7"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-007",
+      "title": "Verify session sign-out after successful password reset",
+      "preconditions": "User is logged in on multiple devices",
+      "steps": [
+        "Log in on one device",
+        "Request a reset link",
+        "Click on the reset link",
+        "Enter a new password and confirm it",
+        "Click the 'Save' button",
+        "Verify the user is signed out on all other devices"
+      ],
+      "expected": [
+        {"text": "All active sessions are signed out", "basis": "C-R8"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-008",
+      "title": "Verify successful password reset redirects to login page",
+      "preconditions": "",
+      "steps": [
+        "Click on the reset link",
+        "Enter a new password and confirm it",
+        "Click the 'Save' button",
+        "Verify the user is redirected to '/login'",
+        "Verify the message 'Your password has been changed. Please log in.' is shown"
+      ],
+      "expected": [
+        {"text": "The user is redirected to the login page", "basis": "C-R9"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-009",
+      "title": "Verify rate limiting for password reset requests",
+      "preconditions": "User attempts to request a reset link multiple times in a short period",
+      "steps": [
+        "Request a reset link",
+        "Wait for 59 minutes",
+        "Request a second reset link",
+        "Wait for 59 minutes",
+        "Request a third reset link",
+        "Wait for 59 minutes",
+        "Request a fourth reset link",
+        "Verify the message 'Too many requests. Please try again later.' is shown"
+      ],
+      "expected": [
+        {"text": "The system limits the number of reset requests", "basis": "C-R10"}
+      ]
+    },
+    {
+      "id": "TC-Accounts-010",
+      "title": "Verify reset link is not sent if email does not exist",
+      "preconditions": "User inputs an email that does not belong to an account",
+      "steps": [
+        "Enter an email address that does not belong to an account",
+        "Click on the 'Send reset link' button",
+        "Verify no email is sent",
+        "Verify the message 'If an account exists for this email, we have sent a reset link.' is shown"
+      ],
+      "expected": [
+        {"text": "No email is sent if the email does not exist", "basis": "C-R2"}
+      ]
+    }
+  ],
+  "open_questions": []
+}
+```

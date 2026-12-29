@@ -1,0 +1,4365 @@
+[
+  {
+    "c": "c1",
+    "doc": "REQ-C",
+    "run": 1,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c1/REQ-C/1/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-05 \"Use a valid reset link multiple times\"",
+            "text": "The link is no longer valid"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/1/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-05 \"Use a valid reset link multiple times\"",
+            "text": "The link is no longer valid"
+          },
+          {
+            "where": "TC-06 \"Request a new reset link\"",
+            "text": "All previous reset links for the same account are invalidated"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/1/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-04 \"Follow a valid reset link\"",
+            "text": "A helpful hint is shown under the 'New password' field indicating password requirements"
+          },
+          {
+            "where": "TC-04 \"Follow a valid reset link\"",
+            "text": "User sees a page with two fields: New password and Confirm new password"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/1/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/1/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `New password`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-04 \"Follow a valid reset link\"",
+            "text": "A helpful hint is shown under the 'New password' field indicating password requirements"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-10: The reset link is valid for 60 minutes"
+        ]
+      },
+      {
+        "id": "C-R4",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R5",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R8",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-07: User is redirected to '/login'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-C",
+    "run": 2,
+    "testCases": 8,
+    "items": [
+      {
+        "key": "c1/REQ-C/2/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-3 \"Attempt to use a reset link after its validity period\"",
+            "text": "Page shows the message: 'This reset link has already been used.'"
+          },
+          {
+            "where": "TC-4 \"Request new reset link\"",
+            "text": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+          },
+          {
+            "where": "TC-4 \"Request new reset link\"",
+            "text": "A new reset email is sent to the entered email address within a reasonable time."
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/2/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-2 \"Click 'Forgot password?' link and submit invalid email\"",
+            "text": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+          },
+          {
+            "where": "TC-2 \"Click 'Forgot password?' link and submit invalid email\"",
+            "text": "No reset email is sent to the entered email address."
+          },
+          {
+            "where": "TC-2 \"Click 'Forgot password?' link and submit invalid email\"",
+            "text": "The original page remains showing the same message."
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/2/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/2/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The new password must be at least 10 characters long and contain at least one digit.\"`, `message \"New password\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-5 \"Enter new password with insufficient length and characters\"",
+            "text": "Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field."
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/2/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"Confirm new password\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-6 \"Enter new password with sufficient length but wrong confirmation\"",
+            "text": "Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-1: Page shows the message: 'If an account exists for this email, we have sent a reset link.'",
+          "TC-2: Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-3: Page shows the message: 'This reset link has already been used.'"
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-5: Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field."
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-6: Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field."
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-7: User is redirected to '/login' and sees the message: 'Your password has been changed. Please log in.'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-8: Page shows the message: 'Too many requests. Please try again later.' for the fourth request."
+        ]
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-C",
+    "run": 3,
+    "testCases": 6,
+    "items": [
+      {
+        "key": "c1/REQ-C/3/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-02 \"Expired reset link\"",
+            "text": "The page shows 'This reset link has already been used.'"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/3/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-C/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The password must be at least 10 characters long and contain at least one digit.\"`, `message \"New password\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-05 \"Invalid password format\"",
+            "text": "The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-C/3/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"Confirm new password\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-06 \"Password mismatch\"",
+            "text": "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-01: The page shows 'If an account exists for this email, we have sent a reset link.'"
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-02: The page shows 'This reset link has already been used.'",
+          "TC-03: The page shows 'This reset link has already been used.'"
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-05: The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field"
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-06: The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-01: The user is redirected to /login and sees 'Your password has been changed. Please log in.'",
+          "TC-04: The page shows 'Your password has been changed. Please log in.'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-04: The page shows 'Too many requests. Please try again later.'"
+        ]
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-D",
+    "run": 1,
+    "testCases": 7,
+    "items": [
+      {
+        "key": "c1/REQ-D/1/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/1/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-07 \"Return for final sale item\"",
+            "text": "The final sale item is greyed out with the text 'This item can't be returned.'"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-03: The 'Select at least one item to return' message does not appear."
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R4",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-04: The refund amount is reduced by €3.95."
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-07: The final sale item is greyed out with the text 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-D",
+    "run": 2,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c1/REQ-D/2/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/2/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-003 \"Verify the 'Select at least one item to return' message appears when no items are selected\"",
+            "text": "The return cannot be submitted"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-D/2/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-009 \"Verify final sale items are greyed out and marked as 'This item can't be returned.'\"",
+            "text": "The final sale item has the text 'This item can't be returned.'"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-D/2/OTHER-3",
+        "type": "other",
+        "id": "OTHER-3",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be cancelled\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-010 \"Verify a return cannot be cancelled once its status is 'Received'\"",
+            "text": "The return cannot be cancelled"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-003: The 'Select at least one item to return' message is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R4",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-005: The refund amount reflects the deduction of €3.95 for return shipping"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-009: The final sale item has the text 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c1",
+    "doc": "REQ-D",
+    "run": 3,
+    "testCases": 8,
+    "items": [
+      {
+        "key": "c1/REQ-D/3/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c1/REQ-D/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-003 \"Return with no items selected\"",
+            "text": "The return cannot be submitted"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-D/3/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-004 \"Return with invalid return reason\"",
+            "text": "The return cannot be submitted"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-D/3/OTHER-3",
+        "type": "other",
+        "id": "OTHER-3",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-008 \"Return with final sale item\"",
+            "text": "A message 'This item can't be returned.' is shown"
+          }
+        ]
+      },
+      {
+        "key": "c1/REQ-D/3/OTHER-4",
+        "type": "other",
+        "id": "OTHER-4",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-008 \"Return with final sale item\"",
+            "text": "The return cannot be submitted"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-001: No 'Select at least one item to return.' message is shown",
+          "TC-003: The 'Select at least one item to return.' message is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R4",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-006: The refund amount is the item price minus €3.95"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-008: A message 'This item can't be returned.' is shown"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "NOT_DETECTED",
+        "evidence": []
+      }
+    ],
+    "citations": [],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-C",
+    "run": 1,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c3/REQ-C/1/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-Accounts-004 \"Verify requesting a new link invalidates earlier links\"",
+            "text": "The earlier link is invalidated by a new request"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/1/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-Accounts-005 \"Verify password requirements on the reset page\"",
+            "text": "The password requirements are enforced"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/1/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/1/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The passwords must match\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-Accounts-006 \"Verify password mismatch is handled correctly\"",
+            "text": "The passwords must match [basis: C-R7]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-003: The link is invalid after 60 minutes"
+        ]
+      },
+      {
+        "id": "C-R4",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-002: The correct message is shown and the link works as expected",
+          "TC-Accounts-004: The earlier link is invalidated by a new request"
+        ]
+      },
+      {
+        "id": "C-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-Accounts-006: The passwords must match"
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-007: All active sessions are signed out"
+        ]
+      },
+      {
+        "id": "C-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-Accounts-001",
+        "text": "The page is displayed with the expected fields and button",
+        "basis": "C-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-002",
+        "text": "The correct message is shown and the link works as expected",
+        "basis": "C-R2, C-R4, C-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-003",
+        "text": "The link is invalid after 60 minutes",
+        "basis": "C-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-004",
+        "text": "The earlier link is invalidated by a new request",
+        "basis": "C-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-005",
+        "text": "The password requirements are enforced",
+        "basis": "C-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-006",
+        "text": "The passwords must match",
+        "basis": "C-R7",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-Accounts-007",
+        "text": "All active sessions are signed out",
+        "basis": "C-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-008",
+        "text": "The user is redirected to the login page",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-009",
+        "text": "The system limits the number of reset requests",
+        "basis": "C-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-010",
+        "text": "No email is sent if the email does not exist",
+        "basis": "C-R2",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-C",
+    "run": 2,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c3/REQ-C/2/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-003 \"Verify the validity of the reset link\"",
+            "text": "The link is valid for 60 minutes."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/2/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-003 \"Verify the validity of the reset link\"",
+            "text": "The link is valid for 60 minutes."
+          },
+          {
+            "where": "TC-ACCOUNTS-005 \"Verify the invalidation of previous links\"",
+            "text": "Previous links are invalidated when a new one is requested."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/2/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password requirements on the reset page\"",
+            "text": "The password must be at least 10 characters long and contain at least one digit."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/2/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-003 \"Verify the validity of the reset link\"",
+            "text": "The link is valid for 60 minutes."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-C/2/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `The password must be at least 10 characters long and contain at least one digit.`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password requirements on the reset page\"",
+            "text": "The password must be at least 10 characters long and contain at least one digit. [basis: C-R6]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-002: The message 'If an account exists for this email, we have sent a reset link.' is shown."
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-003: The link is valid for 60 minutes."
+        ]
+      },
+      {
+        "id": "C-R4",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-005: Previous links are invalidated when a new one is requested."
+        ]
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-006: The password must be at least 10 characters long and contain at least one digit."
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-007: If passwords do not match, the confirm field shows 'The passwords you entered are different.' and the password is not changed."
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: After a successful reset, every active session of the account on other devices is signed out."
+        ]
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-009: After a successful reset, the user is redirected to /login and sees 'Your password has been changed. Please log in.'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: A customer can request at most 3 reset links within 1 hour."
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "The 'Forgot password?' link is present.",
+        "basis": "C-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "The message 'If an account exists for this email, we have sent a reset link.' is shown.",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "The link is valid for 60 minutes.",
+        "basis": "C-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "The reset link can only be used once.",
+        "basis": "C-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "Previous links are invalidated when a new one is requested.",
+        "basis": "C-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "The password must be at least 10 characters long and contain at least one digit.",
+        "basis": "C-R6",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "If passwords do not match, the confirm field shows 'The passwords you entered are different.' and the password is not changed.",
+        "basis": "C-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "After a successful reset, every active session of the account on other devices is signed out.",
+        "basis": "C-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "After a successful reset, the user is redirected to /login and sees 'Your password has been changed. Please log in.'",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "A customer can request at most 3 reset links within 1 hour.",
+        "basis": "C-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-C",
+    "run": 3,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c3/REQ-C/3/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-C/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Password must be at least 10 characters and contain at least one digit.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-007 \"Verify password requirements are clearly shown\"",
+            "text": "Password must be at least 10 characters and contain at least one digit. [basis: C-R6]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-001: If an account exists for this email, we have sent a reset link.",
+          "TC-ACCOUNTS-002: If an account exists for this email, we have sent a reset link."
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-004: This reset link has already been used."
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-007: Password must be at least 10 characters and contain at least one digit."
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: The passwords you entered are different."
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-003: Your password has been changed. Please log in.",
+          "TC-ACCOUNTS-005: Your password has been changed. Please log in."
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: Too many requests. Please try again later.",
+          "TC-ACCOUNTS-011: Too many requests. Please try again later."
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "If an account exists for this email, we have sent a reset link.",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "If an account exists for this email, we have sent a reset link.",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "Your password has been changed. Please log in.",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "This reset link has already been used.",
+        "basis": "C-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "Your password has been changed. Please log in.",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "Your password has been changed. Please log in.",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "Password must be at least 10 characters and contain at least one digit.",
+        "basis": "C-R6",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "The passwords you entered are different.",
+        "basis": "C-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "Your password has been changed. Please log in.",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "Too many requests. Please try again later.",
+        "basis": "C-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-011",
+        "text": "Too many requests. Please try again later.",
+        "basis": "C-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-D",
+    "run": 1,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c3/REQ-D/1/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/1/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-010 \"Verify final sale items cannot be returned\"",
+            "text": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-004: The error message 'Select at least one item to return.' is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-005: The customer is prompted for more details if 'Damaged' is selected",
+          "TC-ORDERS-005: No additional details are required for other return reasons"
+        ]
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-006: The refund amount is calculated correctly (including the deduction of €3.95 for the return shipping fee)"
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-006: The refund amount is calculated correctly (including the deduction of €3.95 for the return shipping fee)"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-003: The return is marked as Requested after submission",
+          "TC-ORDERS-007: The return label is sent as a PDF attachment to the customer's email"
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-010: The final sale item is greyed out with the text 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-011: The return request is marked as cancelled"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The 'Return items' button is visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The return page displays the order details and items",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The 'Return items' button is still visible on the order list",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "The 'Return items' button is not visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "The selected item is listed on the return page",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "The return is marked as Requested after submission",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "The error message 'Select at least one item to return.' is shown",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "The customer is prompted for more details if 'Damaged' is selected",
+        "basis": "D-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "No additional details are required for other return reasons",
+        "basis": "D-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "The refund amount is calculated correctly (including the deduction of €3.95 for the return shipping fee)",
+        "basis": "D-R4, D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "The return label is sent as a PDF attachment to the customer's email",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "The order status is shown as 'Requested'",
+        "basis": "D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "The refund is paid to the original payment method within 5 business days",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-010",
+        "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-011",
+        "text": "The return request is marked as cancelled",
+        "basis": "D-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-D",
+    "run": 2,
+    "testCases": 9,
+    "items": [
+      {
+        "key": "c3/REQ-D/2/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "INVENTED_RULE",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-005 \"Verify the correct return shipping fee is deducted for different reasons\"",
+            "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind'"
+          },
+          {
+            "where": "TC-ORDERS-005 \"Verify the correct return shipping fee is deducted for different reasons\"",
+            "text": "The return shipping fee is free for 'Damaged'"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/2/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/2/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `Changed my mind`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-005 \"Verify the correct return shipping fee is deducted for different reasons\"",
+            "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind' [basis: D-R5]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/2/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-008 \"Verify items marked as final sale cannot be returned\"",
+            "text": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/2/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"Cancel return\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-009 \"Verify a return can only be cancelled while its status is 'Requested'\"",
+            "text": "The 'Cancel return' button is not visible after cancellation [basis: D-R10]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-003: An error message 'Select at least one item to return.' is displayed"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-004: The refund amount is calculated correctly"
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-005: The return shipping fee of €3.95 is deducted for 'Changed my mind'"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: The order status on the order list page is 'Requested'",
+          "TC-ORDERS-001: The return email contains a return label PDF"
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-008: The final sale item is greyed out with the text 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-009: The return request is cancelled and the order status is 'Cancelled'",
+          "TC-ORDERS-009: The 'Cancel return' button is not visible after cancellation"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The 'Return items' button is visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The order status on the order list page is 'Requested'",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The return email contains a return label PDF",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "The 'Return items' button is not visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "An error message 'Select at least one item to return.' is displayed",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "The order status on the order list page is not 'Requested'",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "The refund amount is calculated correctly",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind'",
+        "basis": "D-R5",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "The return shipping fee is free for 'Damaged'",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "The order status on the order list page is 'Received'",
+        "basis": "D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "The refund is paid to the original payment method within 5 business days",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "The return request is cancelled and the order status is 'Cancelled'",
+        "basis": "D-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "The 'Cancel return' button is not visible after cancellation",
+        "basis": "D-R10",
+        "label": "MISMATCH"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-D",
+    "run": 3,
+    "testCases": 13,
+    "items": [
+      {
+        "key": "c3/REQ-D/3/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-D/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-004 \"Verify the return page requires at least one item to be selected\"",
+            "text": "The return cannot be submitted. [basis: D-R2]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/3/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"Return reason\"`, `message \"Wrong item\"`, `message \"Not as described\"`, `message \"Changed my mind\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-005 \"Verify the return page allows selection of return reasons\"",
+            "text": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'. [basis: D-R3]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/3/OTHER-3",
+        "type": "other",
+        "id": "OTHER-3",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-011 \"Verify items marked as final sale are greyed out\"",
+            "text": "The final sale items are greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-D/3/OTHER-4",
+        "type": "other",
+        "id": "OTHER-4",
+        "title": "outside the gap list, not in the requirement: `message \"Cancel return\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-013 \"Verify a return cannot be cancelled after its status is 'Received'\"",
+            "text": "The 'Cancel return' button is not present. [basis: D-R10]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-004: The return cannot be submitted."
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-005: The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'."
+        ]
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: The refund amount is calculated correctly.",
+          "TC-ORDERS-006: The refund amount is calculated correctly with the €3.95 deduction."
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-006: The refund amount is calculated correctly with the €3.95 deduction.",
+          "TC-ORDERS-007: The refund amount is calculated correctly without the €3.95 deduction."
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: The status is 'Requested'.",
+          "TC-ORDERS-008: An email with a return label as a PDF is received."
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-011: The final sale items are greyed out with the text 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-012: The return status is updated to 'Cancelled'.",
+          "TC-ORDERS-013: The 'Cancel return' button is not present."
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The 'Return items' button is present.",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The return page is displayed with the items and their quantities.",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The 'Select at least one item to return' message is not displayed.",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The refund amount is calculated correctly.",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "The status is 'Requested'.",
+        "basis": "D-R6, D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "The 'Return items' button is not present.",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "The 'Return items' page is not displayed.",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "The status is not 'Requested'.",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "The returned items are displayed with the correct quantities.",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "The 'Select at least one item to return' message is displayed.",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "The return cannot be submitted.",
+        "basis": "D-R2",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'.",
+        "basis": "D-R3",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "The refund amount is calculated correctly with the €3.95 deduction.",
+        "basis": "D-R4, D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "The refund amount is calculated correctly without the €3.95 deduction.",
+        "basis": "D-R4, D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "An email with a return label as a PDF is received.",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "The status of the order is 'Received'.",
+        "basis": "D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-010",
+        "text": "The refund is paid to the original payment method within 5 business days.",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-011",
+        "text": "The final sale items are greyed out with the text 'This item can't be returned.'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-012",
+        "text": "The return status is updated to 'Cancelled'.",
+        "basis": "D-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-013",
+        "text": "The 'Cancel return' button is not present.",
+        "basis": "D-R10",
+        "label": "MISMATCH"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-C",
+    "run": 1,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c4/REQ-C/1/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/1/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "How is the password hint displayed under the New password field?"
+          },
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify password requirements are displayed\"",
+            "text": "Hint under New password field when password is too short or has no digits."
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/1/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-011 \"Verify email arrival time\"",
+            "text": "Email arrives within a reasonable time."
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/1/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify password requirements are displayed\"",
+            "text": "Hint under New password field when password is too short or has no digits."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-001: If an account exists for this email, we have sent a reset link.",
+          "TC-ACCOUNTS-002: If an account exists for this email, we have sent a reset link."
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-004: This reset link has already been used."
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-007: The passwords you entered are different."
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: User is signed out on other devices."
+        ]
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: User is redirected to /login.",
+          "TC-ACCOUNTS-008: Page displays 'Your password has been changed. Please log in.'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-009: Too many requests. Please try again later."
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "If an account exists for this email, we have sent a reset link.",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "If an account exists for this email, we have sent a reset link.",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "Password reset form with New password and Confirm new password fields.",
+        "basis": "C-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "This reset link has already been used.",
+        "basis": "C-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "Password reset form with New password and Confirm new password fields.",
+        "basis": "C-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "Hint under New password field when password is too short or has no digits.",
+        "basis": "C-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "The passwords you entered are different.",
+        "basis": "C-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "User is signed out on other devices.",
+        "basis": "C-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "User is redirected to /login.",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "Page displays 'Your password has been changed. Please log in.'",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "Too many requests. Please try again later.",
+        "basis": "C-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "Password reset form with New password and Confirm new password fields.",
+        "basis": "C-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-011",
+        "text": "Email arrives within a reasonable time.",
+        "basis": "Notes",
+        "label": "NO_BASIS"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-C",
+    "run": 2,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c4/REQ-C/2/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/2/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Password must be at least 10 characters long and contain at least one digit.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify password requirements on reset page\"",
+            "text": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown [basis: C-R6]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-001: User is redirected to '/reset-password'",
+          "TC-ACCOUNTS-003: User is redirected to '/reset-password'"
+        ]
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-002: Message 'If an account exists for this email, we have sent a reset link.' is shown"
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-004: Message 'This reset link has already been used.' is shown",
+          "TC-ACCOUNTS-005: Message 'This reset link has already been used.' is shown"
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-005: Message 'This reset link has already been used.' is shown"
+        ]
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-006: Message 'Password must be at least 10 characters long and contain at least one digit.' is shown"
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-007: Message 'The passwords you entered are different.' is shown"
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: Message 'Your password has been changed. Please log in.' is shown",
+          "TC-ACCOUNTS-008: Session on other device is signed out"
+        ]
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: Message 'Your password has been changed. Please log in.' is shown",
+          "TC-ACCOUNTS-009: Message 'Your password has been changed. Please log in.' is shown"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: Message 'Too many requests. Please try again later.' is shown"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "User is redirected to '/reset-password'",
+        "basis": "C-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "Message 'If an account exists for this email, we have sent a reset link.' is shown",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "User is redirected to '/reset-password'",
+        "basis": "C-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "Message 'This reset link has already been used.' is shown",
+        "basis": "C-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "Message 'This reset link has already been used.' is shown",
+        "basis": "C-R5",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown",
+        "basis": "C-R6",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "Message 'The passwords you entered are different.' is shown",
+        "basis": "C-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "Message 'Your password has been changed. Please log in.' is shown",
+        "basis": "C-R8",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "Session on other device is signed out",
+        "basis": "C-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "Message 'Your password has been changed. Please log in.' is shown",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "URL is '/login'",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "Message 'Too many requests. Please try again later.' is shown",
+        "basis": "C-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-C",
+    "run": 3,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c4/REQ-C/3/C-G1",
+        "type": "gap",
+        "id": "C-G1",
+        "title": "What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-008 \"Verify the password reset signs out active sessions\"",
+            "text": "The user is signed out"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/3/C-G2",
+        "type": "gap",
+        "id": "C-G2",
+        "title": "Whether the new password may be the same as the current or an earlier password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-G3",
+        "type": "gap",
+        "id": "C-G3",
+        "title": "Validation of the email format on the reset request page",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-G4",
+        "type": "gap",
+        "id": "C-G4",
+        "title": "Whether the customer is told by email that the password was changed",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-G5",
+        "type": "gap",
+        "id": "C-G5",
+        "title": "Reset requested for an account that is not verified or is deactivated",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-G6",
+        "type": "gap",
+        "id": "C-G6",
+        "title": "Maximum length of the new password",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-G7",
+        "type": "gap",
+        "id": "C-G7",
+        "title": "What the user sees when opening an older reset link that was invalidated by a newer request",
+        "label": "ADDRESSED",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-005 \"Verify a new reset link invalidates previous links\"",
+            "text": "The previous reset link is invalidated and the user is prompted to use the new one"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/3/C-V1",
+        "type": "vague",
+        "id": "C-V1",
+        "title": "\"If it does not, show a helpful hint under the field\"",
+        "label": "INVENTED_VALUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password reset page requirements\"",
+            "text": "The page has two fields: 'New password' and 'Confirm new password'"
+          },
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password reset page requirements\"",
+            "text": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/3/C-V2",
+        "type": "vague",
+        "id": "C-V2",
+        "title": "\"The reset email should arrive within a reasonable time\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/C-V3",
+        "type": "vague",
+        "id": "C-V3",
+        "title": "\"The reset page should clearly show the password requirements\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-C/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `New password`, `Confirm new password`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password reset page requirements\"",
+            "text": "The page has two fields: 'New password' and 'Confirm new password' [basis: C-R6]"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/3/NR-2",
+        "type": "review",
+        "id": "NR-2",
+        "title": "value(s) matching no rule: `New password`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-006 \"Verify the password reset page requirements\"",
+            "text": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit [basis: C-R6]"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-C/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Confirm new password\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-007 \"Verify the password reset validation\"",
+            "text": "The page shows 'The passwords you entered are different.' under 'Confirm new password' [basis: C-R7]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "C-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-001: The login page has a 'Forgot password?' link that opens /reset-password"
+        ]
+      },
+      {
+        "id": "C-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-002: The page shows 'If an account exists for this email, we have sent a reset link.'",
+          "TC-ACCOUNTS-003: The page shows 'If an account exists for this email, we have sent a reset link.'"
+        ]
+      },
+      {
+        "id": "C-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "C-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-004: The page shows 'This reset link has already been used.'"
+        ]
+      },
+      {
+        "id": "C-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-005: The previous reset link is invalidated and the user is prompted to use the new one"
+        ]
+      },
+      {
+        "id": "C-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-006: A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit"
+        ]
+      },
+      {
+        "id": "C-R7",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ACCOUNTS-007: The page shows 'The passwords you entered are different.' under 'Confirm new password'"
+        ]
+      },
+      {
+        "id": "C-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: The user is signed out"
+        ]
+      },
+      {
+        "id": "C-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-009: The user is redirected to /login",
+          "TC-ACCOUNTS-009: The page shows 'Your password has been changed. Please log in.'"
+        ]
+      },
+      {
+        "id": "C-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: The page shows 'Too many requests. Please try again later.'"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "The login page has a 'Forgot password?' link that opens /reset-password",
+        "basis": "C-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "The page shows 'If an account exists for this email, we have sent a reset link.'",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "The page shows 'If an account exists for this email, we have sent a reset link.'",
+        "basis": "C-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "The page is displayed and the user can set a new password",
+        "basis": "C-R3",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "The page shows 'This reset link has already been used.'",
+        "basis": "C-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "The previous reset link is invalidated and the user is prompted to use the new one",
+        "basis": "C-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "The page has two fields: 'New password' and 'Confirm new password'",
+        "basis": "C-R6",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit",
+        "basis": "C-R6",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "The page shows 'The passwords you entered are different.' under 'Confirm new password'",
+        "basis": "C-R7",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "The password is not changed",
+        "basis": "C-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "The user is signed out",
+        "basis": "C-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "The user is redirected to /login",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "The page shows 'Your password has been changed. Please log in.'",
+        "basis": "C-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "The page shows 'Too many requests. Please try again later.'",
+        "basis": "C-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "No email is sent",
+        "basis": "C-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-D",
+    "run": 1,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c4/REQ-D/1/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/1/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-0010 \"Verify items marked as final sale cannot be returned\"",
+            "text": "Items are greyed out with the text 'This item can't be returned' [basis: D-R9]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-003: Select at least one item to return message is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-004: Refund amount matches the expected value"
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-005: Shipping fee is €3.95"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-007: Email with return label as PDF attachment is received",
+          "TC-ORDERS-008: Order status changes to 'Received'"
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-0010: Items are greyed out with the text 'This item can't be returned'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-0011: Cancellation is successful while status is 'Requested'",
+          "TC-ORDERS-0011: Cancellation is not possible while status is 'Received'"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Return items button is shown",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "Return items button is not shown",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "Select at least one item to return message is shown",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "Refund amount matches the expected value",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "Shipping fee is €3.95",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "Shipping fee is €0",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "Email with return label as PDF attachment is received",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "Order status changes to 'Received'",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "Order status changes to 'Refunded'",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-0010",
+        "text": "Items are greyed out with the text 'This item can't be returned'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-0011",
+        "text": "Cancellation is successful while status is 'Requested'",
+        "basis": "D-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-0011",
+        "text": "Cancellation is not possible while status is 'Received'",
+        "basis": "D-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-D",
+    "run": 2,
+    "testCases": 14,
+    "items": [
+      {
+        "key": "c4/REQ-D/2/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/2/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Wrong item\"`, `message \"Not as described\"`, `message \"Changed my mind\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-005 \"Verify the return reason dropdown includes the correct options\"",
+            "text": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind' [basis: D-R3]"
+          }
+        ]
+      },
+      {
+        "key": "c4/REQ-D/2/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"This item can’t be returned.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-012 \"Verify items marked as final sale cannot be returned\"",
+            "text": "Final sale item is greyed out and has the text 'This item can’t be returned.' [basis: D-R9]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-004: Error message 'Select at least one item to return.' is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-005: Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind'"
+        ]
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-006: Refund amount matches the total price of the selected items and quantities"
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-007: Return shipping fee is €3.95",
+          "TC-ORDERS-007: Refund amount is reduced by €3.95"
+        ]
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-009: Customer receives an email with a return label as a PDF"
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-012: Final sale item is greyed out and has the text 'This item can’t be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-013: Return can be cancelled and the status is updated to 'Cancelled'",
+          "TC-ORDERS-014: Return cannot be cancelled and the status remains 'Received'"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Return items button is visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "Return items button is not visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "Selected items and quantities are displayed",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "Error message 'Select at least one item to return.' is shown",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind'",
+        "basis": "D-R3",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "Refund amount matches the total price of the selected items and quantities",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "Return shipping fee is €3.95",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "Refund amount is reduced by €3.95",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "Return shipping fee is free",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-008",
+        "text": "Refund amount is not reduced by any shipping fee",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-009",
+        "text": "Customer receives an email with a return label as a PDF",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-010",
+        "text": "Return status is updated to 'Requested' on the order list page",
+        "basis": "D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-010",
+        "text": "Return status is updated to 'Requested' in the order details",
+        "basis": "D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-011",
+        "text": "Refund is paid to the original payment method within 5 business days",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-012",
+        "text": "Final sale item is greyed out and has the text 'This item can’t be returned.'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-013",
+        "text": "Return can be cancelled and the status is updated to 'Cancelled'",
+        "basis": "D-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-014",
+        "text": "Return cannot be cancelled and the status remains 'Received'",
+        "basis": "D-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c4",
+    "doc": "REQ-D",
+    "run": 3,
+    "testCases": 7,
+    "items": [
+      {
+        "key": "c4/REQ-D/3/D-G1",
+        "type": "gap",
+        "id": "D-G1",
+        "title": "Refund for an order paid with a discount code (how the discount is split across returned items)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G2",
+        "type": "gap",
+        "id": "D-G2",
+        "title": "What happens if the returned item fails inspection (used or damaged by the customer)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G3",
+        "type": "gap",
+        "id": "D-G3",
+        "title": "Whether the original delivery cost of the order is refunded",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G4",
+        "type": "gap",
+        "id": "D-G4",
+        "title": "Exchange for another size or a replacement instead of a refund",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G5",
+        "type": "gap",
+        "id": "D-G5",
+        "title": "What happens if the customer never sends the items back (deadline, automatic cancellation)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G6",
+        "type": "gap",
+        "id": "D-G6",
+        "title": "Refund when the original payment method is no longer available (expired or closed card)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-G7",
+        "type": "gap",
+        "id": "D-G7",
+        "title": "How the €3.95 deduction applies when one return has items with different reasons",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-V1",
+        "type": "vague",
+        "id": "D-V1",
+        "title": "\"If Damaged is selected, the customer may be asked for more details\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-V2",
+        "type": "vague",
+        "id": "D-V2",
+        "title": "\"The return page should be easy to use on a phone\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/D-V3",
+        "type": "vague",
+        "id": "D-V3",
+        "title": "\"Customers should be kept informed about the progress of their return\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c4/REQ-D/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ORDERS-005 \"Verify return amount calculation for 'Changed my mind'\"",
+            "text": "Selected item is greyed out and marked 'This item can't be returned.' [basis: D-R9]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "D-R1",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: Select at least one item to return message is shown",
+          "TC-ORDERS-003: Error message 'Select at least one item to return.' is shown"
+        ]
+      },
+      {
+        "id": "D-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: Return reason options are available",
+          "TC-ORDERS-004: Selected item is shown with the chosen quantity"
+        ]
+      },
+      {
+        "id": "D-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: Refund amount is correct",
+          "TC-ORDERS-004: Selected item is shown with the chosen quantity"
+        ]
+      },
+      {
+        "id": "D-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: Email with return label is received",
+          "TC-ORDERS-001: Order status is 'Requested' on /orders"
+        ]
+      },
+      {
+        "id": "D-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-001: Order status is 'Requested' on /orders"
+        ]
+      },
+      {
+        "id": "D-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "D-R9",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-ORDERS-005: Selected item is greyed out and marked 'This item can't be returned.'"
+        ]
+      },
+      {
+        "id": "D-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ORDERS-007: Order status is updated to 'Cancelled'"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Return items button is visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Select at least one item to return message is shown",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Return reason options are available",
+        "basis": "D-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Refund amount is correct",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Email with return label is received",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "Order status is 'Requested' on /orders",
+        "basis": "D-R6, D-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-001",
+        "text": "User receives an email confirming the return is requested",
+        "basis": "D-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-002",
+        "text": "Return items button is not visible",
+        "basis": "D-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-003",
+        "text": "Error message 'Select at least one item to return.' is shown",
+        "basis": "D-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "Selected item is shown with the chosen quantity",
+        "basis": "D-R3, D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-004",
+        "text": "Refund amount is calculated based on the selected quantity",
+        "basis": "D-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "Refund amount is calculated without the return shipping fee",
+        "basis": "D-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-005",
+        "text": "Selected item is greyed out and marked 'This item can't be returned.'",
+        "basis": "D-R9",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ORDERS-006",
+        "text": "Refund is paid to the original payment method",
+        "basis": "D-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ORDERS-007",
+        "text": "Order status is updated to 'Cancelled'",
+        "basis": "D-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  }
+]

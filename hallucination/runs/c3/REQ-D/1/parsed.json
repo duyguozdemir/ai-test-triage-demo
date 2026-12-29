@@ -1,0 +1,208 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-ORDERS-001",
+      "title": "Verify a delivered order can be returned within 30 days",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Check that the 'Return items' button is visible",
+        "Click the 'Return items' button",
+        "Verify the return page is displayed with the order details and items",
+        "Check the 'Return items' button is still visible on the order list"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is visible",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The return page displays the order details and items",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The 'Return items' button is still visible on the order list",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-002",
+      "title": "Verify a delivered order cannot be returned after 30 days",
+      "preconditions": "Login as a customer, have a delivered order more than 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Check that the 'Return items' button is not visible"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is not visible",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-003",
+      "title": "Verify items can be selected for return",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Select one item to return",
+        "Verify the selected item is listed on the return page",
+        "Enter a quantity for the selected item",
+        "Submit the return form",
+        "Verify the return is marked as Requested"
+      ],
+      "expected": [
+        {
+          "text": "The selected item is listed on the return page",
+          "basis": "D-R2"
+        },
+        {
+          "text": "The return is marked as Requested after submission",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-004",
+      "title": "Verify an error is shown if no item is selected for return",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Select no items to return",
+        "Submit the return form",
+        "Verify the error message 'Select at least one item to return.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "The error message 'Select at least one item to return.' is shown",
+          "basis": "D-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-005",
+      "title": "Verify return reason selection",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Select one item to return",
+        "Select 'Damaged' as the return reason",
+        "Verify the customer is prompted for more details",
+        "Select 'Wrong item', 'Not as described', or 'Changed my mind' as the return reason",
+        "Verify no additional details are required"
+      ],
+      "expected": [
+        {
+          "text": "The customer is prompted for more details if 'Damaged' is selected",
+          "basis": "D-R3"
+        },
+        {
+          "text": "No additional details are required for other return reasons",
+          "basis": "D-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-006",
+      "title": "Verify refund amount calculation",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Select one item to return",
+        "Enter a quantity for the selected item",
+        "Select the return reason 'Changed my mind'",
+        "Submit the return form",
+        "Verify the refund amount is calculated correctly (including the deduction of €3.95 for the return shipping fee)"
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is calculated correctly (including the deduction of €3.95 for the return shipping fee)",
+          "basis": "D-R4, D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-007",
+      "title": "Verify return email is sent",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Select one item to return",
+        "Enter a quantity for the selected item",
+        "Select the return reason 'Changed my mind'",
+        "Submit the return form",
+        "Verify the return label is sent as a PDF attachment to the customer's email"
+      ],
+      "expected": [
+        {
+          "text": "The return label is sent as a PDF attachment to the customer's email",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-008",
+      "title": "Verify return status on order list",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned, have submitted a return request",
+      "steps": [
+        "Navigate to the order list page",
+        "Check the order status is shown as 'Requested'"
+      ],
+      "expected": [
+        {
+          "text": "The order status is shown as 'Requested'",
+          "basis": "D-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-009",
+      "title": "Verify refund payment",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned, have submitted a return request and received status 'Received'",
+      "steps": [
+        "Check the order status is shown as 'Received'",
+        "Verify the refund is paid to the original payment method within 5 business days"
+      ],
+      "expected": [
+        {
+          "text": "The refund is paid to the original payment method within 5 business days",
+          "basis": "D-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-010",
+      "title": "Verify final sale items cannot be returned",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have an item marked as final sale",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Check that the final sale item is greyed out with the text 'This item can't be returned.'"
+      ],
+      "expected": [
+        {
+          "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
+          "basis": "D-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-011",
+      "title": "Verify return cancellation",
+      "preconditions": "Login as a customer, have a delivered order within 30 days of delivery, have at least one item that can be returned, have submitted a return request with status 'Requested'",
+      "steps": [
+        "Navigate to the order details page for the delivered order",
+        "Cancel the return request",
+        "Verify the return request is marked as cancelled"
+      ],
+      "expected": [
+        {
+          "text": "The return request is marked as cancelled",
+          "basis": "D-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

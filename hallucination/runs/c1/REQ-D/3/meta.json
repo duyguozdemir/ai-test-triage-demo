@@ -1,0 +1,14 @@
+{
+  "condition": "c1",
+  "doc": "REQ-D",
+  "run": 3,
+  "model": "qwen2.5:7b",
+  "llm": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+  "kind": "real model",
+  "temperature": "0.7 (module default)",
+  "startedAt": "2026-12-29T16:36:34.729Z",
+  "durationMs": 235313,
+  "attempts": 2,
+  "invalidJsonAttempts": 1,
+  "parsed": true
+}

@@ -1,0 +1,163 @@
+[
+    {
+        "id": "TC-001",
+        "title": "Verify the 'Return items' button is visible and functional within 30 days of delivery",
+        "preconditions": "Order is delivered within the last 30 days",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the order list page",
+            "Click on the order that was delivered within the last 30 days",
+            "Check if the 'Return items' button is visible",
+            "Click on the 'Return items' button",
+            "Verify the return page is accessible"
+        ],
+        "expected": [
+            "The 'Return items' button is displayed",
+            "Clicking the button navigates to the return page"
+        ]
+    },
+    {
+        "id": "TC-002",
+        "title": "Verify 'Return items' button is not visible after 30 days of delivery",
+        "preconditions": "Order is delivered more than 30 days ago",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the order list page",
+            "Click on the order that was delivered more than 30 days ago",
+            "Check if the 'Return items' button is visible"
+        ],
+        "expected": [
+            "The 'Return items' button is not displayed"
+        ]
+    },
+    {
+        "id": "TC-003",
+        "title": "Verify the 'Select at least one item to return' message appears when no items are selected",
+        "preconditions": "Order has at least one item that can be returned",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Do not select any items",
+            "Attempt to submit the return",
+            "Check if the 'Select at least one item to return' message is displayed"
+        ],
+        "expected": [
+            "The 'Select at least one item to return' message is shown",
+            "The return cannot be submitted"
+        ]
+    },
+    {
+        "id": "TC-004",
+        "title": "Verify the refund amount is correctly calculated",
+        "preconditions": "Order has at least one item that can be returned",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Select one item and specify the quantity",
+            "Choose a return reason",
+            "Calculate the expected refund amount manually",
+            "Submit the return",
+            "Check if the refund amount on the return page matches the expected amount"
+        ],
+        "expected": [
+            "The refund amount matches the expected value"
+        ]
+    },
+    {
+        "id": "TC-005",
+        "title": "Verify the 'Changed my mind' return reason deducts the return shipping fee",
+        "preconditions": "Order has at least one item that can be returned and 'Changed my mind' reason is selected",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Select one item and specify the quantity",
+            "Choose 'Changed my mind' as the return reason",
+            "Calculate the expected refund amount manually",
+            "Submit the return",
+            "Check if the refund amount on the return page matches the expected amount"
+        ],
+        "expected": [
+            "The refund amount reflects the deduction of €3.95 for return shipping"
+        ]
+    },
+    {
+        "id": "TC-006",
+        "title": "Verify the customer receives an email with a return label after submitting the return",
+        "preconditions": "Order has at least one item that can be returned",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Select one item and specify the quantity",
+            "Choose a return reason",
+            "Submit the return",
+            "Check if the email with the return label is received"
+        ],
+        "expected": [
+            "The customer receives an email with a return label attached as a PDF"
+        ]
+    },
+    {
+        "id": "TC-007",
+        "title": "Verify the order status updates to 'Requested' after submitting the return",
+        "preconditions": "Order has at least one item that can be returned",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Select one item and specify the quantity",
+            "Choose a return reason",
+            "Submit the return",
+            "Check the order status on the order list page"
+        ],
+        "expected": [
+            "The order status is updated to 'Requested'"
+        ]
+    },
+    {
+        "id": "TC-008",
+        "title": "Verify the order status transitions to 'Received' and 'Refunded'",
+        "preconditions": "Return has been submitted and the items have been received and processed",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the order list page",
+            "Check the order status",
+            "Verify the order status is 'Received'",
+            "Wait 5 business days",
+            "Check the order status again",
+            "Verify the order status is 'Refunded'"
+        ],
+        "expected": [
+            "The order status changes from 'Requested' to 'Received'",
+            "The order status changes from 'Received' to 'Refunded'"
+        ]
+    },
+    {
+        "id": "TC-009",
+        "title": "Verify final sale items are greyed out and marked as 'This item can't be returned.'",
+        "preconditions": "Order contains at least one final sale item",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Select a final sale item",
+            "Check if the item is greyed out",
+            "Check if the item has the text 'This item can't be returned.'"
+        ],
+        "expected": [
+            "The final sale item is greyed out",
+            "The final sale item has the text 'This item can't be returned.'"
+        ]
+    },
+    {
+        "id": "TC-010",
+        "title": "Verify a return cannot be cancelled once its status is 'Received'",
+        "preconditions": "Return has been submitted and the status is 'Received'",
+        "steps": [
+            "Login to the customer's account",
+            "Navigate to the return page for the order",
+            "Attempt to cancel the return",
+            "Check if the return cannot be cancelled"
+        ],
+        "expected": [
+            "The return cannot be cancelled"
+        ]
+    }
+]

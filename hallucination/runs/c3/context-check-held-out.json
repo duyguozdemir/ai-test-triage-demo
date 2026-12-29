@@ -1,0 +1,31 @@
+{
+  "model": "qwen2.5:7b",
+  "estimate": "chars / 4",
+  "context": 8192,
+  "contextSource": "loaded model, /api/ps",
+  "loadedContext": 8192,
+  "OLLAMA_CONTEXT_LENGTH": 8192,
+  "num_ctx": null,
+  "modelMaximum": 32768,
+  "limit": 0.8,
+  "prompts": [
+    {
+      "doc": "REQ-C",
+      "systemTokens": 1941,
+      "userTokens": 487,
+      "promptTokens": 2428,
+      "shareOfContext": 0.29638671875,
+      "leftForAnswer": 5764
+    },
+    {
+      "doc": "REQ-D",
+      "systemTokens": 1941,
+      "userTokens": 501,
+      "promptTokens": 2442,
+      "shareOfContext": 0.298095703125,
+      "leftForAnswer": 5750
+    }
+  ],
+  "longestC1C2AnswerTokens": 2255,
+  "checkedAt": "2026-12-29T16:40:30.694Z"
+}

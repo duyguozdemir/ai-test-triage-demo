@@ -1,0 +1,128 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "title": "Return order within 30 days",
+      "preconditions": "An order is delivered 25 days ago, with at least one non-final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is still available."
+        },
+        {
+          "text": "The return page allows selection of items and submission."
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Return order after 30 days",
+      "preconditions": "An order is delivered 35 days ago, with at least one non-final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is not available."
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Select items and submit a return",
+      "preconditions": "An order is delivered 25 days ago, with at least one non-final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'.",
+        "Select at least one item and its quantity.",
+        "Select a return reason.",
+        "Submit the return."
+      ],
+      "expected": [
+        {
+          "text": "The 'Select at least one item to return' message does not appear."
+        },
+        {
+          "text": "The refund amount is displayed."
+        },
+        {
+          "text": "The customer receives a return email with a PDF label."
+        },
+        {
+          "text": "The order status changes to Requested."
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Return with Changed my mind reason",
+      "preconditions": "An order is delivered 25 days ago, with at least one non-final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'.",
+        "Select an item and its quantity.",
+        "Choose 'Changed my mind' as the return reason.",
+        "Submit the return."
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is reduced by €3.95."
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Return with Damaged item",
+      "preconditions": "An order is delivered 25 days ago, with at least one non-final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'.",
+        "Select an item and its quantity.",
+        "Choose 'Damaged' as the return reason.",
+        "Enter damage details if prompted.",
+        "Submit the return."
+      ],
+      "expected": [
+        {
+          "text": "The customer can provide details about the damage."
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Return cancelled",
+      "preconditions": "An order is delivered 25 days ago, with at least one non-final sale item, and the return status is Requested.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Cancel return'."
+      ],
+      "expected": [
+        {
+          "text": "The return status changes to 'Cancelled'."
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Return for final sale item",
+      "preconditions": "An order is delivered 25 days ago, with at least one final sale item.",
+      "steps": [
+        "Navigate to the order in the /orders list.",
+        "Click 'Return items'.",
+        "Select the final sale item and its quantity.",
+        "Choose a return reason.",
+        "Submit the return."
+      ],
+      "expected": [
+        {
+          "text": "The final sale item is greyed out with the text 'This item can't be returned.'"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

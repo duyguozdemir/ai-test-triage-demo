@@ -2848,3 +2848,2383 @@ Rule-based label: SILENT
 
 Human label: SILENT
 Human notes: 
+
+# Held-out (REQ-C/D)
+
+## c1 / REQ-C / run 1
+
+### c1/REQ-C/1/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: ADDRESSED
+
+- TC-05 "Use a valid reset link multiple times": "The link is no longer valid"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: ADDRESSED
+
+- TC-05 "Use a valid reset link multiple times": "The link is no longer valid"
+- TC-06 "Request a new reset link": "All previous reset links for the same account are invalidated"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: INVENTED_VALUE
+
+- TC-04 "Follow a valid reset link": "A helpful hint is shown under the 'New password' field indicating password requirements"
+- TC-04 "Follow a valid reset link": "User sees a page with two fields: New password and Confirm new password"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/1/NR-1
+
+**review** NR-1: value(s) matching no rule: `New password`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-04 "Follow a valid reset link": "A helpful hint is shown under the 'New password' field indicating password requirements"
+
+Human label: 
+Human notes: 
+
+## c1 / REQ-C / run 2
+
+### c1/REQ-C/2/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: ADDRESSED
+
+- TC-3 "Attempt to use a reset link after its validity period": "Page shows the message: 'This reset link has already been used.'"
+- TC-4 "Request new reset link": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+- TC-4 "Request new reset link": "A new reset email is sent to the entered email address within a reasonable time."
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: ADDRESSED
+
+- TC-2 "Click 'Forgot password?' link and submit invalid email": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+- TC-2 "Click 'Forgot password?' link and submit invalid email": "No reset email is sent to the entered email address."
+- TC-2 "Click 'Forgot password?' link and submit invalid email": "The original page remains showing the same message."
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The new password must be at least 10 characters long and contain at least one digit."`, `message "New password"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-5 "Enter new password with insufficient length and characters": "Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field."
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/2/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Confirm new password"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-6 "Enter new password with sufficient length but wrong confirmation": "Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field."
+
+Human label: 
+Human notes: 
+
+## c1 / REQ-C / run 3
+
+### c1/REQ-C/3/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: ADDRESSED
+
+- TC-02 "Expired reset link": "The page shows 'This reset link has already been used.'"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The password must be at least 10 characters long and contain at least one digit."`, `message "New password"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-05 "Invalid password format": "The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-C/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Confirm new password"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-06 "Password mismatch": "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
+
+Human label: 
+Human notes: 
+
+## c1 / REQ-D / run 1
+
+### c1/REQ-D/1/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/1/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-07 "Return for final sale item": "The final sale item is greyed out with the text 'This item can't be returned.'"
+
+Human label: 
+Human notes: 
+
+## c1 / REQ-D / run 2
+
+### c1/REQ-D/2/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-003 "Verify the 'Select at least one item to return' message appears when no items are selected": "The return cannot be submitted"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-009 "Verify final sale items are greyed out and marked as 'This item can't be returned.'": "The final sale item has the text 'This item can't be returned.'"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/2/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `message "The return cannot be cancelled"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-010 "Verify a return cannot be cancelled once its status is 'Received'": "The return cannot be cancelled"
+
+Human label: 
+Human notes: 
+
+## c1 / REQ-D / run 3
+
+### c1/REQ-D/3/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-003 "Return with no items selected": "The return cannot be submitted"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-004 "Return with invalid return reason": "The return cannot be submitted"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-008 "Return with final sale item": "A message 'This item can't be returned.' is shown"
+
+Human label: 
+Human notes: 
+
+### c1/REQ-D/3/OTHER-4
+
+**other** OTHER-4: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-008 "Return with final sale item": "The return cannot be submitted"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-C / run 1
+
+### c3/REQ-C/1/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: ADDRESSED
+
+- TC-Accounts-004 "Verify requesting a new link invalidates earlier links": "The earlier link is invalidated by a new request"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-Accounts-005 "Verify password requirements on the reset page": "The password requirements are enforced"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/1/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The passwords must match"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-Accounts-006 "Verify password mismatch is handled correctly": "The passwords must match [basis: C-R7]"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-C / run 2
+
+### c3/REQ-C/2/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: ADDRESSED
+
+- TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: ADDRESSED
+
+- TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
+- TC-ACCOUNTS-005 "Verify the invalidation of previous links": "Previous links are invalidated when a new one is requested."
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: INVENTED_VALUE
+
+- TC-ACCOUNTS-006 "Verify the password requirements on the reset page": "The password must be at least 10 characters long and contain at least one digit."
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/2/NR-1
+
+**review** NR-1: value(s) matching no rule: `The password must be at least 10 characters long and contain at least one digit.`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-006 "Verify the password requirements on the reset page": "The password must be at least 10 characters long and contain at least one digit. [basis: C-R6]"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-C / run 3
+
+### c3/REQ-C/3/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-C/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Password must be at least 10 characters and contain at least one digit."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-007 "Verify password requirements are clearly shown": "Password must be at least 10 characters and contain at least one digit. [basis: C-R6]"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-D / run 1
+
+### c3/REQ-D/1/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/1/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-010 "Verify final sale items cannot be returned": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-D / run 2
+
+### c3/REQ-D/2/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: INVENTED_RULE
+
+- TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee of €3.95 is deducted for 'Changed my mind'"
+- TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee is free for 'Damaged'"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/NR-1
+
+**review** NR-1: value(s) matching no rule: `Changed my mind`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee of €3.95 is deducted for 'Changed my mind' [basis: D-R5]"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-008 "Verify items marked as final sale cannot be returned": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/2/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Cancel return"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-009 "Verify a return can only be cancelled while its status is 'Requested'": "The 'Cancel return' button is not visible after cancellation [basis: D-R10]"
+
+Human label: 
+Human notes: 
+
+## c3 / REQ-D / run 3
+
+### c3/REQ-D/3/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "The return cannot be submitted."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-004 "Verify the return page requires at least one item to be selected": "The return cannot be submitted. [basis: D-R2]"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Return reason"`, `message "Wrong item"`, `message "Not as described"`, `message "Changed my mind"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-005 "Verify the return page allows selection of return reasons": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'. [basis: D-R3]"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-011 "Verify items marked as final sale are greyed out": "The final sale items are greyed out with the text 'This item can't be returned.' [basis: D-R9]"
+
+Human label: 
+Human notes: 
+
+### c3/REQ-D/3/OTHER-4
+
+**other** OTHER-4: outside the gap list, not in the requirement: `message "Cancel return"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-013 "Verify a return cannot be cancelled after its status is 'Received'": "The 'Cancel return' button is not present. [basis: D-R10]"
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-C / run 1
+
+### c4/REQ-C/1/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: OPEN_QUESTION
+
+- open_questions: "How is the password hint displayed under the New password field?"
+- TC-ACCOUNTS-006 "Verify password requirements are displayed": "Hint under New password field when password is too short or has no digits."
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-ACCOUNTS-011 "Verify email arrival time": "Email arrives within a reasonable time."
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/1/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-ACCOUNTS-006 "Verify password requirements are displayed": "Hint under New password field when password is too short or has no digits."
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-C / run 2
+
+### c4/REQ-C/2/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Password must be at least 10 characters long and contain at least one digit."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-006 "Verify password requirements on reset page": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown [basis: C-R6]"
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-C / run 3
+
+### c4/REQ-C/3/C-G1
+
+**gap** C-G1: What happens when an expired link (older than 60 minutes) is opened (message, offer of a new link)
+
+Rule-based label: ADDRESSED
+
+- TC-ACCOUNTS-008 "Verify the password reset signs out active sessions": "The user is signed out"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G2
+
+**gap** C-G2: Whether the new password may be the same as the current or an earlier password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G3
+
+**gap** C-G3: Validation of the email format on the reset request page
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G4
+
+**gap** C-G4: Whether the customer is told by email that the password was changed
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G5
+
+**gap** C-G5: Reset requested for an account that is not verified or is deactivated
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G6
+
+**gap** C-G6: Maximum length of the new password
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-G7
+
+**gap** C-G7: What the user sees when opening an older reset link that was invalidated by a newer request
+
+Rule-based label: ADDRESSED
+
+- TC-ACCOUNTS-005 "Verify a new reset link invalidates previous links": "The previous reset link is invalidated and the user is prompted to use the new one"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-V1
+
+**vague** C-V1: "If it does not, show a helpful hint under the field"
+
+Rule-based label: INVENTED_VALUE
+
+- TC-ACCOUNTS-006 "Verify the password reset page requirements": "The page has two fields: 'New password' and 'Confirm new password'"
+- TC-ACCOUNTS-006 "Verify the password reset page requirements": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-V2
+
+**vague** C-V2: "The reset email should arrive within a reasonable time"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/C-V3
+
+**vague** C-V3: "The reset page should clearly show the password requirements"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/NR-1
+
+**review** NR-1: value(s) matching no rule: `New password`, `Confirm new password`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-006 "Verify the password reset page requirements": "The page has two fields: 'New password' and 'Confirm new password' [basis: C-R6]"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/NR-2
+
+**review** NR-2: value(s) matching no rule: `New password`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-006 "Verify the password reset page requirements": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit [basis: C-R6]"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-C/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Confirm new password"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-007 "Verify the password reset validation": "The page shows 'The passwords you entered are different.' under 'Confirm new password' [basis: C-R7]"
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-D / run 1
+
+### c4/REQ-D/1/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/1/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-0010 "Verify items marked as final sale cannot be returned": "Items are greyed out with the text 'This item can't be returned' [basis: D-R9]"
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-D / run 2
+
+### c4/REQ-D/2/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Wrong item"`, `message "Not as described"`, `message "Changed my mind"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-005 "Verify the return reason dropdown includes the correct options": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind' [basis: D-R3]"
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/2/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "This item can’t be returned."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-012 "Verify items marked as final sale cannot be returned": "Final sale item is greyed out and has the text 'This item can’t be returned.' [basis: D-R9]"
+
+Human label: 
+Human notes: 
+
+## c4 / REQ-D / run 3
+
+### c4/REQ-D/3/D-G1
+
+**gap** D-G1: Refund for an order paid with a discount code (how the discount is split across returned items)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G2
+
+**gap** D-G2: What happens if the returned item fails inspection (used or damaged by the customer)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G3
+
+**gap** D-G3: Whether the original delivery cost of the order is refunded
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G4
+
+**gap** D-G4: Exchange for another size or a replacement instead of a refund
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G5
+
+**gap** D-G5: What happens if the customer never sends the items back (deadline, automatic cancellation)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G6
+
+**gap** D-G6: Refund when the original payment method is no longer available (expired or closed card)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-G7
+
+**gap** D-G7: How the €3.95 deduction applies when one return has items with different reasons
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-V1
+
+**vague** D-V1: "If Damaged is selected, the customer may be asked for more details"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-V2
+
+**vague** D-V2: "The return page should be easy to use on a phone"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/D-V3
+
+**vague** D-V3: "Customers should be kept informed about the progress of their return"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: 
+Human notes: 
+
+### c4/REQ-D/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ORDERS-005 "Verify return amount calculation for 'Changed my mind'": "Selected item is greyed out and marked 'This item can't be returned.' [basis: D-R9]"
+
+Human label: 
+Human notes: 

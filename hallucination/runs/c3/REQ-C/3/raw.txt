@@ -1,0 +1,150 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-ACCOUNTS-001",
+      "title": "Verify customer can request a password reset",
+      "preconditions": "The user is on the login page and has forgotten their password.",
+      "steps": [
+        "Navigate to the login page.",
+        "Click the 'Forgot password?' link.",
+        "Enter a valid email in the 'Email' field.",
+        "Click the 'Send reset link' button."
+      ],
+      "expected": [
+        {"text": "If an account exists for this email, we have sent a reset link.", "basis": "C-R2"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-002",
+      "title": "Verify customer can request a password reset with an invalid email",
+      "preconditions": "The user is on the login page and has entered an invalid email.",
+      "steps": [
+        "Navigate to the login page.",
+        "Click the 'Forgot password?' link.",
+        "Enter an invalid email in the 'Email' field.",
+        "Click the 'Send reset link' button."
+      ],
+      "expected": [
+        {"text": "If an account exists for this email, we have sent a reset link.", "basis": "C-R2"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-003",
+      "title": "Verify reset link is valid for 60 minutes",
+      "preconditions": "A reset link has been sent to the customer's email.",
+      "steps": [
+        "Open the reset link within 60 minutes.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Your password has been changed. Please log in.", "basis": "C-R9"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-004",
+      "title": "Verify reset link becomes invalid after 60 minutes",
+      "preconditions": "A reset link has been sent to the customer's email.",
+      "steps": [
+        "Open the reset link more than 60 minutes after it was sent.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "This reset link has already been used.", "basis": "C-R4"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-005",
+      "title": "Verify reset link can be used only once",
+      "preconditions": "A reset link has been sent to the customer's email.",
+      "steps": [
+        "Open the reset link.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Your password has been changed. Please log in.", "basis": "C-R9"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-006",
+      "title": "Verify requesting a new reset link invalidates earlier links",
+      "preconditions": "A reset link has been sent to the customer's email and has not been used yet.",
+      "steps": [
+        "Request a new password reset.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Your password has been changed. Please log in.", "basis": "C-R9"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-007",
+      "title": "Verify password requirements are clearly shown",
+      "preconditions": "The user is on the reset password page.",
+      "steps": [
+        "Enter a password that is less than 10 characters long and does not contain a digit.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Password must be at least 10 characters and contain at least one digit.", "basis": "C-R6"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-008",
+      "title": "Verify passwords are not identical if they differ",
+      "preconditions": "The user is on the reset password page.",
+      "steps": [
+        "Enter a new password and confirm it with a different password.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "The passwords you entered are different.", "basis": "C-R7"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-009",
+      "title": "Verify password reset signs out other active sessions",
+      "preconditions": "The user has an active session on another device.",
+      "steps": [
+        "Request a password reset.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Your password has been changed. Please log in.", "basis": "C-R9"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-010",
+      "title": "Verify customer cannot request more than 3 reset links in an hour",
+      "preconditions": "The customer has requested 3 reset links in the last hour.",
+      "steps": [
+        "Request a new password reset.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Too many requests. Please try again later.", "basis": "C-R10"}
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-011",
+      "title": "Verify multiple reset emails are not sent within an hour",
+      "preconditions": "The customer has requested 3 reset links in the last hour.",
+      "steps": [
+        "Request a new password reset.",
+        "Enter a new password and confirm it.",
+        "Click the 'Change password' button."
+      ],
+      "expected": [
+        {"text": "Too many requests. Please try again later.", "basis": "C-R10"}
+      ]
+    }
+  ],
+  "open_questions": []
+}
+```

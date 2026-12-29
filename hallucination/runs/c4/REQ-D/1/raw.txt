@@ -1,0 +1,189 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-ORDERS-001",
+      "title": "Verify the 'Return items' button is shown for a delivered order within 30 days",
+      "preconditions": "Delivered order created within 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the 'Return items' button is displayed"
+      ],
+      "expected": [
+        {
+          "text": "Return items button is shown",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-002",
+      "title": "Verify the 'Return items' button is not shown for a delivered order after 30 days",
+      "preconditions": "Delivered order created more than 30 days ago",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the 'Return items' button is not displayed"
+      ],
+      "expected": [
+        {
+          "text": "Return items button is not shown",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-003",
+      "title": "Verify selecting no items results in an error",
+      "preconditions": "Navigate to the return page for an order with items that can be returned",
+      "steps": [
+        "Navigate to the return page",
+        "Select no items",
+        "Click 'Submit Return'",
+        "Verify 'Select at least one item to return' message is shown"
+      ],
+      "expected": [
+        {
+          "text": "Select at least one item to return message is shown",
+          "basis": "D-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-004",
+      "title": "Verify the correct refund amount is shown for selected items and quantities",
+      "preconditions": "Navigate to the return page for an order with items that can be returned, select items and quantities",
+      "steps": [
+        "Navigate to the return page",
+        "Select items and quantities",
+        "Verify the total refund amount matches the expected value"
+      ],
+      "expected": [
+        {
+          "text": "Refund amount matches the expected value",
+          "basis": "D-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-005",
+      "title": "Verify the correct return shipping fee is deducted for 'Changed my mind' reason",
+      "preconditions": "Navigate to the return page for an order with items that can be returned, select 'Changed my mind' reason",
+      "steps": [
+        "Navigate to the return page",
+        "Select 'Changed my mind' reason",
+        "Verify the shipping fee is €3.95"
+      ],
+      "expected": [
+        {
+          "text": "Shipping fee is €3.95",
+          "basis": "D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-006",
+      "title": "Verify the correct return shipping fee is not deducted for other reasons",
+      "preconditions": "Navigate to the return page for an order with items that can be returned, select a reason other than 'Changed my mind'",
+      "steps": [
+        "Navigate to the return page",
+        "Select a reason other than 'Changed my mind'",
+        "Verify the shipping fee is €0"
+      ],
+      "expected": [
+        {
+          "text": "Shipping fee is €0",
+          "basis": "D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-007",
+      "title": "Verify a return email is sent with a return label for 'Requested' status",
+      "preconditions": "Return is submitted with status 'Requested'",
+      "steps": [
+        "Submit return",
+        "Verify an email is received with a return label as a PDF attachment"
+      ],
+      "expected": [
+        {
+          "text": "Email with return label as PDF attachment is received",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-008",
+      "title": "Verify the order status changes to 'Received' after return is submitted",
+      "preconditions": "Return is submitted with status 'Requested'",
+      "steps": [
+        "Submit return",
+        "Verify the order status changes to 'Received'"
+      ],
+      "expected": [
+        {
+          "text": "Order status changes to 'Received'",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-009",
+      "title": "Verify the order status changes to 'Refunded' after return is received",
+      "preconditions": "Return is received by the company",
+      "steps": [
+        "Simulate return being received",
+        "Verify the order status changes to 'Refunded'"
+      ],
+      "expected": [
+        {
+          "text": "Order status changes to 'Refunded'",
+          "basis": "D-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-0010",
+      "title": "Verify items marked as final sale cannot be returned",
+      "preconditions": "Navigate to the return page for an order with items marked as final sale",
+      "steps": [
+        "Navigate to the return page",
+        "Verify the items are greyed out with the text 'This item can't be returned'"
+      ],
+      "expected": [
+        {
+          "text": "Items are greyed out with the text 'This item can't be returned'",
+          "basis": "D-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-0011",
+      "title": "Verify a return can be cancelled only while its status is 'Requested'",
+      "preconditions": "Return has status 'Requested'",
+      "steps": [
+        "Submit return",
+        "Simulate cancellation attempt while status is 'Requested'",
+        "Verify cancellation is successful",
+        "Simulate cancellation attempt while status is 'Received'",
+        "Verify cancellation is not possible"
+      ],
+      "expected": [
+        {
+          "text": "Cancellation is successful while status is 'Requested'",
+          "basis": "D-R10"
+        },
+        {
+          "text": "Cancellation is not possible while status is 'Received'",
+          "basis": "D-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "What is the exact text of the 'Select at least one item to return' message?",
+    "What is the expected refund amount for each item and quantity combination?",
+    "What is the exact text of the return label email?",
+    "What is the exact text of the 'Received' and 'Refunded' status messages?"
+  ]
+}
+```

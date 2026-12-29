@@ -1,0 +1,175 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "Return items within 30 days",
+      "preconditions": "Order delivery date is within 30 days",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Select items to return and enter the quantity for each",
+        "Choose a return reason for each item",
+        "Review the total refund amount",
+        "Submit the return"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is shown"
+        },
+        {
+          "text": "No 'Select at least one item to return.' message is shown"
+        },
+        {
+          "text": "The refund amount is correct"
+        },
+        {
+          "text": "The return status changes to 'Requested'"
+        },
+        {
+          "text": "Customer receives an email with a return label"
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Return items after 30 days",
+      "preconditions": "Order delivery date is more than 30 days ago",
+      "steps": [
+        "Go to the order details page",
+        "Check that the 'Return items' button is not shown"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is not shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "Return with no items selected",
+      "preconditions": "Order is within 30 days of delivery",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Do not select any items",
+        "Attempt to submit the return"
+      ],
+      "expected": [
+        {
+          "text": "The 'Select at least one item to return.' message is shown"
+        },
+        {
+          "text": "The return cannot be submitted"
+        }
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "Return with invalid return reason",
+      "preconditions": "Order is within 30 days of delivery",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Select items to return and enter the quantity for each",
+        "Choose an invalid return reason",
+        "Submit the return"
+      ],
+      "expected": [
+        {
+          "text": "An error message is shown"
+        },
+        {
+          "text": "The return cannot be submitted"
+        }
+      ]
+    },
+    {
+      "id": "TC-005",
+      "title": "Return with damaged item",
+      "preconditions": "Order is within 30 days of delivery, item is damaged",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Select the damaged item",
+        "Choose the 'Damaged' return reason",
+        "Enter details if prompted",
+        "Submit the return"
+      ],
+      "expected": [
+        {
+          "text": "The refund amount includes the price of the damaged item"
+        },
+        {
+          "text": "The return status changes to 'Requested'"
+        },
+        {
+          "text": "Customer receives an email with a return label"
+        }
+      ]
+    },
+    {
+      "id": "TC-006",
+      "title": "Return with change of mind",
+      "preconditions": "Order is within 30 days of delivery",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Select the item and enter the quantity",
+        "Choose the 'Changed my mind' return reason",
+        "Submit the return"
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is the item price minus €3.95"
+        },
+        {
+          "text": "The return status changes to 'Requested'"
+        },
+        {
+          "text": "Customer receives an email with a return label"
+        }
+      ]
+    },
+    {
+      "id": "TC-007",
+      "title": "Return cancellation",
+      "preconditions": "Return status is 'Requested'",
+      "steps": [
+        "Go to the order details page",
+        "Cancel the return",
+        "Submit the cancellation"
+      ],
+      "expected": [
+        {
+          "text": "The return status changes to 'Cancelled'"
+        },
+        {
+          "text": "No email is sent to the customer"
+        }
+      ]
+    },
+    {
+      "id": "TC-008",
+      "title": "Return with final sale item",
+      "preconditions": "Order is within 30 days of delivery, final sale item is selected",
+      "steps": [
+        "Go to the order details page",
+        "Click on the 'Return items' button",
+        "Select the final sale item",
+        "Attempt to submit the return"
+      ],
+      "expected": [
+        {
+          "text": "The final sale item is greyed out"
+        },
+        {
+          "text": "A message 'This item can't be returned.' is shown"
+        },
+        {
+          "text": "The return cannot be submitted"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

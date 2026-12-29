@@ -1,0 +1,123 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-ORDERS-001",
+      "title": "Verify user can return an order within 30 days",
+      "preconditions": "User has a delivered order within 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select at least one item to return",
+        "Choose a return reason",
+        "Review the refund amount",
+        "Submit the return",
+        "Verify the status of the order on the /orders page is 'Requested'",
+        "Verify the user receives an email with a return label as a PDF"
+      ],
+      "expected": [
+        {"text": "Return items button is visible", "basis": "D-R1"},
+        {"text": "Select at least one item to return message is shown", "basis": "D-R2"},
+        {"text": "Return reason options are available", "basis": "D-R3"},
+        {"text": "Refund amount is correct", "basis": "D-R4"},
+        {"text": "Email with return label is received", "basis": "D-R6"},
+        {"text": "Order status is 'Requested' on /orders", "basis": "D-R6, D-R7"},
+        {"text": "User receives an email confirming the return is requested", "basis": "D-R6"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-002",
+      "title": "Verify user cannot return an order after 30 days",
+      "preconditions": "User has a delivered order after 30 days of delivery",
+      "steps": [
+        "Navigate to the order details page",
+        "Attempt to click on the 'Return items' button"
+      ],
+      "expected": [
+        {"text": "Return items button is not visible", "basis": "D-R1"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-003",
+      "title": "Verify error message when no items are selected",
+      "preconditions": "User navigates to the return page for an order",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select no items to return",
+        "Attempt to submit the return"
+      ],
+      "expected": [
+        {"text": "Error message 'Select at least one item to return.' is shown", "basis": "D-R2"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-004",
+      "title": "Verify return reason selection and quantity",
+      "preconditions": "User navigates to the return page for an order with selectable items",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select one item to return",
+        "Choose a return reason",
+        "Enter a quantity",
+        "Submit the return"
+      ],
+      "expected": [
+        {"text": "Selected item is shown with the chosen quantity", "basis": "D-R3, D-R4"},
+        {"text": "Refund amount is calculated based on the selected quantity", "basis": "D-R4"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-005",
+      "title": "Verify return amount calculation for 'Changed my mind'",
+      "preconditions": "User navigates to the return page for an order with a final sale item",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select a final sale item",
+        "Choose 'Changed my mind' as the return reason",
+        "Enter a quantity",
+        "Submit the return"
+      ],
+      "expected": [
+        {"text": "Refund amount is calculated without the return shipping fee", "basis": "D-R5"},
+        {"text": "Selected item is greyed out and marked 'This item can't be returned.'", "basis": "D-R9"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-006",
+      "title": "Verify refund payment after 'Received' status",
+      "preconditions": "User has a return with 'Received' status",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the order status is 'Received'",
+        "Wait for 5 business days",
+        "Check the order status"
+      ],
+      "expected": [
+        {"text": "Refund is paid to the original payment method", "basis": "D-R8"}
+      ]
+    },
+    {
+      "id": "TC-ORDERS-007",
+      "title": "Verify return cancellation",
+      "preconditions": "User has a return with 'Requested' status",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the order status is 'Requested'",
+        "Click on the 'Cancel return' button",
+        "Confirm the cancellation"
+      ],
+      "expected": [
+        {"text": "Order status is updated to 'Cancelled'", "basis": "D-R10"}
+      ]
+    }
+  ],
+  "open_questions": [
+    "What is the exact wording of the 'Select at least one item to return.' error message?",
+    "How is the 'Changed my mind' return reason processed if the customer does not enter a quantity?",
+    "What happens if the customer cancels a return after the refund has been paid?"
+  ]
+}
+```

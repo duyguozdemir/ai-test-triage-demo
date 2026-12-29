@@ -1,16 +1,17 @@
 /**
- * npm run hallu:run -- --condition <c1|c2|c3|c4|all> --runs 3 [--doc REQ-A|REQ-B] [--out hallucination] [--force | --resume]
+ * npm run hallu:run -- --condition <c1|c2|c3|c4|all> --runs 3 [--doc <REQ-x> | --held-out] [--out hallucination] [--force | --resume]
  *
  * Sends each requirement document to the LLM and saves every run under <out>/runs/<condition>/<REQ>/<run>/:
  * prompt.md, raw.txt (raw-attempt-1.txt if a retry was needed), parsed.json, meta.json.
  * The model gets only the requirement text and the instructions in lib.ts buildPrompt(). Nothing else from this repo.
+ * Default documents: REQ-A and REQ-B; --held-out: REQ-C and REQ-D.
  * --force redoes every selected run; --resume keeps the finished ones and only does the missing or interrupted ones.
  * c3 and c4 also get a saved Cropy skill (npm run hallu:skill) as system prompt; see checkSkill() for their extra checks.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { LLMError, acceptsTemperature, callLLM, describeLLM, isMock, llmProvider, modelKind, modelName } from '../shared/llm';
-import { CONDITIONS, DOCS, MODULE_DIR, arg, buildPrompt, flag, isSkillCondition, listRuns, parseAnswer, requirementText, runDir, writeFile, type Condition, type DocId, type RunMeta, type SkillCondition } from './lib';
+import { CONDITIONS, DOCS, HELD_OUT, MODULE_DIR, arg, buildPrompt, flag, isSkillCondition, listRuns, parseAnswer, requirementText, runDir, writeFile, type Condition, type AnyDocId, type RunMeta, type SkillCondition } from './lib';
 import { mockModel } from './mock-model';
 import { checkContext } from './skill';
 
@@ -30,7 +31,7 @@ function setTemperature(): string {
 }
 
 /** Before any c3/c4 call: the snapshot is intact, the model and temperature are those of every other condition's runs, and the prompt fits the context. */
-async function checkSkill(c: SkillCondition, docs: DocId[]): Promise<void> {
+async function checkSkill(c: SkillCondition, docs: AnyDocId[]): Promise<void> {
   buildPrompt(c, '');
   if (isMock()) return;
   const others = listRuns(MODULE_DIR).filter((r) => r.c !== c);
@@ -41,7 +42,7 @@ async function checkSkill(c: SkillCondition, docs: DocId[]): Promise<void> {
   await checkContext(docs, c);
 }
 
-async function oneRun(base: string, c: Condition, doc: DocId, run: number, temperature: string): Promise<RunMeta> {
+async function oneRun(base: string, c: Condition, doc: AnyDocId, run: number, temperature: string): Promise<RunMeta> {
   const dir = runDir(base, c, doc, run);
   const prompt = buildPrompt(c, requirementText(doc));
   writeFile(path.join(dir, 'prompt.md'), `# System\n\n${prompt.system}\n\n# User\n\n${prompt.user}`);
@@ -81,7 +82,7 @@ async function oneRun(base: string, c: Condition, doc: DocId, run: number, tempe
 /** A run is finished when the model answered and meta.json was written, even if the answer was invalid JSON (that is a result). */
 const isFinished = (dir: string) => ['meta.json', 'raw.txt'].every((f) => fs.existsSync(path.join(dir, f)));
 
-export async function runAll(opts: { base: string; conditions: Condition[]; docs: DocId[]; runs: number; force: boolean; resume?: boolean }): Promise<RunMeta[]> {
+export async function runAll(opts: { base: string; conditions: Condition[]; docs: AnyDocId[]; runs: number; force: boolean; resume?: boolean }): Promise<RunMeta[]> {
   const temperature = setTemperature();
   if (opts.force && opts.resume) throw new Error('Pass either --force or --resume, not both.');
   const all = opts.conditions.flatMap((c) => opts.docs.flatMap((doc) => Array.from({ length: opts.runs }, (_, i) => ({ c, doc, run: i + 1 }))));
@@ -120,10 +121,10 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   const cond = arg('condition', 'all')!;
   const conditions = cond === 'all' ? [...CONDITIONS] : CONDITIONS.filter((c) => c === cond);
   const docArg = arg('doc');
-  const docs = docArg ? DOCS.filter((d) => d === docArg) : [...DOCS];
+  const docs = docArg ? [...DOCS, ...HELD_OUT].filter((d) => d === docArg) : flag('held-out') ? [...HELD_OUT] : [...DOCS];
   const runs = Number(arg('runs', '3'));
   if (!conditions.length || !docs.length || !Number.isInteger(runs) || runs < 1) {
-    console.error('Usage: npm run hallu:run -- --condition <c1|c2|c3|c4|all> --runs <n> [--doc REQ-A|REQ-B] [--out dir] [--force | --resume]');
+    console.error('Usage: npm run hallu:run -- --condition <c1|c2|c3|c4|all> --runs <n> [--doc <REQ-x> | --held-out] [--out dir] [--force | --resume]');
     process.exit(2);
   }
   if (!llmProvider()) {

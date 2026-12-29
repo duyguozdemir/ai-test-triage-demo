@@ -1,0 +1,95 @@
+[
+    {
+        "id": "TC-001",
+        "title": "Customer returns an order within 30 days",
+        "preconditions": "Customer has a delivered order from more than 0 days but less than 30 days ago.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click 'Return items' button.",
+            "Select items to return and enter quantities.",
+            "Choose return reasons for each item.",
+            "Submit the return request."
+        ],
+        "expected": [
+            "Return page is displayed with items and quantities pre-filled from the order details.",
+            "Return reasons dropdowns are available for each item.",
+            "Return shipping fee is not applied for any return reason.",
+            "Refund amount is calculated correctly.",
+            "Return request is submitted successfully.",
+            "Customer receives an email with a return label as a PDF and the return status changes to Requested."
+        ]
+    },
+    {
+        "id": "TC-002",
+        "title": "Customer returns an order after 30 days",
+        "preconditions": "Customer has a delivered order 31 days after delivery.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click 'Return items' button.",
+        ],
+        "expected": [
+            "Return page is not displayed, and 'Return items' button is not available.",
+            "Customer is informed that returns are not allowed after 30 days."
+        ]
+    },
+    {
+        "id": "TC-003",
+        "title": "Customer selects no items for return",
+        "preconditions": "Customer has a delivered order and is on the return page.",
+        "steps": [
+            "Navigate to the return page.",
+            "Do not select any items.",
+            "Attempt to submit the return request."
+        ],
+        "expected": [
+            "Error message 'Select at least one item to return.' is displayed.",
+            "Return request cannot be submitted."
+        ]
+    },
+    {
+        "id": "TC-004",
+        "title": "Customer returns an item marked as final sale",
+        "preconditions": "Customer has a delivered order with at least one final sale item.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click 'Return items' button.",
+            "Select a final sale item.",
+            "Attempt to submit the return request."
+        ],
+        "expected": [
+            "Return page displays the final sale item as greyed out with 'This item can't be returned.' message.",
+            "Return request cannot be submitted for the final sale item."
+        ]
+    },
+    {
+        "id": "TC-005",
+        "title": "Customer cancels a return request",
+        "preconditions": "Customer has submitted a return request with status Requested.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click 'Cancel return' button.",
+            "Confirm cancellation."
+        ],
+        "expected": [
+            "Return request is cancelled and status changes to 'Not returned'.",
+            "Customer is informed of the cancellation."
+        ]
+    },
+    {
+        "id": "TC-006",
+        "title": "Customer returns an item with 'Changed my mind'",
+        "preconditions": "Customer has a delivered order with at least one item.",
+        "steps": [
+            "Navigate to the order details page.",
+            "Click 'Return items' button.",
+            "Select an item to return.",
+            "Choose 'Changed my mind' as the return reason.",
+            "Submit the return request."
+        ],
+        "expected": [
+            "Return page displays the 'Changed my mind' return reason with €3.95 deduction from the refund amount.",
+            "Refund amount is calculated with deduction.",
+            "Return request is submitted successfully."
+        ]
+    }
+]

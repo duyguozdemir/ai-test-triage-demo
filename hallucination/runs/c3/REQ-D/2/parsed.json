@@ -1,0 +1,203 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-ORDERS-001",
+      "title": "Verify a delivered order can be returned within 30 days of delivery",
+      "preconditions": "Customer has a delivered order less than 30 days old",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Verify the 'Return items' button is visible",
+        "Select one item and enter a quantity",
+        "Select a return reason (Damaged, Wrong item, Not as described, or Changed my mind)",
+        "Verify the refund amount is calculated correctly",
+        "Click 'Submit return'",
+        "Verify the order status on the order list page is 'Requested'",
+        "Check the return email for the return label PDF"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is visible",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The order status on the order list page is 'Requested'",
+          "basis": "D-R6"
+        },
+        {
+          "text": "The return email contains a return label PDF",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-002",
+      "title": "Verify a delivered order cannot be returned after 30 days of delivery",
+      "preconditions": "Customer has a delivered order more than 30 days old",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the 'Return items' button is not visible",
+        "Verify there is no option to select items or enter quantities"
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is not visible",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-003",
+      "title": "Verify the return page requires at least one item to be selected",
+      "preconditions": "Customer has a delivered order less than 30 days old",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select no items",
+        "Click 'Submit return'",
+        "Verify an error message 'Select at least one item to return.' is displayed",
+        "Verify the order status on the order list page is not 'Requested'"
+      ],
+      "expected": [
+        {
+          "text": "An error message 'Select at least one item to return.' is displayed",
+          "basis": "D-R2"
+        },
+        {
+          "text": "The order status on the order list page is not 'Requested'",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-004",
+      "title": "Verify the refund amount is calculated correctly for selected items",
+      "preconditions": "Customer has a delivered order less than 30 days old with items to return",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select one item and enter a quantity",
+        "Select a return reason (Damaged, Wrong item, Not as described, or Changed my mind)",
+        "Verify the refund amount is calculated correctly",
+        "Click 'Submit return'",
+        "Verify the order status on the order list page is 'Requested'"
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is calculated correctly",
+          "basis": "D-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-005",
+      "title": "Verify the correct return shipping fee is deducted for different reasons",
+      "preconditions": "Customer has a delivered order less than 30 days old with items to return",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select one item and enter a quantity",
+        "Select return reason 'Changed my mind'",
+        "Verify the return shipping fee of €3.95 is deducted from the refund",
+        "Select return reason 'Damaged'",
+        "Verify the return shipping fee is free",
+        "Click 'Submit return'",
+        "Verify the order status on the order list page is 'Requested'"
+      ],
+      "expected": [
+        {
+          "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind'",
+          "basis": "D-R5"
+        },
+        {
+          "text": "The return shipping fee is free for 'Damaged'",
+          "basis": "D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-006",
+      "title": "Verify the order status changes to 'Received' after submitting the return",
+      "preconditions": "Customer has a delivered order less than 30 days old with items to return",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select one item and enter a quantity",
+        "Select a return reason",
+        "Verify the refund amount is calculated correctly",
+        "Click 'Submit return'",
+        "Verify the order status on the order list page is 'Received'"
+      ],
+      "expected": [
+        {
+          "text": "The order status on the order list page is 'Received'",
+          "basis": "D-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-007",
+      "title": "Verify the refund is paid within 5 business days after the status changes to 'Received'",
+      "preconditions": "Customer has a delivered order less than 30 days old with items to return",
+      "steps": [
+        "Navigate to the order details page",
+        "Click on the 'Return items' button",
+        "Select one item and enter a quantity",
+        "Select a return reason",
+        "Verify the refund amount is calculated correctly",
+        "Click 'Submit return'",
+        "Verify the order status on the order list page is 'Received'",
+        "Wait 5 business days",
+        "Verify the refund is paid to the original payment method"
+      ],
+      "expected": [
+        {
+          "text": "The refund is paid to the original payment method within 5 business days",
+          "basis": "D-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-008",
+      "title": "Verify items marked as final sale cannot be returned",
+      "preconditions": "Customer has a delivered order with a final sale item less than 30 days old",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the 'Return items' button is visible",
+        "Select the final sale item and enter a quantity",
+        "Verify the final sale item is greyed out with the text 'This item can't be returned.'",
+        "Select a return reason",
+        "Verify the return page does not allow submission"
+      ],
+      "expected": [
+        {
+          "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
+          "basis": "D-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-009",
+      "title": "Verify a return can only be cancelled while its status is 'Requested'",
+      "preconditions": "Customer has a delivered order less than 30 days old with a return request",
+      "steps": [
+        "Navigate to the order details page",
+        "Verify the order status is 'Requested'",
+        "Click on the 'Cancel return' button",
+        "Verify the return request is cancelled and the order status is 'Cancelled'",
+        "Verify the 'Cancel return' button is not visible after cancellation"
+      ],
+      "expected": [
+        {
+          "text": "The return request is cancelled and the order status is 'Cancelled'",
+          "basis": "D-R10"
+        },
+        {
+          "text": "The 'Cancel return' button is not visible after cancellation",
+          "basis": "D-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

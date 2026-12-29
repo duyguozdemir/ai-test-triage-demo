@@ -15,8 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { modelName } from '../shared/llm';
 import {
-  C3_OUTPUT, DOCS, MODULE_DIR, SKILL_BRANCH, arg, buildPrompt, flag, hasKeyword, isSkillCondition, listRuns, literals, loadTruth,
-  requirementText, sha256, skillMeta, skillSnapshot, writeFile, type DocId, type SkillCondition,
+  C3_OUTPUT, DOCS, HELD_OUT, MODULE_DIR, SKILL_BRANCH, arg, buildPrompt, flag, hasKeyword, isSkillCondition, listRuns, literals, loadTruth,
+  requirementText, sha256, skillMeta, skillSnapshot, writeFile, type AnyDocId, type DocId, type SkillCondition,
 } from './lib';
 
 const SKILL_PATH = 'skills/test-case-generator';
@@ -149,7 +149,7 @@ const LIMIT = 0.8;
  * Stops a real c3 run if a prompt needs more than 80% of the context Ollama really uses. Nothing is truncated.
  * The model's own maximum (32k for qwen2.5) is reported but never used as the limit: the server default can be far smaller.
  */
-export async function checkContext(docs: DocId[], c: SkillCondition = 'c3'): Promise<void> {
+export async function checkContext(docs: AnyDocId[], c: SkillCondition = 'c3'): Promise<void> {
   const root = (process.env.OPENAI_BASE_URL ?? '').replace(/\/+$/, '').replace(/\/v1$/, '');
   const model = modelName();
   const api = async (p: string, body?: unknown): Promise<any> => {
@@ -175,7 +175,7 @@ export async function checkContext(docs: DocId[], c: SkillCondition = 'c3'): Pro
     return { doc, systemTokens: tokens(p.system), userTokens: tokens(p.user), promptTokens: t, shareOfContext: context ? t / context : null, leftForAnswer: context ? context - t : null };
   });
   const longestEarlierAnswer = Math.max(0, ...listRuns(MODULE_DIR).filter((r) => r.c === 'c1' || r.c === 'c2').map((r) => tokens(fs.readFileSync(path.join(r.dir, 'raw.txt'), 'utf8'))));
-  writeFile(path.join(MODULE_DIR, 'runs', c, 'context-check.json'), JSON.stringify({
+  writeFile(path.join(MODULE_DIR, 'runs', c, docs.some((d) => (HELD_OUT as readonly string[]).includes(d)) ? 'context-check-held-out.json' : 'context-check.json'), JSON.stringify({
     model, estimate: 'chars / 4', context: context ?? null, contextSource: source, loadedContext: loaded ?? null, OLLAMA_CONTEXT_LENGTH: env ?? null,
     num_ctx: numCtx ?? null, modelMaximum: modelMax ?? null, limit: LIMIT, prompts, longestC1C2AnswerTokens: longestEarlierAnswer, checkedAt: new Date().toISOString(),
   }, null, 2) + '\n');

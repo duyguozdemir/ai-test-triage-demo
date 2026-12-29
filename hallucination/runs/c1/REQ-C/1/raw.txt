@@ -1,0 +1,130 @@
+[
+    {
+        "id": "TC-01",
+        "title": "Click 'Forgot password?' link on login page",
+        "preconditions": "User is on the login page",
+        "steps": [
+            "Click 'Forgot password?' link",
+            "Verify the user is redirected to '/reset-password'"
+        ],
+        "expected": [
+            "User sees a page with one field: Email, and a 'Send reset link' button"
+        ]
+    },
+    {
+        "id": "TC-02",
+        "title": "Enter an existing email and click 'Send reset link'",
+        "preconditions": "User is on the '/reset-password' page",
+        "steps": [
+            "Enter an existing email in the 'Email' field",
+            "Click 'Send reset link'",
+            "Verify the message 'If an account exists for this email, we have sent a reset link.' is shown"
+        ],
+        "expected": [
+            "A reset link is sent to the email address"
+        ]
+    },
+    {
+        "id": "TC-03",
+        "title": "Enter a non-existing email and click 'Send reset link'",
+        "preconditions": "User is on the '/reset-password' page",
+        "steps": [
+            "Enter a non-existing email in the 'Email' field",
+            "Click 'Send reset link'",
+            "Verify the message 'If an account exists for this email, we have sent a reset link.' is shown"
+        ],
+        "expected": [
+            "No reset link is sent"
+        ]
+    },
+    {
+        "id": "TC-04",
+        "title": "Follow a valid reset link",
+        "preconditions": "A valid reset link has been sent to the user's email",
+        "steps": [
+            "Click the valid reset link in the email",
+            "Verify the user is redirected to the password reset page"
+        ],
+        "expected": [
+            "User sees a page with two fields: New password and Confirm new password",
+            "A helpful hint is shown under the 'New password' field indicating password requirements"
+        ]
+    },
+    {
+        "id": "TC-05",
+        "title": "Use a valid reset link multiple times",
+        "preconditions": "A valid reset link has been sent to the user's email and used once",
+        "steps": [
+            "Click the same reset link again",
+            "Verify the message 'This reset link has already been used.' is shown"
+        ],
+        "expected": [
+            "The link is no longer valid"
+        ]
+    },
+    {
+        "id": "TC-06",
+        "title": "Request a new reset link",
+        "preconditions": "A valid reset link has been sent to the user's email and used",
+        "steps": [
+            "Click 'Send reset link' again",
+            "Verify a new reset link is sent"
+        ],
+        "expected": [
+            "All previous reset links for the same account are invalidated"
+        ]
+    },
+    {
+        "id": "TC-07",
+        "title": "Password reset with valid input",
+        "preconditions": "User has a valid reset link",
+        "steps": [
+            "Enter a valid new password in the 'New password' field",
+            "Enter the same password in the 'Confirm new password' field",
+            "Click 'Submit'",
+            "Verify the message 'Your password has been changed. Please log in.' is shown"
+        ],
+        "expected": [
+            "User is redirected to '/login'",
+            "Every active session of the account on other devices is signed out"
+        ]
+    },
+    {
+        "id": "TC-08",
+        "title": "Password reset with invalid input",
+        "preconditions": "User has a valid reset link",
+        "steps": [
+            "Enter a password less than 10 characters in the 'New password' field",
+            "Enter the same password in the 'Confirm new password' field",
+            "Click 'Submit'",
+            "Verify the message 'The passwords you entered are different.' is shown under 'Confirm new password'"
+        ],
+        "expected": [
+            "Password is not changed"
+        ]
+    },
+    {
+        "id": "TC-09",
+        "title": "Exceed the request limit",
+        "preconditions": "User has requested 3 reset links in the last hour",
+        "steps": [
+            "Attempt to request a 4th reset link",
+            "Verify the message 'Too many requests. Please try again later.' is shown"
+        ],
+        "expected": [
+            "No reset link is sent"
+        ]
+    },
+    {
+        "id": "TC-10",
+        "title": "Check email receipt",
+        "preconditions": "A valid reset link has been sent to the user's email",
+        "steps": [
+            "Check the email for the reset link",
+            "Verify the reset link is in the email"
+        ],
+        "expected": [
+            "The reset link is valid for 60 minutes"
+        ]
+    }
+]

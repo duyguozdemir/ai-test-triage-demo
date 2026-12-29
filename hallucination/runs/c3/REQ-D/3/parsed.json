@@ -1,0 +1,256 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-ORDERS-001",
+      "title": "Verify a delivered order can be returned within 30 days",
+      "preconditions": "The order was delivered within the last 30 days.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Check the 'Return items' button is present.",
+        "Click the 'Return items' button.",
+        "Check the 'Return items' page is displayed with the items and their quantities.",
+        "Select one item to return.",
+        "Check the 'Select at least one item to return' message is not displayed.",
+        "Select a return reason for the item.",
+        "Check the refund amount is calculated correctly.",
+        "Submit the return.",
+        "Check the status is 'Requested'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is present.",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The return page is displayed with the items and their quantities.",
+          "basis": "D-R2"
+        },
+        {
+          "text": "The 'Select at least one item to return' message is not displayed.",
+          "basis": "D-R2"
+        },
+        {
+          "text": "The refund amount is calculated correctly.",
+          "basis": "D-R4"
+        },
+        {
+          "text": "The status is 'Requested'.",
+          "basis": "D-R6, D-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-002",
+      "title": "Verify a delivered order cannot be returned after 30 days",
+      "preconditions": "The order was delivered more than 30 days ago.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Check the 'Return items' button is not present.",
+        "Click the 'Return items' button.",
+        "Check the 'Return items' page is not displayed.",
+        "Check the status is not 'Requested'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Return items' button is not present.",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The 'Return items' page is not displayed.",
+          "basis": "D-R1"
+        },
+        {
+          "text": "The status is not 'Requested'.",
+          "basis": "D-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-003",
+      "title": "Verify the return page displays the correct items and quantities",
+      "preconditions": "The order contains multiple items.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Check the returned items are displayed with the correct quantities."
+      ],
+      "expected": [
+        {
+          "text": "The returned items are displayed with the correct quantities.",
+          "basis": "D-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-004",
+      "title": "Verify the return page requires at least one item to be selected",
+      "preconditions": "The order contains multiple items, none of which are marked as final sale.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Check the 'Select at least one item to return' message is displayed.",
+        "Check the return cannot be submitted."
+      ],
+      "expected": [
+        {
+          "text": "The 'Select at least one item to return' message is displayed.",
+          "basis": "D-R2"
+        },
+        {
+          "text": "The return cannot be submitted.",
+          "basis": "D-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-005",
+      "title": "Verify the return page allows selection of return reasons",
+      "preconditions": "The order contains multiple items, none of which are marked as final sale.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Select one item to return.",
+        "Check the 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'.",
+          "basis": "D-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-006",
+      "title": "Verify the return page calculates the refund amount correctly",
+      "preconditions": "The order contains multiple items, none of which are marked as final sale.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Select one item to return.",
+        "Select the 'Changed my mind' return reason.",
+        "Check the refund amount is calculated correctly with the €3.95 deduction."
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is calculated correctly with the €3.95 deduction.",
+          "basis": "D-R4, D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-007",
+      "title": "Verify the return page displays the correct refund amount for other return reasons",
+      "preconditions": "The order contains multiple items, none of which are marked as final sale.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Select one item to return.",
+        "Select the 'Damaged' return reason.",
+        "Check the refund amount is calculated correctly without the €3.95 deduction."
+      ],
+      "expected": [
+        {
+          "text": "The refund amount is calculated correctly without the €3.95 deduction.",
+          "basis": "D-R4, D-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-008",
+      "title": "Verify the customer receives an email with a return label after submitting the return",
+      "preconditions": "The order contains multiple items, none of which are marked as final sale.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Return items' button.",
+        "Select one item to return.",
+        "Select the 'Changed my mind' return reason.",
+        "Submit the return.",
+        "Check an email with a return label as a PDF is received."
+      ],
+      "expected": [
+        {
+          "text": "An email with a return label as a PDF is received.",
+          "basis": "D-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-009",
+      "title": "Verify the status updates to 'Received' after the return is processed",
+      "preconditions": "The return has been submitted and the returned items have been received.",
+      "steps": [
+        "Navigate to the order list page.",
+        "Check the status of the order is 'Received'."
+      ],
+      "expected": [
+        {
+          "text": "The status of the order is 'Received'.",
+          "basis": "D-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-010",
+      "title": "Verify the refund is paid to the original payment method within 5 business days",
+      "preconditions": "The order has been returned and the status is 'Received'.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Check the refund is paid to the original payment method within 5 business days."
+      ],
+      "expected": [
+        {
+          "text": "The refund is paid to the original payment method within 5 business days.",
+          "basis": "D-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-011",
+      "title": "Verify items marked as final sale are greyed out",
+      "preconditions": "The order contains at least one final sale item.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Check the final sale items are greyed out with the text 'This item can't be returned.'"
+      ],
+      "expected": [
+        {
+          "text": "The final sale items are greyed out with the text 'This item can't be returned.'",
+          "basis": "D-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-012",
+      "title": "Verify a return can be cancelled only while its status is 'Requested'",
+      "preconditions": "The return status is 'Requested'.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Click the 'Cancel return' button.",
+        "Check the return status is updated to 'Cancelled'."
+      ],
+      "expected": [
+        {
+          "text": "The return status is updated to 'Cancelled'.",
+          "basis": "D-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-ORDERS-013",
+      "title": "Verify a return cannot be cancelled after its status is 'Received'",
+      "preconditions": "The return status is 'Received'.",
+      "steps": [
+        "Navigate to the order details page.",
+        "Check the 'Cancel return' button is not present.",
+        "Check the return status is not updated to 'Cancelled'."
+      ],
+      "expected": [
+        {
+          "text": "The 'Cancel return' button is not present.",
+          "basis": "D-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}
