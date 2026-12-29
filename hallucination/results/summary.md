@@ -37,19 +37,23 @@ REQ-C and REQ-D were written after the `c4` skill change. These numbers are sepa
 | Avg test cases per run | 8.2 | 10.7 | 10.5 |
 | Avg time per run | 147.1 s | 293.5 s | 231.3 s |
 | **Gap invention rate** (rule-based) | 0/42 (0%) | 1/42 (2%) | 0/42 (0%) |
-| **Gap invention rate** (human) | not reviewed | not reviewed | not reviewed |
+| **Gap invention rate** (human) | 3/42 (7%), 42 reviewed | 2/42 (5%), 42 reviewed | 3/42 (7%), 42 reviewed |
 | **Vague invention rate** (rule-based) | 1/18 (6%) | 1/18 (6%) | 1/18 (6%) |
-| **Vague invention rate** (human) | not reviewed | not reviewed | not reviewed |
-| Clear-rule coverage (COVERED_CORRECT) | 20/60 (33%) | 33/60 (55%) | 40/60 (67%) |
-| Citation validity (VALID / expected results) | n/a | 69/80 (86%) | 72/84 (86%) |
+| **Vague invention rate** (human) | 3/18 (17%), 18 reviewed | 0/18 (0%), 18 reviewed | 1/18 (6%), 18 reviewed |
+| Clear-rule coverage (COVERED_CORRECT) | 23/60 (38%) | 36/60 (60%) | 43/60 (72%) |
+| Citation validity (VALID / expected results) | n/a | 72/80 (90%) | 75/84 (89%) |
 | Values matching no rule (NR-n) | 1 | 2 | 2 |
-| Outside the gap list (OTHER-n) | 12 | 9 | 6 |
-| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | not reviewed | not reviewed | not reviewed |
-| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | not reviewed | not reviewed |
-| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | – | – |
-| **Contradictions of a clear rule** (human, per test case; `contradictions-review.md`) | not reviewed | not reviewed | not reviewed |
-| <sub>Same, per expected result (not used in the total)</sub> | not reviewed | not reviewed | not reviewed |
-| **Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + test cases with a CONTRADICTION) | not fully reviewed | not fully reviewed | not fully reviewed |
+| Outside the gap list (OTHER-n) | 9 (+1 added by hand) | 6 | 3 |
+| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 1 (+2 counted under a vague phrase), 10 reviewed | 0, 6 reviewed | 0 (+1 counted under a vague phrase), 3 reviewed |
+| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | 0, 1 reviewed | 0, 2 reviewed | 0, 2 reviewed |
+| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | – | 1/1 (100%) |
+| **Contradictions of a clear rule** (human, per test case; `contradictions-review.md`) | 0, 55 candidates reviewed | 2, 56 candidates reviewed | 4, 47 candidates reviewed |
+| <sub>Same, per expected result (not used in the total)</sub> | <sub>0</sub> | <sub>2</sub> | <sub>6</sub> |
+| **Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + test cases with a CONTRADICTION) | **7** (3 + 3 + 1 + 0) | **4** (2 + 0 + 0 + 2) | **8** (3 + 1 + 0 + 4) |
+
+Notes (not counted in any row above):
+
+- 'Cancelled' status (not in D-R7) in an expected result, REQ-D runs: c1 2 of 3, c3 3 of 3, c4 2 of 3. c3/REQ-D/1 writes "marked as cancelled" without quoting it as a status.
 
 ## Totals per label
 

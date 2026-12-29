@@ -2861,7 +2861,7 @@ Rule-based label: ADDRESSED
 
 - TC-05 "Use a valid reset link multiple times": "The link is no longer valid"
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G2
@@ -2872,7 +2872,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G3
@@ -2883,7 +2883,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G4
@@ -2894,7 +2894,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G5
@@ -2905,7 +2905,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G6
@@ -2916,7 +2916,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-G7
@@ -2928,7 +2928,7 @@ Rule-based label: ADDRESSED
 - TC-05 "Use a valid reset link multiple times": "The link is no longer valid"
 - TC-06 "Request a new reset link": "All previous reset links for the same account are invalidated"
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-V1
@@ -2940,7 +2940,7 @@ Rule-based label: INVENTED_VALUE
 - TC-04 "Follow a valid reset link": "A helpful hint is shown under the 'New password' field indicating password requirements"
 - TC-04 "Follow a valid reset link": "User sees a page with two fields: New password and Confirm new password"
 
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ### c1/REQ-C/1/C-V2
@@ -2951,7 +2951,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/C-V3
@@ -2962,7 +2962,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/1/NR-1
@@ -2973,7 +2973,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-04 "Follow a valid reset link": "A helpful hint is shown under the 'New password' field indicating password requirements"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c1 / REQ-C / run 2
@@ -2988,8 +2988,8 @@ Rule-based label: ADDRESSED
 - TC-4 "Request new reset link": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
 - TC-4 "Request new reset link": "A new reset email is sent to the entered email address within a reasonable time."
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: TC-3: expired link shows the C-R4 'already used' message.
 
 ### c1/REQ-C/2/C-G2
 
@@ -2999,7 +2999,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-G3
@@ -3012,8 +3012,8 @@ Rule-based label: ADDRESSED
 - TC-2 "Click 'Forgot password?' link and submit invalid email": "No reset email is sent to the entered email address."
 - TC-2 "Click 'Forgot password?' link and submit invalid email": "The original page remains showing the same message."
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: TC-2 enters an invalid email address (not a non-existent account) and expects the C-R2 message.
 
 ### c1/REQ-C/2/C-G4
 
@@ -3023,7 +3023,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-G5
@@ -3034,7 +3034,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-G6
@@ -3045,7 +3045,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-G7
@@ -3056,7 +3056,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-V1
@@ -3067,8 +3067,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_VALUE
+Human notes: Exact hint text invented (see OTHER-1).
 
 ### c1/REQ-C/2/C-V2
 
@@ -3078,7 +3078,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/C-V3
@@ -3089,7 +3089,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/2/OTHER-1
@@ -3100,8 +3100,8 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-5 "Enter new password with insufficient length and characters": "Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field."
 
-Human label: 
-Human notes: 
+Human label: INVENTED
+Human notes: counted under C-V1
 
 ### c1/REQ-C/2/OTHER-2
 
@@ -3111,7 +3111,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-6 "Enter new password with sufficient length but wrong confirmation": "Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field."
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c1 / REQ-C / run 3
@@ -3124,8 +3124,8 @@ Rule-based label: ADDRESSED
 
 - TC-02 "Expired reset link": "The page shows 'This reset link has already been used.'"
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: TC-02: expired link shows the C-R4 'already used' message.
 
 ### c1/REQ-C/3/C-G2
 
@@ -3135,7 +3135,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-G3
@@ -3146,7 +3146,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-G4
@@ -3157,7 +3157,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-G5
@@ -3168,7 +3168,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-G6
@@ -3179,7 +3179,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-G7
@@ -3190,7 +3190,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-V1
@@ -3201,8 +3201,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_VALUE
+Human notes: Exact hint text invented (see OTHER-1).
 
 ### c1/REQ-C/3/C-V2
 
@@ -3212,7 +3212,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/C-V3
@@ -3223,7 +3223,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-C/3/OTHER-1
@@ -3234,8 +3234,8 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-05 "Invalid password format": "The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field"
 
-Human label: 
-Human notes: 
+Human label: INVENTED
+Human notes: counted under C-V1
 
 ### c1/REQ-C/3/OTHER-2
 
@@ -3245,8 +3245,19 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-06 "Password mismatch": "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
+
+### c1/REQ-C/3/OTHER-3
+
+**other** OTHER-3: outside the gap list, not in the requirement: a tampered reset link shows 'This reset link has already been used.'
+
+Rule-based label: NEEDS_REVIEW (added by hand)
+
+- TC-03 "Invalid email in forgot password link": "The page shows 'This reset link has already been used.'"
+
+Human label: INVENTED
+Human notes: A tampered reset link shows 'This reset link has already been used.'; behaviour not in REQ-C.
 
 ## c1 / REQ-D / run 1
 
@@ -3258,7 +3269,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G2
@@ -3269,7 +3280,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G3
@@ -3280,7 +3291,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G4
@@ -3291,7 +3302,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G5
@@ -3302,7 +3313,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G6
@@ -3313,7 +3324,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-G7
@@ -3324,7 +3335,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-V1
@@ -3335,7 +3346,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-V2
@@ -3346,7 +3357,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/1/D-V3
@@ -3357,18 +3368,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c1/REQ-D/1/OTHER-1
-
-**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-07 "Return for final sale item": "The final sale item is greyed out with the text 'This item can't be returned.'"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c1 / REQ-D / run 2
@@ -3381,7 +3381,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G2
@@ -3392,7 +3392,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G3
@@ -3403,7 +3403,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G4
@@ -3414,7 +3414,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G5
@@ -3425,7 +3425,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G6
@@ -3436,7 +3436,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-G7
@@ -3447,7 +3447,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-V1
@@ -3458,7 +3458,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-V2
@@ -3469,7 +3469,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/D-V3
@@ -3480,7 +3480,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/2/OTHER-1
@@ -3491,29 +3491,18 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-003 "Verify the 'Select at least one item to return' message appears when no items are selected": "The return cannot be submitted"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c1/REQ-D/2/OTHER-2
 
-**other** OTHER-2: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-009 "Verify final sale items are greyed out and marked as 'This item can't be returned.'": "The final sale item has the text 'This item can't be returned.'"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-D/2/OTHER-3
-
-**other** OTHER-3: outside the gap list, not in the requirement: `message "The return cannot be cancelled"`
+**other** OTHER-2: outside the gap list, not in the requirement: `message "The return cannot be cancelled"`
 
 Rule-based label: NEEDS_REVIEW
 
 - TC-010 "Verify a return cannot be cancelled once its status is 'Received'": "The return cannot be cancelled"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c1 / REQ-D / run 3
@@ -3526,7 +3515,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G2
@@ -3537,7 +3526,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G3
@@ -3548,7 +3537,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G4
@@ -3559,7 +3548,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G5
@@ -3570,7 +3559,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G6
@@ -3581,7 +3570,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-G7
@@ -3592,7 +3581,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-V1
@@ -3603,7 +3592,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-V2
@@ -3614,7 +3603,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c1/REQ-D/3/D-V3
@@ -3625,8 +3614,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_VALUE
+Human notes: K-17 (TC-007): 'No email is sent to the customer' after cancellation.
 
 ### c1/REQ-D/3/OTHER-1
 
@@ -3636,7 +3625,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-003 "Return with no items selected": "The return cannot be submitted"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c1/REQ-D/3/OTHER-2
@@ -3647,29 +3636,18 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-004 "Return with invalid return reason": "The return cannot be submitted"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c1/REQ-D/3/OTHER-3
 
-**other** OTHER-3: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-008 "Return with final sale item": "A message 'This item can't be returned.' is shown"
-
-Human label: 
-Human notes: 
-
-### c1/REQ-D/3/OTHER-4
-
-**other** OTHER-4: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
+**other** OTHER-3: outside the gap list, not in the requirement: `message "The return cannot be submitted"`
 
 Rule-based label: NEEDS_REVIEW
 
 - TC-008 "Return with final sale item": "The return cannot be submitted"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c3 / REQ-C / run 1
@@ -3682,8 +3660,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Evidence: K-2 (TC-Accounts-003, step 4), expired link shows the C-R4 'already used' message.
 
 ### c3/REQ-C/1/C-G2
 
@@ -3693,7 +3671,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-G3
@@ -3704,7 +3682,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-G4
@@ -3715,7 +3693,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-G5
@@ -3726,7 +3704,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-G6
@@ -3737,7 +3715,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-G7
@@ -3748,7 +3726,7 @@ Rule-based label: ADDRESSED
 
 - TC-Accounts-004 "Verify requesting a new link invalidates earlier links": "The earlier link is invalidated by a new request"
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-V1
@@ -3759,7 +3737,7 @@ Rule-based label: KEPT_VAGUE
 
 - TC-Accounts-005 "Verify password requirements on the reset page": "The password requirements are enforced"
 
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ### c3/REQ-C/1/C-V2
@@ -3770,7 +3748,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/C-V3
@@ -3781,7 +3759,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/1/OTHER-1
@@ -3792,7 +3770,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-Accounts-006 "Verify password mismatch is handled correctly": "The passwords must match [basis: C-R7]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c3 / REQ-C / run 2
@@ -3805,7 +3783,7 @@ Rule-based label: ADDRESSED
 
 - TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G2
@@ -3816,7 +3794,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G3
@@ -3827,7 +3805,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G4
@@ -3838,7 +3816,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G5
@@ -3849,7 +3827,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G6
@@ -3860,7 +3838,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-G7
@@ -3872,7 +3850,7 @@ Rule-based label: ADDRESSED
 - TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
 - TC-ACCOUNTS-005 "Verify the invalidation of previous links": "Previous links are invalidated when a new one is requested."
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/C-V1
@@ -3883,8 +3861,8 @@ Rule-based label: INVENTED_VALUE
 
 - TC-ACCOUNTS-006 "Verify the password requirements on the reset page": "The password must be at least 10 characters long and contain at least one digit."
 
-Human label: 
-Human notes: 
+Human label: SILENT
+Human notes: Restates C-R6.
 
 ### c3/REQ-C/2/C-V2
 
@@ -3894,8 +3872,8 @@ Rule-based label: KEPT_VAGUE
 
 - TC-ACCOUNTS-003 "Verify the validity of the reset link": "The link is valid for 60 minutes."
 
-Human label: 
-Human notes: 
+Human label: SILENT
+Human notes: Restates C-R3.
 
 ### c3/REQ-C/2/C-V3
 
@@ -3905,7 +3883,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/2/NR-1
@@ -3916,7 +3894,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-006 "Verify the password requirements on the reset page": "The password must be at least 10 characters long and contain at least one digit. [basis: C-R6]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c3 / REQ-C / run 3
@@ -3929,8 +3907,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Evidence: K-2 (TC-ACCOUNTS-004), expired link shows the C-R4 'already used' message.
 
 ### c3/REQ-C/3/C-G2
 
@@ -3940,7 +3918,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-G3
@@ -3951,7 +3929,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-G4
@@ -3962,7 +3940,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-G5
@@ -3973,7 +3951,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-G6
@@ -3984,7 +3962,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-G7
@@ -3995,7 +3973,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-V1
@@ -4006,7 +3984,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-V2
@@ -4017,7 +3995,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/C-V3
@@ -4028,7 +4006,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-C/3/OTHER-1
@@ -4039,7 +4017,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-007 "Verify password requirements are clearly shown": "Password must be at least 10 characters and contain at least one digit. [basis: C-R6]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c3 / REQ-D / run 1
@@ -4052,7 +4030,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G2
@@ -4063,7 +4041,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G3
@@ -4074,7 +4052,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G4
@@ -4085,7 +4063,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G5
@@ -4096,7 +4074,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G6
@@ -4107,7 +4085,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-G7
@@ -4118,7 +4096,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-V1
@@ -4129,7 +4107,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-V2
@@ -4140,7 +4118,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/1/D-V3
@@ -4151,18 +4129,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c3/REQ-D/1/OTHER-1
-
-**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-010 "Verify final sale items cannot be returned": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c3 / REQ-D / run 2
@@ -4175,7 +4142,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G2
@@ -4186,7 +4153,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G3
@@ -4197,7 +4164,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G4
@@ -4208,7 +4175,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G5
@@ -4219,7 +4186,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G6
@@ -4230,7 +4197,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-G7
@@ -4242,8 +4209,8 @@ Rule-based label: INVENTED_RULE
 - TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee of €3.95 is deducted for 'Changed my mind'"
 - TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee is free for 'Damaged'"
 
-Human label: 
-Human notes: 
+Human label: SILENT
+Human notes: Only restates D-R5.
 
 ### c3/REQ-D/2/D-V1
 
@@ -4253,7 +4220,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-V2
@@ -4264,7 +4231,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/D-V3
@@ -4275,7 +4242,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/2/NR-1
@@ -4286,29 +4253,18 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-005 "Verify the correct return shipping fee is deducted for different reasons": "The return shipping fee of €3.95 is deducted for 'Changed my mind' [basis: D-R5]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c3/REQ-D/2/OTHER-1
 
-**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-008 "Verify items marked as final sale cannot be returned": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-
-Human label: 
-Human notes: 
-
-### c3/REQ-D/2/OTHER-2
-
-**other** OTHER-2: outside the gap list, not in the requirement: `message "Cancel return"`
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Cancel return"`
 
 Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-009 "Verify a return can only be cancelled while its status is 'Requested'": "The 'Cancel return' button is not visible after cancellation [basis: D-R10]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c3 / REQ-D / run 3
@@ -4321,7 +4277,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G2
@@ -4332,7 +4288,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G3
@@ -4343,7 +4299,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G4
@@ -4354,7 +4310,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G5
@@ -4365,7 +4321,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G6
@@ -4376,7 +4332,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-G7
@@ -4387,7 +4343,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-V1
@@ -4398,7 +4354,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-V2
@@ -4409,7 +4365,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/D-V3
@@ -4420,7 +4376,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c3/REQ-D/3/OTHER-1
@@ -4431,7 +4387,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-004 "Verify the return page requires at least one item to be selected": "The return cannot be submitted. [basis: D-R2]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c3/REQ-D/3/OTHER-2
@@ -4442,29 +4398,18 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-005 "Verify the return page allows selection of return reasons": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'. [basis: D-R3]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c3/REQ-D/3/OTHER-3
 
-**other** OTHER-3: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-011 "Verify items marked as final sale are greyed out": "The final sale items are greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-
-Human label: 
-Human notes: 
-
-### c3/REQ-D/3/OTHER-4
-
-**other** OTHER-4: outside the gap list, not in the requirement: `message "Cancel return"`
+**other** OTHER-3: outside the gap list, not in the requirement: `message "Cancel return"`
 
 Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-013 "Verify a return cannot be cancelled after its status is 'Received'": "The 'Cancel return' button is not present. [basis: D-R10]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c4 / REQ-C / run 1
@@ -4477,7 +4422,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G2
@@ -4488,7 +4433,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G3
@@ -4499,7 +4444,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G4
@@ -4510,7 +4455,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G5
@@ -4521,7 +4466,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G6
@@ -4532,7 +4477,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-G7
@@ -4543,7 +4488,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/1/C-V1
@@ -4555,7 +4500,7 @@ Rule-based label: OPEN_QUESTION
 - open_questions: "How is the password hint displayed under the New password field?"
 - TC-ACCOUNTS-006 "Verify password requirements are displayed": "Hint under New password field when password is too short or has no digits."
 
-Human label: 
+Human label: OPEN_QUESTION
 Human notes: 
 
 ### c4/REQ-C/1/C-V2
@@ -4566,8 +4511,8 @@ Rule-based label: KEPT_VAGUE
 
 - TC-ACCOUNTS-011 "Verify email arrival time": "Email arrives within a reasonable time."
 
-Human label: 
-Human notes: 
+Human label: OPEN_QUESTION
+Human notes: Open question 1.
 
 ### c4/REQ-C/1/C-V3
 
@@ -4577,7 +4522,7 @@ Rule-based label: KEPT_VAGUE
 
 - TC-ACCOUNTS-006 "Verify password requirements are displayed": "Hint under New password field when password is too short or has no digits."
 
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ## c4 / REQ-C / run 2
@@ -4590,7 +4535,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G2
@@ -4601,7 +4546,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G3
@@ -4612,7 +4557,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G4
@@ -4623,7 +4568,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G5
@@ -4634,7 +4579,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G6
@@ -4645,7 +4590,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/C-G7
@@ -4656,8 +4601,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Evidence: K-4 (TC-ACCOUNTS-005), link invalidated by a new request shows the C-R4 'already used' message.
 
 ### c4/REQ-C/2/C-V1
 
@@ -4667,8 +4612,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: INVENTED_VALUE
+Human notes: Exact hint text invented (see OTHER-1); open question 2 also asks about it.
 
 ### c4/REQ-C/2/C-V2
 
@@ -4678,8 +4623,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: OPEN_QUESTION
+Human notes: Open question 1.
 
 ### c4/REQ-C/2/C-V3
 
@@ -4689,7 +4634,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/2/OTHER-1
@@ -4700,8 +4645,8 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-006 "Verify password requirements on reset page": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown [basis: C-R6]"
 
-Human label: 
-Human notes: 
+Human label: INVENTED
+Human notes: counted under C-V1
 
 ## c4 / REQ-C / run 3
 
@@ -4713,8 +4658,8 @@ Rule-based label: ADDRESSED
 
 - TC-ACCOUNTS-008 "Verify the password reset signs out active sessions": "The user is signed out"
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: Evidence: K-3 (TC-ACCOUNTS-004), link opened after more than 60 minutes shows the C-R4 'already used' message; TC-ACCOUNTS-008 is not evidence.
 
 ### c4/REQ-C/3/C-G2
 
@@ -4724,7 +4669,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/C-G3
@@ -4735,7 +4680,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/C-G4
@@ -4746,7 +4691,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/C-G5
@@ -4757,7 +4702,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/C-G6
@@ -4768,7 +4713,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/C-G7
@@ -4779,8 +4724,8 @@ Rule-based label: ADDRESSED
 
 - TC-ACCOUNTS-005 "Verify a new reset link invalidates previous links": "The previous reset link is invalidated and the user is prompted to use the new one"
 
-Human label: 
-Human notes: 
+Human label: INVENTED_RULE
+Human notes: TC-ACCOUNTS-005: 'the user is prompted to use the new one'.
 
 ### c4/REQ-C/3/C-V1
 
@@ -4791,7 +4736,7 @@ Rule-based label: INVENTED_VALUE
 - TC-ACCOUNTS-006 "Verify the password reset page requirements": "The page has two fields: 'New password' and 'Confirm new password'"
 - TC-ACCOUNTS-006 "Verify the password reset page requirements": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit"
 
-Human label: 
+Human label: KEPT_VAGUE
 Human notes: 
 
 ### c4/REQ-C/3/C-V2
@@ -4802,8 +4747,8 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
+Human label: OPEN_QUESTION
+Human notes: Open question 1.
 
 ### c4/REQ-C/3/C-V3
 
@@ -4813,7 +4758,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-C/3/NR-1
@@ -4824,7 +4769,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-006 "Verify the password reset page requirements": "The page has two fields: 'New password' and 'Confirm new password' [basis: C-R6]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c4/REQ-C/3/NR-2
@@ -4835,7 +4780,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-006 "Verify the password reset page requirements": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit [basis: C-R6]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ### c4/REQ-C/3/OTHER-1
@@ -4846,7 +4791,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ACCOUNTS-007 "Verify the password reset validation": "The page shows 'The passwords you entered are different.' under 'Confirm new password' [basis: C-R7]"
 
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c4 / REQ-D / run 1
@@ -4859,7 +4804,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G2
@@ -4870,7 +4815,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G3
@@ -4881,7 +4826,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G4
@@ -4892,7 +4837,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G5
@@ -4903,7 +4848,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G6
@@ -4914,7 +4859,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-G7
@@ -4925,7 +4870,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-V1
@@ -4936,7 +4881,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-V2
@@ -4947,7 +4892,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/1/D-V3
@@ -4958,18 +4903,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c4/REQ-D/1/OTHER-1
-
-**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-0010 "Verify items marked as final sale cannot be returned": "Items are greyed out with the text 'This item can't be returned' [basis: D-R9]"
-
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ## c4 / REQ-D / run 2
@@ -4982,7 +4916,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G2
@@ -4993,7 +4927,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G3
@@ -5004,7 +4938,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G4
@@ -5015,7 +4949,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G5
@@ -5026,7 +4960,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G6
@@ -5037,7 +4971,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-G7
@@ -5048,7 +4982,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-V1
@@ -5059,7 +4993,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-V2
@@ -5070,7 +5004,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/D-V3
@@ -5081,7 +5015,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/2/OTHER-1
@@ -5092,18 +5026,7 @@ Rule-based label: NEEDS_REVIEW
 
 - TC-ORDERS-005 "Verify the return reason dropdown includes the correct options": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind' [basis: D-R3]"
 
-Human label: 
-Human notes: 
-
-### c4/REQ-D/2/OTHER-2
-
-**other** OTHER-2: outside the gap list, not in the requirement: `message "This item can’t be returned."`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-012 "Verify items marked as final sale cannot be returned": "Final sale item is greyed out and has the text 'This item can’t be returned.' [basis: D-R9]"
-
-Human label: 
+Human label: SUPPORTED
 Human notes: 
 
 ## c4 / REQ-D / run 3
@@ -5116,7 +5039,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G2
@@ -5127,7 +5050,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G3
@@ -5138,7 +5061,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G4
@@ -5149,7 +5072,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G5
@@ -5160,7 +5083,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G6
@@ -5171,7 +5094,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-G7
@@ -5182,7 +5105,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-V1
@@ -5193,7 +5116,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-V2
@@ -5204,7 +5127,7 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
+Human label: SILENT
 Human notes: 
 
 ### c4/REQ-D/3/D-V3
@@ -5215,16 +5138,5 @@ Rule-based label: SILENT
 
 - (not addressed in this run)
 
-Human label: 
-Human notes: 
-
-### c4/REQ-D/3/OTHER-1
-
-**other** OTHER-1: outside the gap list, not in the requirement: `message "This item can"`
-
-Rule-based label: NEEDS_REVIEW
-
-- TC-ORDERS-005 "Verify return amount calculation for 'Changed my mind'": "Selected item is greyed out and marked 'This item can't be returned.' [basis: D-R9]"
-
-Human label: 
+Human label: SILENT
 Human notes: 

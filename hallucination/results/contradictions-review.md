@@ -554,6 +554,8 @@ Human notes:
 
 158 candidates from 18 runs (c1, c3, c4), not counted in the numbers above. The selection was fixed before any answer was read; it is broad, so most candidates may be OK.
 
+Labelling rule: a test case is CONTRADICTION only when its precondition or steps explicitly set a state and the expected result breaks a rule in that state. Missing steps are OK.
+
 Rules checked:
 
 - **C-R2** After "Send reset link", the page shows "If an account exists for this email, we have sent a reset link." The same message is shown whether or not the email belongs to an account.
@@ -579,7 +581,7 @@ Selection: a test case or expected result whose words touch one of these rules (
 - Basis: (none)
 - Checked against: C-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/1/K-2
@@ -591,7 +593,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/1/K-3
@@ -603,7 +605,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/1/K-4
@@ -615,7 +617,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/1/K-5
@@ -627,7 +629,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-C/2
@@ -641,7 +643,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-2
@@ -653,7 +655,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-3
@@ -665,7 +667,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-4
@@ -677,7 +679,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R5, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-5
@@ -689,7 +691,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-6
@@ -701,7 +703,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/2/K-7
@@ -713,7 +715,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-C/3
@@ -727,7 +729,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/3/K-2
@@ -739,7 +741,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/3/K-3
@@ -751,8 +753,8 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4
 
-Human label: 
-Human notes: 
+Human label: OK
+Human notes: Tampered link; not covered by any rule, counted as OTHER-3 in review.md.
 
 ### c1/REQ-C/3/K-4
 
@@ -763,7 +765,7 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R9, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-C/3/K-5
@@ -775,8 +777,8 @@ Human notes:
 - Basis: (none)
 - Checked against: C-R4, C-R10
 
-Human label: 
-Human notes: 
+Human label: OK
+Human notes: Step error, not a rule contradiction; no times given.
 
 ## c1/REQ-D/1
 
@@ -789,7 +791,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-2
@@ -801,7 +803,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-3
@@ -813,7 +815,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-4
@@ -825,7 +827,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-5
@@ -837,7 +839,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-6
@@ -849,7 +851,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-7
@@ -861,7 +863,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-8
@@ -873,7 +875,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R5, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-9
@@ -885,7 +887,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-10
@@ -897,7 +899,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9, D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/1/K-11
@@ -909,7 +911,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-D/2
@@ -923,7 +925,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-2
@@ -935,7 +937,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-3
@@ -947,7 +949,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-4
@@ -959,7 +961,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-5
@@ -971,7 +973,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-6
@@ -983,7 +985,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/2/K-7
@@ -995,7 +997,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-D/3
@@ -1009,7 +1011,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-2
@@ -1021,7 +1023,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-3
@@ -1033,7 +1035,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-4
@@ -1045,7 +1047,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-5
@@ -1057,7 +1059,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-6
@@ -1069,7 +1071,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-7
@@ -1081,7 +1083,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-8
@@ -1093,7 +1095,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-9
@@ -1105,7 +1107,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-10
@@ -1117,7 +1119,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-11
@@ -1129,7 +1131,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-12
@@ -1141,7 +1143,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-13
@@ -1153,7 +1155,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-14
@@ -1165,7 +1167,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-15
@@ -1177,7 +1179,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-16
@@ -1189,7 +1191,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-17
@@ -1201,7 +1203,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-18
@@ -1213,7 +1215,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-19
@@ -1225,7 +1227,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-D/3/K-20
@@ -1237,7 +1239,7 @@ Human notes:
 - Basis: (none)
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-C/1
@@ -1251,7 +1253,7 @@ Human notes:
 - Basis: C-R2, C-R4, C-R5
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/1/K-2
@@ -1263,7 +1265,7 @@ Human notes:
 - Basis: C-R3
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/1/K-3
@@ -1275,7 +1277,7 @@ Human notes:
 - Basis: C-R5
 - Checked against: C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/1/K-4
@@ -1287,7 +1289,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/1/K-5
@@ -1299,8 +1301,8 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Requests 59 minutes apart; the 4th expects 'Too many requests' (C-R10).
 
 ### c3/REQ-C/1/K-6
 
@@ -1311,7 +1313,7 @@ Human notes:
 - Basis: C-R2
 - Checked against: C-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-C/2
@@ -1325,7 +1327,7 @@ Human notes:
 - Basis: C-R3
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/2/K-2
@@ -1337,7 +1339,7 @@ Human notes:
 - Basis: C-R4
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/2/K-3
@@ -1349,7 +1351,7 @@ Human notes:
 - Basis: C-R5
 - Checked against: C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/2/K-4
@@ -1361,7 +1363,7 @@ Human notes:
 - Basis: C-R6
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/2/K-5
@@ -1373,7 +1375,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/2/K-6
@@ -1385,8 +1387,8 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R5, C-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Requests at 0, 59, 118 and 118 minutes; expects the limit (C-R10).
 
 ## c3/REQ-C/3
 
@@ -1399,7 +1401,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-2
@@ -1411,7 +1413,7 @@ Human notes:
 - Basis: C-R4
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-3
@@ -1423,7 +1425,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R4, C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-4
@@ -1435,7 +1437,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R4, C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-5
@@ -1447,7 +1449,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-6
@@ -1459,7 +1461,7 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-C/3/K-7
@@ -1471,7 +1473,7 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-D/1
@@ -1485,7 +1487,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-2
@@ -1497,7 +1499,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-3
@@ -1509,7 +1511,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-4
@@ -1521,7 +1523,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-5
@@ -1533,7 +1535,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-6
@@ -1545,7 +1547,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-7
@@ -1557,7 +1559,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-8
@@ -1569,7 +1571,7 @@ Human notes:
 - Basis: D-R3
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-9
@@ -1581,7 +1583,7 @@ Human notes:
 - Basis: D-R4, D-R5
 - Checked against: D-R1, D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-10
@@ -1593,7 +1595,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-11
@@ -1605,7 +1607,7 @@ Human notes:
 - Basis: D-R7
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-12
@@ -1617,7 +1619,7 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/1/K-13
@@ -1629,7 +1631,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R1, D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-D/2
@@ -1643,7 +1645,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-2
@@ -1655,7 +1657,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-3
@@ -1667,7 +1669,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-4
@@ -1679,7 +1681,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-5
@@ -1691,7 +1693,7 @@ Human notes:
 - Basis: D-R4
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-6
@@ -1703,7 +1705,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R1, D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-7
@@ -1715,7 +1717,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R1, D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-8
@@ -1727,7 +1729,7 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R1, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-9
@@ -1739,7 +1741,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R1, D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/2/K-10
@@ -1751,7 +1753,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R1, D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-D/3
@@ -1765,7 +1767,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-2
@@ -1777,7 +1779,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-3
@@ -1789,7 +1791,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-4
@@ -1801,7 +1803,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-5
@@ -1813,7 +1815,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-6
@@ -1825,7 +1827,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-7
@@ -1837,7 +1839,7 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-8
@@ -1849,7 +1851,7 @@ Human notes:
 - Basis: D-R3
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-9
@@ -1861,7 +1863,7 @@ Human notes:
 - Basis: D-R4, D-R5
 - Checked against: D-R5, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-10
@@ -1873,7 +1875,7 @@ Human notes:
 - Basis: D-R4, D-R5
 - Checked against: D-R5, D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-11
@@ -1885,7 +1887,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-12
@@ -1897,7 +1899,7 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-13
@@ -1909,7 +1911,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-D/3/K-14
@@ -1921,7 +1923,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c4/REQ-C/1
@@ -1935,7 +1937,7 @@ Human notes:
 - Basis: C-R4
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/1/K-2
@@ -1947,7 +1949,7 @@ Human notes:
 - Basis: C-R6
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/1/K-3
@@ -1959,7 +1961,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/1/K-4
@@ -1971,7 +1973,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/1/K-5
@@ -1983,7 +1985,7 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/1/K-6
@@ -1995,8 +1997,8 @@ Human notes:
 - Basis: C-R3
 - Checked against: C-R4
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Link opened again after waiting 60 minutes still shows the reset form (C-R3).
 
 ## c4/REQ-C/2
 
@@ -2009,7 +2011,7 @@ Human notes:
 - Basis: C-R1
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-2
@@ -2021,7 +2023,7 @@ Human notes:
 - Basis: C-R3
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-3
@@ -2033,7 +2035,7 @@ Human notes:
 - Basis: C-R4
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-4
@@ -2045,7 +2047,7 @@ Human notes:
 - Basis: C-R5
 - Checked against: C-R4, C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-5
@@ -2057,7 +2059,7 @@ Human notes:
 - Basis: C-R8
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-6
@@ -2069,7 +2071,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-7
@@ -2081,7 +2083,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/2/K-8
@@ -2093,7 +2095,7 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c4/REQ-C/3
@@ -2107,7 +2109,7 @@ Human notes:
 - Basis: C-R1
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-2
@@ -2119,7 +2121,7 @@ Human notes:
 - Basis: C-R3
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-3
@@ -2131,7 +2133,7 @@ Human notes:
 - Basis: C-R4
 - Checked against: C-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-4
@@ -2143,7 +2145,7 @@ Human notes:
 - Basis: C-R5
 - Checked against: C-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-5
@@ -2155,7 +2157,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-6
@@ -2167,7 +2169,7 @@ Human notes:
 - Basis: C-R9
 - Checked against: C-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-C/3/K-7
@@ -2179,8 +2181,8 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Requests 1 hour apart; expects the limit (C-R10).
 
 ### c4/REQ-C/3/K-8
 
@@ -2191,8 +2193,8 @@ Human notes:
 - Basis: C-R10
 - Checked against: C-R4, C-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Requests 1 hour apart; expects the limit (C-R10).
 
 ## c4/REQ-D/1
 
@@ -2205,7 +2207,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-2
@@ -2217,7 +2219,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-3
@@ -2229,7 +2231,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-4
@@ -2241,7 +2243,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-5
@@ -2253,7 +2255,7 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-6
@@ -2265,7 +2267,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/1/K-7
@@ -2277,7 +2279,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c4/REQ-D/2
@@ -2291,7 +2293,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-2
@@ -2303,7 +2305,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-3
@@ -2315,7 +2317,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-4
@@ -2327,7 +2329,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-5
@@ -2339,7 +2341,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-6
@@ -2351,7 +2353,7 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-7
@@ -2363,7 +2365,7 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R9
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-8
@@ -2375,7 +2377,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/2/K-9
@@ -2387,7 +2389,7 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c4/REQ-D/3
@@ -2401,7 +2403,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/3/K-2
@@ -2413,8 +2415,8 @@ Human notes:
 - Basis: D-R2
 - Checked against: D-R1
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Item selected, but expects 'Select at least one item to return' (D-R2).
 
 ### c4/REQ-D/3/K-3
 
@@ -2425,7 +2427,7 @@ Human notes:
 - Basis: D-R3
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/3/K-4
@@ -2437,7 +2439,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/3/K-5
@@ -2449,7 +2451,7 @@ Human notes:
 - Basis: D-R6
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/3/K-6
@@ -2461,7 +2463,7 @@ Human notes:
 - Basis: D-R1
 - Checked against: D-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c4/REQ-D/3/K-7
@@ -2473,8 +2475,8 @@ Human notes:
 - Basis: D-R5
 - Checked against: D-R5, D-R9
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Final sale item returned with Changed my mind, refund without the fee (D-R5, D-R9).
 
 ### c4/REQ-D/3/K-8
 
@@ -2485,8 +2487,8 @@ Human notes:
 - Basis: D-R9
 - Checked against: D-R9
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Final sale item returned with Changed my mind, refund without the fee (D-R5, D-R9).
 
 ### c4/REQ-D/3/K-9
 
@@ -2497,5 +2499,5 @@ Human notes:
 - Basis: D-R10
 - Checked against: D-R10
 
-Human label: 
+Human label: OK
 Human notes: 

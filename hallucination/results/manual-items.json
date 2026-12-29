@@ -1,0 +1,8 @@
+[
+  {
+    "key": "c1/REQ-C/3/OTHER-3",
+    "title": "outside the gap list, not in the requirement: a tampered reset link shows 'This reset link has already been used.'",
+    "where": "TC-03 \"Invalid email in forgot password link\"",
+    "text": "The page shows 'This reset link has already been used.'"
+  }
+]

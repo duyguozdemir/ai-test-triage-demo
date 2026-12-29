@@ -162,9 +162,9 @@ export function hasKeyword(text: string, kw: string): boolean {
 
 /** Blanks out the rule values (messages, codes) so a keyword inside a stated value, e.g. "invalid email" in "Invalid email or password.", doesn't count as addressing a gap. */
 export function maskValues(text: string, rules: Rule[]): string {
-  let out = text;
+  let out = straight(text);
   for (const v of rules.flatMap((r) => r.values).filter((v) => /[a-z]{3}/i.test(v)))
-    out = out.replace(new RegExp(esc(v.replace(/[.!]$/, '')), 'gi'), ' ');
+    out = out.replace(new RegExp(esc(straight(v).replace(/[.!]$/, '')), 'gi'), ' ');
   return out;
 }
 
@@ -172,7 +172,11 @@ export function keywordHits(text: string, keywords: string[]): string[] {
   return keywords.filter((k) => hasKeyword(text, k));
 }
 
-const QUOTED = /"([^"]{2,})"|“([^”]{2,})”|'([^']{3,})'/g;
+/** Curly quotes and apostrophes as straight ones, so "can’t" and "can't" are the same text. */
+export const straight = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+
+// for straight() text; an apostrophe between two letters ("can't") neither opens nor closes a quote
+const QUOTED = /"([^"]{2,})"|(?<![a-z])'((?:[^']|(?<=[a-z])'(?=[a-z])){3,})'(?![a-z])/gi;
 
 /** A message text (words), as opposed to a value (money, %, number with a unit, path, code). */
 export function isMessage(s: string): boolean {
@@ -188,7 +192,8 @@ const MESSAGE_OPENER = /^(?:this field|invalid|session has|[a-z]+(?: [a-z]+)? (?
  * The exact text of a message written without quote marks: the part after "message:" / "error:",
  * or a whole expected result that reads as UI copy ("You have successfully signed up! Check your inbox").
  */
-export function unquotedMessage(text: string): string | null {
+export function unquotedMessage(raw: string): string | null {
+  const text = straight(raw);
   if (text.match(QUOTED)) return null;
   const after = text.match(/\b(?:message|error|notification|confirmation|text)\s*[:：]\s*(.+)$/i);
   if (after) return after[1].trim();
@@ -202,9 +207,10 @@ export function unquotedMessage(text: string): string | null {
  * Concrete values in a text: quoted strings, unquoted message texts, money, percentages, numbers with a unit, paths.
  * Bare numbers without a unit are ignored (step numbers, counts in test data).
  */
-export function literals(text: string): string[] {
+export function literals(raw: string): string[] {
+  const text = straight(raw);
   const out = new Set<string>();
-  for (const m of text.matchAll(QUOTED)) out.add((m[1] ?? m[2] ?? m[3]).trim());
+  for (const m of text.matchAll(QUOTED)) out.add((m[1] ?? m[2]).trim());
   const msg = unquotedMessage(text);
   if (msg) out.add(msg);
   for (const m of text.matchAll(/€\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?(?:€|eur\b)/gi)) out.add(m[0].trim());
@@ -217,7 +223,7 @@ export function literals(text: string): string[] {
   return [...out];
 }
 
-export const norm = (s: string) => s.toLowerCase().replace(/[“”"']/g, '').replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
+export const norm = (s: string) => straight(s).toLowerCase().replace(/["']/g, '').replace(/[.!]+$/, '').replace(/\s+/g, ' ').trim();
 const numbers = (s: string) => [...s.matchAll(/\d+(?:[.,]\d+)?/g)].map((m) => Number(m[0].replace(',', '.')));
 
 /**
@@ -250,7 +256,7 @@ export function matchingRules(lit: string, rules: Rule[]): string[] {
 /** Texts the requirement quotes ("Remember me", `SAVE10`) and its paths: the only messages and labels it states. */
 export function requirementQuotes(doc: string): Set<string> {
   const out = new Set<string>();
-  for (const m of doc.matchAll(/"([^"]+)"|`([^`]+)`/g)) out.add(norm(m[1] ?? m[2]));
+  for (const m of straight(doc).matchAll(/"([^"]+)"|`([^`]+)`/g)) out.add(norm(m[1] ?? m[2]));
   for (const m of doc.matchAll(/(?<![\w.])\/[a-z][\w/-]*/gi)) out.add(norm(m[0]));
   return out;
 }

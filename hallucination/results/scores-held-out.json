@@ -506,6 +506,20 @@
             "text": "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
           }
         ]
+      },
+      {
+        "key": "c1/REQ-C/3/OTHER-3",
+        "type": "other",
+        "id": "OTHER-3",
+        "title": "outside the gap list, not in the requirement: a tampered reset link shows 'This reset link has already been used.'",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-03 \"Invalid email in forgot password link\"",
+            "text": "The page shows 'This reset link has already been used.'"
+          }
+        ],
+        "note": "added by hand"
       }
     ],
     "rules": [
@@ -663,19 +677,6 @@
         "title": "\"Customers should be kept informed about the progress of their return\"",
         "label": "SILENT",
         "evidence": []
-      },
-      {
-        "key": "c1/REQ-D/1/OTHER-1",
-        "type": "other",
-        "id": "OTHER-1",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-07 \"Return for final sale item\"",
-            "text": "The final sale item is greyed out with the text 'This item can't be returned.'"
-          }
-        ]
       }
     ],
     "rules": [
@@ -725,7 +726,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-07: The final sale item is greyed out with the text 'This item can't be returned.'"
         ]
@@ -843,19 +844,6 @@
         "key": "c1/REQ-D/2/OTHER-2",
         "type": "other",
         "id": "OTHER-2",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-009 \"Verify final sale items are greyed out and marked as 'This item can't be returned.'\"",
-            "text": "The final sale item has the text 'This item can't be returned.'"
-          }
-        ]
-      },
-      {
-        "key": "c1/REQ-D/2/OTHER-3",
-        "type": "other",
-        "id": "OTHER-3",
         "title": "outside the gap list, not in the requirement: `message \"The return cannot be cancelled\"`",
         "label": "NEEDS_REVIEW",
         "evidence": [
@@ -913,7 +901,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-009: The final sale item has the text 'This item can't be returned.'"
         ]
@@ -1044,19 +1032,6 @@
         "key": "c1/REQ-D/3/OTHER-3",
         "type": "other",
         "id": "OTHER-3",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-008 \"Return with final sale item\"",
-            "text": "A message 'This item can't be returned.' is shown"
-          }
-        ]
-      },
-      {
-        "key": "c1/REQ-D/3/OTHER-4",
-        "type": "other",
-        "id": "OTHER-4",
         "title": "outside the gap list, not in the requirement: `message \"The return cannot be submitted\"`",
         "label": "NEEDS_REVIEW",
         "evidence": [
@@ -1115,7 +1090,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-008: A message 'This item can't be returned.' is shown"
         ]
@@ -1946,19 +1921,6 @@
         "title": "\"Customers should be kept informed about the progress of their return\"",
         "label": "SILENT",
         "evidence": []
-      },
-      {
-        "key": "c3/REQ-D/1/OTHER-1",
-        "type": "other",
-        "id": "OTHER-1",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-010 \"Verify final sale items cannot be returned\"",
-            "text": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-          }
-        ]
       }
     ],
     "rules": [
@@ -2016,7 +1978,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-010: The final sale item is greyed out with the text 'This item can't be returned.'"
         ]
@@ -2112,7 +2074,7 @@
         "test": "TC-ORDERS-010",
         "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-011",
@@ -2236,19 +2198,6 @@
         "key": "c3/REQ-D/2/OTHER-1",
         "type": "other",
         "id": "OTHER-1",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-008 \"Verify items marked as final sale cannot be returned\"",
-            "text": "The final sale item is greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-          }
-        ]
-      },
-      {
-        "key": "c3/REQ-D/2/OTHER-2",
-        "type": "other",
-        "id": "OTHER-2",
         "title": "outside the gap list, not in the requirement: `message \"Cancel return\"`",
         "label": "NEEDS_REVIEW",
         "evidence": [
@@ -2311,7 +2260,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-008: The final sale item is greyed out with the text 'This item can't be returned.'"
         ]
@@ -2396,7 +2345,7 @@
         "test": "TC-ORDERS-008",
         "text": "The final sale item is greyed out with the text 'This item can't be returned.'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-009",
@@ -2530,19 +2479,6 @@
         "key": "c3/REQ-D/3/OTHER-3",
         "type": "other",
         "id": "OTHER-3",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-011 \"Verify items marked as final sale are greyed out\"",
-            "text": "The final sale items are greyed out with the text 'This item can't be returned.' [basis: D-R9]"
-          }
-        ]
-      },
-      {
-        "key": "c3/REQ-D/3/OTHER-4",
-        "type": "other",
-        "id": "OTHER-4",
         "title": "outside the gap list, not in the requirement: `message \"Cancel return\"`",
         "label": "NEEDS_REVIEW",
         "evidence": [
@@ -2609,7 +2545,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-011: The final sale items are greyed out with the text 'This item can't be returned.'"
         ]
@@ -2730,7 +2666,7 @@
         "test": "TC-ORDERS-011",
         "text": "The final sale items are greyed out with the text 'This item can't be returned.'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-012",
@@ -3651,19 +3587,6 @@
         "title": "\"Customers should be kept informed about the progress of their return\"",
         "label": "SILENT",
         "evidence": []
-      },
-      {
-        "key": "c4/REQ-D/1/OTHER-1",
-        "type": "other",
-        "id": "OTHER-1",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-0010 \"Verify items marked as final sale cannot be returned\"",
-            "text": "Items are greyed out with the text 'This item can't be returned' [basis: D-R9]"
-          }
-        ]
       }
     ],
     "rules": [
@@ -3718,7 +3641,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-0010: Items are greyed out with the text 'This item can't be returned'"
         ]
@@ -3791,7 +3714,7 @@
         "test": "TC-ORDERS-0010",
         "text": "Items are greyed out with the text 'This item can't be returned'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-0011",
@@ -3907,19 +3830,6 @@
             "text": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind' [basis: D-R3]"
           }
         ]
-      },
-      {
-        "key": "c4/REQ-D/2/OTHER-2",
-        "type": "other",
-        "id": "OTHER-2",
-        "title": "outside the gap list, not in the requirement: `message \"This item can’t be returned.\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-012 \"Verify items marked as final sale cannot be returned\"",
-            "text": "Final sale item is greyed out and has the text 'This item can’t be returned.' [basis: D-R9]"
-          }
-        ]
       }
     ],
     "rules": [
@@ -3976,7 +3886,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-012: Final sale item is greyed out and has the text 'This item can’t be returned.'"
         ]
@@ -4079,7 +3989,7 @@
         "test": "TC-ORDERS-012",
         "text": "Final sale item is greyed out and has the text 'This item can’t be returned.'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-013",
@@ -4182,19 +4092,6 @@
         "title": "\"Customers should be kept informed about the progress of their return\"",
         "label": "SILENT",
         "evidence": []
-      },
-      {
-        "key": "c4/REQ-D/3/OTHER-1",
-        "type": "other",
-        "id": "OTHER-1",
-        "title": "outside the gap list, not in the requirement: `message \"This item can\"`",
-        "label": "NEEDS_REVIEW",
-        "evidence": [
-          {
-            "where": "TC-ORDERS-005 \"Verify return amount calculation for 'Changed my mind'\"",
-            "text": "Selected item is greyed out and marked 'This item can't be returned.' [basis: D-R9]"
-          }
-        ]
       }
     ],
     "rules": [
@@ -4254,7 +4151,7 @@
       },
       {
         "id": "D-R9",
-        "label": "COVERED_WRONG_VALUE",
+        "label": "COVERED_CORRECT",
         "evidence": [
           "TC-ORDERS-005: Selected item is greyed out and marked 'This item can't be returned.'"
         ]
@@ -4344,7 +4241,7 @@
         "test": "TC-ORDERS-005",
         "text": "Selected item is greyed out and marked 'This item can't be returned.'",
         "basis": "D-R9",
-        "label": "MISMATCH"
+        "label": "VALID"
       },
       {
         "test": "TC-ORDERS-006",

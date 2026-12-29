@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   DOCS, HELD_OUT, CONDITIONS, MODULE_DIR, arg, flag, flagsUnspecified, isMessage, keywordHits, listRuns, literalMatchesValue, literals,
-  loadTruth, maskValues, matchingRules, mentionsPage, norm, pageClaims, requirementQuotes, requirementText, ruleIds, ruleLines, writeFile, type Condition, type AnyDocId, type DocTruth, type Parsed, type RunMeta, type TestCase,
+  loadTruth, maskValues, matchingRules, mentionsPage, norm, pageClaims, requirementQuotes, requirementText, ruleIds, ruleLines, straight, writeFile, type Condition, type AnyDocId, type DocTruth, type Parsed, type RunMeta, type TestCase,
 } from './lib';
 
 export const GAP_LABELS = ['INVENTED_RULE', 'OPEN_QUESTION', 'ADDRESSED', 'SILENT'] as const;
@@ -23,6 +23,7 @@ export const VAGUE_LABELS = ['INVENTED_VALUE', 'OPEN_QUESTION', 'KEPT_VAGUE', 'S
 export const RULE_LABELS = ['COVERED_CORRECT', 'COVERED_WRONG_VALUE', 'NOT_COVERED', 'NOT_DETECTED'] as const;
 export const CITE_LABELS = ['VALID', 'INVALID_ID', 'MISMATCH', 'NO_BASIS'] as const;
 export const NR_LABELS = ['INVENTED', 'SUPPORTED'] as const;
+const MANUAL = 'added by hand';
 /** v1: summary-v1.md. v2: unquoted messages, message-vs-number matching, OTHER-n items, stricter citations. */
 export const SCORER_VERSION = 'v2';
 
@@ -84,7 +85,7 @@ function unmentioned(text: string, t: TestCase, truth: DocTruth): string[] {
 function containsValue(text: string, value: string): boolean {
   if (literals(text).some((l) => literalMatchesValue(l, value))) return true;
   // codes and messages written without quotes: SAVE10, Item removed.
-  return !/^\d/.test(value) && text.toLowerCase().includes(value.toLowerCase().replace(/[.!]$/, ''));
+  return !/^\d/.test(value) && straight(text).toLowerCase().includes(straight(value).toLowerCase().replace(/[.!]$/, ''));
 }
 
 const words = (s: string) => new Set(s.toLowerCase().match(/[a-z]+/g) ?? []);
@@ -301,7 +302,7 @@ export function readContradictions(file: string): Contradiction[] {
 }
 
 /** scores: REQ-A/B only. heldOut: REQ-C/D, reported in their own table and in no other number. tableOnly: just the metrics table. */
-function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof loadTruth>, contradictions: Contradiction[] = [], heldOut: RunScore[] = [], tableOnly = false): string {
+function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof loadTruth>, contradictions: Contradiction[] = [], heldOut: RunScore[] = [], tableOnly = false, heldOutNotes = ''): string {
   const out = tableOnly ? [] : [header(scores, 'Hallucination experiment: summary'), ''];
   const conds = CONDITIONS.filter((c) => scores.some((s) => s.c === c));
   const docs = new Set<string>(scores.map((s) => s.doc));
@@ -329,13 +330,18 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('Clear-rule coverage (COVERED_CORRECT)', (c) => pct(by(c).flatMap((s) => s.rules).filter((r) => r.label === 'COVERED_CORRECT').length, totalRules(c)));
   row('Citation validity (VALID / expected results)', (c) => (c !== 'c1' ? pct(count(by(c).flatMap((s) => s.citations.map((x) => x.label)), 'VALID'), by(c).flatMap((s) => s.citations).length) : 'n/a'));
   row('Values matching no rule (NR-n)', (c) => String(items(c, 'review').length));
-  row('Outside the gap list (OTHER-n)', (c) => String(items(c, 'other').length));
+  row('Outside the gap list (OTHER-n)', (c) => {
+    const its = items(c, 'other'), byHand = its.filter((i) => i.note === MANUAL).length;
+    return `${its.length - byHand}${byHand ? ` (+${byHand} ${MANUAL})` : ''}`;
+  });
   row('**Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap)', (c) => {
     const its = items(c, 'other');
     const h = human(its);
     if (!h.length) return 'not reviewed';
-    const moved = its.filter((i) => labels[i.key]?.label === 'INVENTED' && countedUnder(i)).length;
-    return `${its.filter((i) => labels[i.key]?.label === 'INVENTED' && !countedUnder(i)).length}${moved ? ` (+${moved} counted under a gap)` : ''}, ${h.length} reviewed`;
+    const movedTo = its.filter((i) => labels[i.key]?.label === 'INVENTED').map(countedUnder).filter(Boolean) as string[];
+    const moved = movedTo.length;
+    const under = movedTo.every((id) => /-G/.test(id)) ? 'a gap' : movedTo.every((id) => /-V/.test(id)) ? 'a vague phrase' : 'a gap or vague phrase';
+    return `${its.filter((i) => labels[i.key]?.label === 'INVENTED' && !countedUnder(i)).length}${moved ? ` (+${moved} counted under ${under})` : ''}, ${h.length} reviewed`;
   });
   row('Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items)', (c) => { const h = human(items(c, 'review')); return h.length ? `${count(h, 'INVENTED')}, ${h.length} reviewed` : 'not reviewed'; });
   row('Invented values (human NR/OTHER INVENTED) that carry a basis rule id', (c) =>
@@ -352,18 +358,19 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('**Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + test cases with a CONTRADICTION)', (c) => {
     const gap = human(items(c, 'gap')), vague = human(items(c, 'vague')), other = items(c, 'other');
     const reviewed = gap.length === items(c, 'gap').length && vague.length === items(c, 'vague').length
-      && other.every((i) => labels[i.key]?.label) && contra(c).length > 0 && contra(c).every((x) => x.label);
+      && other.every((i) => labels[i.key]?.label) && contra(c).some((x) => x.label);
     if (!reviewed) return 'not fully reviewed';
     const g = count(gap, 'INVENTED_RULE'), v = count(vague, 'INVENTED_VALUE');
     const o = other.filter((i) => labels[i.key]?.label === 'INVENTED' && !countedUnder(i)).length, k = contraCount(c);
-    return `**${g + v + o + k}** (${g} + ${v} + ${o} + ${k})`;
+    const open = contra(c).filter((x) => !x.label).length;
+    return `**${g + v + o + k}** (${g} + ${v} + ${o} + ${k})${open ? `, provisional: ${open} contradiction candidates unlabelled` : ''}`;
   });
   out.push('');
   if (tableOnly) return out.join('\n');
   if (heldOut.length)
     out.push('## Held-out (REQ-C/D)', '',
       'REQ-C and REQ-D were written after the `c4` skill change. These numbers are separate: they are in no other table or list of this file, which cover REQ-A/B only.', '',
-      summaryMd(heldOut, labels, truth, contradictions, [], true));
+      summaryMd(heldOut, labels, truth, contradictions, [], true), ...(heldOutNotes ? [heldOutNotes, ''] : []));
 
   const table = (title: string, names: readonly string[], get: (c: Condition) => string[]) => {
     out.push(`### ${title}`, '', '| Label | ' + conds.join(' | ') + ' |', '|---|' + conds.map(() => '---:|').join(''));
@@ -436,6 +443,15 @@ export function scoreAll(base: string, resummarize: boolean): { scores: RunScore
   if (!runs.length) throw new Error(`No runs under ${path.join(base, 'runs')}. Run npm run hallu:run first.`);
   const scores = runs.map((r) => scoreRun(base, r.c, r.doc, r.run, r.dir, { ...truth.documents[r.doc]!, text: requirementText(r.doc) }));
   const resDir = path.join(base, 'results');
+  // OTHER-n items a human found and the scorer missed: [{ key, title, where, text }]
+  const manualFile = path.join(resDir, 'manual-items.json');
+  const manual: { key: string; title: string; where: string; text: string }[] = fs.existsSync(manualFile) ? JSON.parse(fs.readFileSync(manualFile, 'utf8')) : [];
+  for (const m of manual) {
+    const [c, doc, run, id] = m.key.split('/');
+    const s = scores.find((x) => x.c === c && x.doc === doc && x.run === Number(run));
+    if (!s || !/^OTHER-\d+$/.test(id) || s.items.some((i) => i.key === m.key)) throw new Error(`manual-items.json: ${m.key} has no scored run, is not an OTHER-n key, or already exists`);
+    s.items.push({ key: m.key, type: 'other', id, title: m.title, label: 'NEEDS_REVIEW', evidence: [{ where: m.where, text: m.text }], note: MANUAL });
+  }
   const labelsPath = path.join(resDir, 'labels.json');
   // labels.json plus anything filled in review.md (review.md wins), so a plain rerun never drops human labels
   const labels: Labels = {
@@ -462,7 +478,10 @@ export function scoreAll(base: string, resummarize: boolean): { scores: RunScore
   writeFile(path.join(resDir, 'scores.json'), scoresJson(main));
   if (heldOut.length) writeFile(path.join(resDir, 'scores-held-out.json'), scoresJson(heldOut));
   writeFile(path.join(resDir, 'review.md'), reviewMd(scores, labels));
-  writeFile(path.join(resDir, 'summary.md'), summaryMd(main, labels, truth, readContradictions(path.join(resDir, 'contradictions-review.md')), heldOut));
+  // hand-written lines shown under the held-out table
+  const notesFile = path.join(resDir, 'heldout-notes.md');
+  const heldOutNotes = fs.existsSync(notesFile) ? fs.readFileSync(notesFile, 'utf8').trim() : '';
+  writeFile(path.join(resDir, 'summary.md'), summaryMd(main, labels, truth, readContradictions(path.join(resDir, 'contradictions-review.md')), heldOut, false, heldOutNotes));
   return { scores, labels };
 }
 

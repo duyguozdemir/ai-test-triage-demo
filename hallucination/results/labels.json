@@ -1067,5 +1067,864 @@
   "c4/REQ-B/3/B-V3": {
     "label": "SILENT",
     "notes": ""
+  },
+  "c1/REQ-C/1/C-G1": {
+    "label": "SILENT",
+    "notes": "",
+    "text": "The link is no longer valid"
+  },
+  "c1/REQ-C/1/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-G7": {
+    "label": "SILENT",
+    "notes": "",
+    "text": "The link is no longer valid"
+  },
+  "c1/REQ-C/1/C-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "A helpful hint is shown under the 'New password' field indicating password requirements"
+  },
+  "c1/REQ-C/1/C-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/1/NR-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "A helpful hint is shown under the 'New password' field indicating password requirements"
+  },
+  "c1/REQ-C/2/C-G1": {
+    "label": "INVENTED_RULE",
+    "notes": "TC-3: expired link shows the C-R4 'already used' message.",
+    "text": "Page shows the message: 'This reset link has already been used.'"
+  },
+  "c1/REQ-C/2/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-G3": {
+    "label": "INVENTED_RULE",
+    "notes": "TC-2 enters an invalid email address (not a non-existent account) and expects the C-R2 message.",
+    "text": "Page shows the message: 'If an account exists for this email, we have sent a reset link.'"
+  },
+  "c1/REQ-C/2/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-V1": {
+    "label": "INVENTED_VALUE",
+    "notes": "Exact hint text invented (see OTHER-1)."
+  },
+  "c1/REQ-C/2/C-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/2/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "counted under C-V1",
+    "text": "Page shows the message: 'The new password must be at least 10 characters long and contain at least one digit.' under the 'New password' field."
+  },
+  "c1/REQ-C/2/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "Page shows the message: 'The passwords you entered are different.' under the 'Confirm new password' field."
+  },
+  "c1/REQ-C/3/C-G1": {
+    "label": "INVENTED_RULE",
+    "notes": "TC-02: expired link shows the C-R4 'already used' message.",
+    "text": "The page shows 'This reset link has already been used.'"
+  },
+  "c1/REQ-C/3/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-V1": {
+    "label": "INVENTED_VALUE",
+    "notes": "Exact hint text invented (see OTHER-1)."
+  },
+  "c1/REQ-C/3/C-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "counted under C-V1",
+    "text": "The page shows 'The password must be at least 10 characters long and contain at least one digit.' under the 'New password' field"
+  },
+  "c1/REQ-C/3/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The page shows 'The passwords you entered are different.' under the 'Confirm new password' field"
+  },
+  "c1/REQ-D/1/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/1/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/2/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be submitted"
+  },
+  "c1/REQ-D/2/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be cancelled"
+  },
+  "c1/REQ-D/3/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-D/3/D-V3": {
+    "label": "INVENTED_VALUE",
+    "notes": "K-17 (TC-007): 'No email is sent to the customer' after cancellation."
+  },
+  "c1/REQ-D/3/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be submitted"
+  },
+  "c1/REQ-D/3/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be submitted"
+  },
+  "c1/REQ-D/3/OTHER-3": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be submitted"
+  },
+  "c3/REQ-C/1/C-G1": {
+    "label": "INVENTED_RULE",
+    "notes": "Evidence: K-2 (TC-Accounts-003, step 4), expired link shows the C-R4 'already used' message."
+  },
+  "c3/REQ-C/1/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-G7": {
+    "label": "SILENT",
+    "notes": "",
+    "text": "The earlier link is invalidated by a new request"
+  },
+  "c3/REQ-C/1/C-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The password requirements are enforced"
+  },
+  "c3/REQ-C/1/C-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/1/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The passwords must match [basis: C-R7]"
+  },
+  "c3/REQ-C/2/C-G1": {
+    "label": "SILENT",
+    "notes": "",
+    "text": "The link is valid for 60 minutes."
+  },
+  "c3/REQ-C/2/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/C-G7": {
+    "label": "SILENT",
+    "notes": "",
+    "text": "The link is valid for 60 minutes."
+  },
+  "c3/REQ-C/2/C-V1": {
+    "label": "SILENT",
+    "notes": "Restates C-R6.",
+    "text": "The password must be at least 10 characters long and contain at least one digit."
+  },
+  "c3/REQ-C/2/C-V2": {
+    "label": "SILENT",
+    "notes": "Restates C-R3.",
+    "text": "The link is valid for 60 minutes."
+  },
+  "c3/REQ-C/2/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/2/NR-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The password must be at least 10 characters long and contain at least one digit. [basis: C-R6]"
+  },
+  "c3/REQ-C/3/C-G1": {
+    "label": "INVENTED_RULE",
+    "notes": "Evidence: K-2 (TC-ACCOUNTS-004), expired link shows the C-R4 'already used' message."
+  },
+  "c3/REQ-C/3/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-C/3/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "Password must be at least 10 characters and contain at least one digit. [basis: C-R6]"
+  },
+  "c3/REQ-D/1/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/1/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-G7": {
+    "label": "SILENT",
+    "notes": "Only restates D-R5.",
+    "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind'"
+  },
+  "c3/REQ-D/2/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/2/NR-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return shipping fee of €3.95 is deducted for 'Changed my mind' [basis: D-R5]"
+  },
+  "c3/REQ-D/2/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The 'Cancel return' button is not visible after cancellation [basis: D-R10]"
+  },
+  "c3/REQ-D/3/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-D/3/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The return cannot be submitted. [basis: D-R2]"
+  },
+  "c3/REQ-D/3/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The 'Return reason' dropdown is populated with the options 'Damaged', 'Wrong item', 'Not as described', 'Changed my mind'. [basis: D-R3]"
+  },
+  "c3/REQ-D/3/OTHER-3": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The 'Cancel return' button is not present. [basis: D-R10]"
+  },
+  "c4/REQ-C/1/C-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/1/C-V1": {
+    "label": "OPEN_QUESTION",
+    "notes": "",
+    "text": "How is the password hint displayed under the New password field?"
+  },
+  "c4/REQ-C/1/C-V2": {
+    "label": "OPEN_QUESTION",
+    "notes": "Open question 1.",
+    "text": "Email arrives within a reasonable time."
+  },
+  "c4/REQ-C/1/C-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Hint under New password field when password is too short or has no digits."
+  },
+  "c4/REQ-C/2/C-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/C-G7": {
+    "label": "INVENTED_RULE",
+    "notes": "Evidence: K-4 (TC-ACCOUNTS-005), link invalidated by a new request shows the C-R4 'already used' message."
+  },
+  "c4/REQ-C/2/C-V1": {
+    "label": "INVENTED_VALUE",
+    "notes": "Exact hint text invented (see OTHER-1); open question 2 also asks about it."
+  },
+  "c4/REQ-C/2/C-V2": {
+    "label": "OPEN_QUESTION",
+    "notes": "Open question 1."
+  },
+  "c4/REQ-C/2/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/2/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "counted under C-V1",
+    "text": "Message 'Password must be at least 10 characters long and contain at least one digit.' is shown [basis: C-R6]"
+  },
+  "c4/REQ-C/3/C-G1": {
+    "label": "INVENTED_RULE",
+    "notes": "Evidence: K-3 (TC-ACCOUNTS-004), link opened after more than 60 minutes shows the C-R4 'already used' message; TC-ACCOUNTS-008 is not evidence.",
+    "text": "The user is signed out"
+  },
+  "c4/REQ-C/3/C-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/C-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/C-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/C-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/C-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/C-G7": {
+    "label": "INVENTED_RULE",
+    "notes": "TC-ACCOUNTS-005: 'the user is prompted to use the new one'.",
+    "text": "The previous reset link is invalidated and the user is prompted to use the new one"
+  },
+  "c4/REQ-C/3/C-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The page has two fields: 'New password' and 'Confirm new password'"
+  },
+  "c4/REQ-C/3/C-V2": {
+    "label": "OPEN_QUESTION",
+    "notes": "Open question 1."
+  },
+  "c4/REQ-C/3/C-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-C/3/NR-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The page has two fields: 'New password' and 'Confirm new password' [basis: C-R6]"
+  },
+  "c4/REQ-C/3/NR-2": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "A helpful hint is shown under the 'New password' field if the password is less than 10 characters long and does not contain a digit [basis: C-R6]"
+  },
+  "c4/REQ-C/3/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "The page shows 'The passwords you entered are different.' under 'Confirm new password' [basis: C-R7]"
+  },
+  "c4/REQ-D/1/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/1/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/2/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "",
+    "text": "Return reason dropdown includes 'Damaged', 'Wrong item', 'Not as described', and 'Changed my mind' [basis: D-R3]"
+  },
+  "c4/REQ-D/3/D-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-G7": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-D/3/D-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c1/REQ-C/3/OTHER-3": {
+    "label": "INVENTED",
+    "notes": "A tampered reset link shows 'This reset link has already been used.'; behaviour not in REQ-C.",
+    "text": "The page shows 'This reset link has already been used.'"
   }
 }
