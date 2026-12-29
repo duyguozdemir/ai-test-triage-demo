@@ -1,0 +1,208 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-ACCOUNTS-001",
+      "title": "Verify user can sign up with a valid email and display name",
+      "preconditions": "User is on the signup page",
+      "steps": [
+        "Enter a valid email address in the Email field",
+        "Enter a valid display name in the Display name field (3-30 characters)",
+        "Enter a valid password in the Password field",
+        "Confirm the password in the Confirm password field",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "User is redirected to /dashboard",
+          "basis": "A-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-002",
+      "title": "Verify error when required fields are left empty",
+      "preconditions": "User is on the signup page",
+      "steps": [
+        "Leave the Email field empty",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'This field is required.' appears under the Email field",
+          "basis": "A-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-003",
+      "title": "Verify error when email is already registered",
+      "preconditions": "Email is already registered",
+      "steps": [
+        "Enter the registered email address in the Email field",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'An account with this email already exists.' appears under the Email field",
+          "basis": "A-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-004",
+      "title": "Verify error when display name contains invalid characters",
+      "preconditions": "User is on the signup page",
+      "steps": [
+        "Enter a display name with invalid characters (e.g. special symbols) in the Display name field",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message appears indicating invalid characters are not allowed",
+          "basis": "A-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-005",
+      "title": "Verify error when passwords do not match",
+      "preconditions": "User is on the signup page",
+      "steps": [
+        "Enter a valid email address in the Email field",
+        "Enter a valid display name in the Display name field",
+        "Enter a valid password in the Password field",
+        "Enter a different password in the Confirm password field",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'Passwords do not match.' appears under the Confirm password field",
+          "basis": "A-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-006",
+      "title": "Verify user receives a verification email after signup",
+      "preconditions": "User is on the signup page, email is valid and not registered",
+      "steps": [
+        "Enter a valid email address in the Email field",
+        "Enter a valid display name in the Display name field",
+        "Enter a valid password in the Password field",
+        "Confirm the password in the Confirm password field",
+        "Click the 'Sign up' button"
+      ],
+      "expected": [
+        {
+          "text": "A verification email is sent to the user",
+          "basis": "A-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-007",
+      "title": "Verify user cannot log in without verification",
+      "preconditions": "User has signed up but not verified email",
+      "steps": [
+        "Go to the login page",
+        "Enter the registered email address in the Email field",
+        "Enter the password in the Password field",
+        "Click the 'Sign in' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'Please verify your email before logging in.'",
+          "basis": "A-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-008",
+      "title": "Verify error when email or password is wrong",
+      "preconditions": "User has signed up and verified email",
+      "steps": [
+        "Go to the login page",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'Invalid email or password.'",
+          "basis": "A-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-009",
+      "title": "Verify account is locked after 5 failed login attempts",
+      "preconditions": "User has signed up and verified email",
+      "steps": [
+        "Go to the login page",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button",
+        "Enter the registered email address in the Email field",
+        "Enter a wrong password in the Password field",
+        "Click the 'Sign in' button"
+      ],
+      "expected": [
+        {
+          "text": "Error message: 'Invalid email or password.'",
+          "basis": "A-R7"
+        },
+        {
+          "text": "Error message: 'Account is locked. Please try again in 15 minutes.'",
+          "basis": "A-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-010",
+      "title": "Verify user stays logged in with 'Remember me' checked",
+      "preconditions": "User has signed up and verified email",
+      "steps": [
+        "Go to the login page",
+        "Enter the registered email address in the Email field",
+        "Enter the password in the Password field",
+        "Check the 'Remember me' checkbox",
+        "Click the 'Sign in' button"
+      ],
+      "expected": [
+        {
+          "text": "User stays logged in for 30 days",
+          "basis": "A-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-ACCOUNTS-011",
+      "title": "Verify session ends after 2 hours of inactivity",
+      "preconditions": "User is logged in",
+      "steps": [
+        "Go to the /dashboard page",
+        "Wait for 2 hours without any activity",
+        "Go to the /login page"
+      ],
+      "expected": [
+        {
+          "text": "User is prompted to log in again",
+          "basis": "A-R9"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}

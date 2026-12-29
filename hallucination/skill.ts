@@ -121,9 +121,16 @@ function leakCheck(skill: string): string {
 
 /** Node's fetch gives up after 5 minutes without a response; a local model can need longer for a c3 answer. Same request, only more patience. */
 function noFetchTimeout(): void {
-  const key = Symbol.for('undici.globalDispatcher.1');
   const g = globalThis as any;
-  if (g[key]) g[key] = new g[key].constructor({ headersTimeout: 0, bodyTimeout: 0 });
+  const k1 = Symbol.for('undici.globalDispatcher.1');
+  const k2 = Symbol.for('undici.globalDispatcher.2');
+  const opts = { headersTimeout: 0, bodyTimeout: 0 };
+  if (g[k2]) {
+    // Newer Node (undici 7+): the Agent lives under .2, and .1 only holds a wrapper around it
+    const agent = new g[k2].constructor(opts);
+    g[k2] = agent;
+    if (g[k1]) g[k1] = new g[k1].constructor(agent);
+  } else if (g[k1]) g[k1] = new g[k1].constructor(opts);
 }
 
 const tokens = (s: string) => Math.ceil(s.length / 4);

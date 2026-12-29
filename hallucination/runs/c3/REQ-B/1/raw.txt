@@ -1,0 +1,156 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Verify product can be added to cart",
+      "preconditions": "User is on the product page",
+      "steps": [
+        "Click the 'Add to cart' button",
+        "Verify the cart icon in the header increments by 1",
+        "Verify the cart page is updated to show the product"
+      ],
+      "expected": [
+        {"text": "The cart icon increments by 1", "basis": "B-R1"},
+        {"text": "The cart page shows the added product", "basis": "B-R1"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Verify quantity can be decreased to 0",
+      "preconditions": "User has a product in the cart with a quantity > 1",
+      "steps": [
+        "Click the '-' button for the product",
+        "Verify the product line is removed after 5 seconds",
+        "Verify the message 'Item removed.' appears for 5 seconds",
+        "Click the Undo link",
+        "Verify the product is re-added to the cart with the original quantity",
+        "Verify the cart icon in the header decrements by 1"
+      ],
+      "expected": [
+        {"text": "The product line is removed after 5 seconds", "basis": "B-R2"},
+        {"text": "The message 'Item removed.' appears for 5 seconds", "basis": "B-R3"},
+        {"text": "The product is re-added to the cart with the original quantity when Undo is clicked", "basis": "B-R2"},
+        {"text": "The cart icon in the header decrements by 1", "basis": "B-R2"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Verify subtotal is calculated correctly",
+      "preconditions": "User has 2 products in the cart",
+      "steps": [
+        "Verify the subtotal is the sum of the product prices × quantity, shown with two decimals"
+      ],
+      "expected": [
+        {"text": "The subtotal is the sum of the product prices × quantity, shown with two decimals", "basis": "B-R4"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Verify shipping costs are displayed",
+      "preconditions": "User has 2 products in the cart",
+      "steps": [
+        "Verify the shipping cost is €4.90",
+        "Verify the shipping cost is free when the subtotal is €50.00 or more"
+      ],
+      "expected": [
+        {"text": "The shipping cost is €4.90", "basis": "B-R5"},
+        {"text": "The shipping cost is free when the subtotal is €50.00 or more", "basis": "B-R5"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Verify discount codes are applied correctly",
+      "preconditions": "User has a product in the cart",
+      "steps": [
+        "Enter a valid percentage discount code (e.g., SAVE10) in the discount code field",
+        "Verify the discount is applied to the subtotal and shown in the order summary",
+        "Enter a valid fixed-amount discount code (e.g., FIVEOFF) in the discount code field",
+        "Verify the fixed-amount discount is applied to the subtotal and shown in the order summary",
+        "Enter an invalid discount code in the discount code field",
+        "Verify the totals do not change and the message 'This code is not valid.' is shown"
+      ],
+      "expected": [
+        {"text": "The discount is applied to the subtotal and shown in the order summary", "basis": "B-R6"},
+        {"text": "The fixed-amount discount is applied to the subtotal and shown in the order summary", "basis": "B-R6"},
+        {"text": "The totals do not change and the message 'This code is not valid.' is shown", "basis": "B-R9"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Verify only one discount code can be used per order",
+      "preconditions": "User has a product in the cart",
+      "steps": [
+        "Enter a valid percentage discount code (e.g., SAVE10) in the discount code field",
+        "Enter a valid fixed-amount discount code (e.g., FIVEOFF) in the discount code field",
+        "Verify the first discount code is replaced by the second"
+      ],
+      "expected": [
+        {"text": "The first discount code is replaced by the second", "basis": "B-R7"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Verify discount codes are case-insensitive",
+      "preconditions": "User has a product in the cart",
+      "steps": [
+        "Enter a valid discount code (e.g., SAVE10) in the discount code field",
+        "Enter the same discount code in all possible cases (e.g., SAVE10, Save10, sAvE10, etc.)",
+        "Verify the same discount is applied in all cases"
+      ],
+      "expected": [
+        {"text": "The same discount is applied in all cases", "basis": "B-R8"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Verify cart update is instantaneous",
+      "preconditions": "User has a product in the cart",
+      "steps": [
+        "Decrease the quantity of the product by clicking the '-' button",
+        "Verify the cart updates instantly"
+      ],
+      "expected": [
+        {"text": "The cart updates instantly", "basis": "B-R2"}
+      ],
+      "priority": "High"
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Verify cart persistence for logged-in users",
+      "preconditions": "User is logged in and has a product in the cart",
+      "steps": [
+        "Log out and log in from another device",
+        "Verify the cart is still present and shows the same items"
+      ],
+      "expected": [
+        {"text": "The cart is still present and shows the same items", "basis": "B-R10"}
+      ],
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-CART-010",
+      "title": "Verify cart can be loaded when not found",
+      "preconditions": "User's cart is not found",
+      "steps": [
+        "Attempt to load the cart",
+        "Verify an appropriate error message is displayed"
+      ],
+      "expected": [
+        {"text": "An appropriate error message is displayed", "basis": "B-R10"}
+      ],
+      "priority": "Medium"
+    }
+  ],
+  "open_questions": [
+    "Are there any specific discount codes to test, or should we use generic examples?"
+  ]
+}
+```

@@ -1,0 +1,229 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Verify adding a product to the cart increments the cart count",
+      "preconditions": "Customer is on the product page of an item.",
+      "steps": [
+        "Add one unit of the item to the cart.",
+        "Verify the cart icon in the header shows 1."
+      ],
+      "expected": [
+        {
+          "text": "The cart icon in the header shows 1.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Verify adding the same product multiple times increments the cart count",
+      "preconditions": "Customer is on the product page of an item.",
+      "steps": [
+        "Add one unit of the item to the cart.",
+        "Add another unit of the item to the cart.",
+        "Verify the cart icon in the header shows 2."
+      ],
+      "expected": [
+        {
+          "text": "The cart icon in the header shows 2.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Verify adding a product to the cart updates the cart page instantly",
+      "preconditions": "Customer is on the product page of an item.",
+      "steps": [
+        "Add one unit of the item to the cart.",
+        "Verify the cart page updates to include the new item."
+      ],
+      "expected": [
+        {
+          "text": "The cart page updates to include the new item.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Verify removing a product from the cart updates the cart count",
+      "preconditions": "Customer has multiple items in the cart.",
+      "steps": [
+        "Decrease the quantity of one item in the cart to 0.",
+        "Verify the item is removed from the cart.",
+        "Verify the cart icon in the header shows the updated count."
+      ],
+      "expected": [
+        {
+          "text": "The item is removed from the cart.",
+          "basis": "B-R2"
+        },
+        {
+          "text": "The cart icon in the header shows the updated count.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Verify removing a product from the cart shows the 'Item removed' message",
+      "preconditions": "Customer has multiple items in the cart.",
+      "steps": [
+        "Decrease the quantity of one item in the cart to 0.",
+        "Verify the message 'Item removed.' appears.",
+        "Verify the message disappears after 5 seconds."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Item removed.' appears.",
+          "basis": "B-R3"
+        },
+        {
+          "text": "The message disappears after 5 seconds.",
+          "basis": "B-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Verify the subtotal is calculated correctly",
+      "preconditions": "Customer has items in the cart with different prices and quantities.",
+      "steps": [
+        "Verify the subtotal is the sum of price × quantity for all lines, shown with two decimals."
+      ],
+      "expected": [
+        {
+          "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Verify shipping costs are calculated correctly",
+      "preconditions": "Customer has items in the cart with a subtotal less than €50.00.",
+      "steps": [
+        "Verify the shipping costs €4.90.",
+        "Verify shipping is free when the subtotal is €50.00 or more."
+      ],
+      "expected": [
+        {
+          "text": "Shipping costs €4.90.",
+          "basis": "B-R5"
+        },
+        {
+          "text": "Shipping is free when the subtotal is €50.00 or more.",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Verify percentage discount codes are applied correctly",
+      "preconditions": "Customer has items in the cart with a subtotal and a valid percentage discount code.",
+      "steps": [
+        "Enter a valid percentage discount code into the field.",
+        "Verify the discount is clearly visible in the order summary."
+      ],
+      "expected": [
+        {
+          "text": "The discount is clearly visible in the order summary.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Verify fixed-amount discount codes are applied correctly",
+      "preconditions": "Customer has items in the cart with a subtotal and a valid fixed-amount discount code.",
+      "steps": [
+        "Enter a valid fixed-amount discount code into the field.",
+        "Verify the discount is clearly visible in the order summary."
+      ],
+      "expected": [
+        {
+          "text": "The discount is clearly visible in the order summary.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-010",
+      "title": "Verify only one discount code can be used per order",
+      "preconditions": "Customer has items in the cart and two valid discount codes.",
+      "steps": [
+        "Enter the first valid discount code into the field.",
+        "Enter the second valid discount code into the field.",
+        "Verify the second code replaces the first code."
+      ],
+      "expected": [
+        {
+          "text": "The second code replaces the first code.",
+          "basis": "B-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-011",
+      "title": "Verify discount codes are case-insensitive",
+      "preconditions": "Customer has items in the cart and a valid discount code.",
+      "steps": [
+        "Enter a valid discount code into the field in lowercase.",
+        "Verify the discount is applied.",
+        "Enter the same discount code into the field in uppercase.",
+        "Verify the discount is applied."
+      ],
+      "expected": [
+        {
+          "text": "The discount is applied.",
+          "basis": "B-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-012",
+      "title": "Verify invalid discount codes are handled correctly",
+      "preconditions": "Customer has items in the cart and an invalid discount code.",
+      "steps": [
+        "Enter an invalid discount code into the field.",
+        "Verify 'This code is not valid.' appears under the code field.",
+        "Verify the totals do not change."
+      ],
+      "expected": [
+        {
+          "text": "The message 'This code is not valid.' appears under the code field.",
+          "basis": "B-R9"
+        },
+        {
+          "text": "The totals do not change.",
+          "basis": "B-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-013",
+      "title": "Verify cart is saved to customer account",
+      "preconditions": "Customer is logged in and has items in the cart.",
+      "steps": [
+        "Verify the cart page updates with the saved items.",
+        "Log out and log in from a different device.",
+        "Verify the saved items are still in the cart."
+      ],
+      "expected": [
+        {
+          "text": "The cart page updates with the saved items.",
+          "basis": "B-R10"
+        },
+        {
+          "text": "The saved items are still in the cart.",
+          "basis": "B-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "Are there any edge cases for the minimum and maximum number of units a product can be added to the cart?"
+  ]
+}

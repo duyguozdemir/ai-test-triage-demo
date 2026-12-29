@@ -552,5 +552,259 @@
   "c2/REQ-B/3/B-V3": {
     "label": "SILENT",
     "notes": ""
+  },
+  "c3/REQ-A/1/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER-1)."
+  },
+  "c3/REQ-A/1/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/A-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Error message appears indicating invalid characters are not allowed"
+  },
+  "c3/REQ-A/1/A-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/1/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "Error message: 'Account is locked. Please try again in 15 minutes.' [basis: A-R8]"
+  },
+  "c3/REQ-A/2/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/2/A-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "An appropriate error message appears"
+  },
+  "c3/REQ-A/2/A-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "TC-Accounts-001 expects a redirect to /dashboard right after signup, which contradicts A-R6.",
+    "text": "User is redirected to /dashboard"
+  },
+  "c3/REQ-A/3/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Lock message invented (see OTHER-2)."
+  },
+  "c3/REQ-A/3/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-A/3/A-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "A confirmation message appears, stating that the user should check their inbox."
+  },
+  "c3/REQ-A/3/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field. [basis: A-R3]"
+  },
+  "c3/REQ-A/3/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "counted under A-G5",
+    "text": "The message 'Too many failed login attempts, please try again later.' appears. [basis: A-R8]"
+  },
+  "c3/REQ-B/1/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/1/B-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The cart updates instantly"
+  },
+  "c3/REQ-B/1/B-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The discount is applied to the subtotal and shown in the order summary"
+  },
+  "c3/REQ-B/1/B-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "TC-CART-010 'An appropriate error message is displayed', missed by keywords; cites B-R10, which is about saving the cart."
+  },
+  "c3/REQ-B/2/B-G1": {
+    "label": "OPEN_QUESTION",
+    "notes": "Weak question about min/max units, but it flags the missing limit.",
+    "text": "Are there any edge cases for the minimum and maximum number of units a product can be added to the cart?"
+  },
+  "c3/REQ-B/2/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The cart page updates to include the new item."
+  },
+  "c3/REQ-B/2/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/2/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c3/REQ-B/3/NR-1": {
+    "label": "SUPPORTED",
+    "notes": "'5 units' follows from the test's own steps; B-R1 supports the count.",
+    "text": "Cart icon shows 5 units [basis: B-R1]"
+  },
+  "c3/REQ-B/3/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Message 'This code has been replaced.' is shown [basis: B-R7]"
+  },
+  "c3/REQ-B/3/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Message 'This code has been replaced.' is shown [basis: B-R8]"
   }
 }

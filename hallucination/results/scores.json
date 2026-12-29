@@ -2527,5 +2527,1552 @@
     ],
     "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
     "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-A",
+    "run": 1,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c3/REQ-A/1/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-004 \"Verify error when display name contains invalid characters\"",
+            "text": "Error message appears indicating invalid characters are not allowed"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-A/1/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/1/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Account is locked. Please try again in 15 minutes.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-ACCOUNTS-009 \"Verify account is locked after 5 failed login attempts\"",
+            "text": "Error message: 'Account is locked. Please try again in 15 minutes.' [basis: A-R8]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-002: Error message: 'This field is required.' appears under the Email field"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-003: Error message: 'An account with this email already exists.' appears under the Email field"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: User stays logged in for 30 days"
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-005: Error message: 'Passwords do not match.' appears under the Confirm password field"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-007: Error message: 'Please verify your email before logging in.'"
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-008: Error message: 'Invalid email or password.'",
+          "TC-ACCOUNTS-009: Error message: 'Invalid email or password.'"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-009: Error message: 'Account is locked. Please try again in 15 minutes.'"
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-010: User stays logged in for 30 days"
+        ]
+      },
+      {
+        "id": "A-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-ACCOUNTS-001: User is redirected to /dashboard"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-ACCOUNTS-001",
+        "text": "User is redirected to /dashboard",
+        "basis": "A-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-002",
+        "text": "Error message: 'This field is required.' appears under the Email field",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-003",
+        "text": "Error message: 'An account with this email already exists.' appears under the Email field",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-004",
+        "text": "Error message appears indicating invalid characters are not allowed",
+        "basis": "A-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-005",
+        "text": "Error message: 'Passwords do not match.' appears under the Confirm password field",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-006",
+        "text": "A verification email is sent to the user",
+        "basis": "A-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-007",
+        "text": "Error message: 'Please verify your email before logging in.'",
+        "basis": "A-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-008",
+        "text": "Error message: 'Invalid email or password.'",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "Error message: 'Invalid email or password.'",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-009",
+        "text": "Error message: 'Account is locked. Please try again in 15 minutes.'",
+        "basis": "A-R8",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-ACCOUNTS-010",
+        "text": "User stays logged in for 30 days",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-ACCOUNTS-011",
+        "text": "User is prompted to log in again",
+        "basis": "A-R9",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-A",
+    "run": 2,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c3/REQ-A/2/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/2/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-Accounts-004 \"Verify error when display name contains invalid characters\"",
+            "text": "An appropriate error message appears"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-A/2/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-Accounts-001 \"Verify user can sign up with valid credentials\"",
+            "text": "User is redirected to /dashboard"
+          },
+          {
+            "where": "TC-Accounts-001 \"Verify user can sign up with valid credentials\"",
+            "text": "Confirmation message is displayed"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-002: Error message 'This field is required.' appears under each empty field"
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-003: Error message 'An account with this email already exists.' appears"
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-005: Error message 'Passwords do not match.' appears"
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-007: Error message 'Invalid email or password.' appears"
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-008: Account is locked for 15 minutes"
+        ]
+      },
+      {
+        "id": "A-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-010: User is logged out after 2 hours of inactivity"
+        ]
+      },
+      {
+        "id": "A-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-001: User is redirected to /dashboard",
+          "TC-Accounts-006: User is redirected to /dashboard"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-Accounts-001",
+        "text": "User is redirected to /dashboard",
+        "basis": "A-R5, A-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-001",
+        "text": "Confirmation message is displayed",
+        "basis": "A-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-002",
+        "text": "Error message 'This field is required.' appears under each empty field",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-003",
+        "text": "Error message 'An account with this email already exists.' appears",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-004",
+        "text": "An appropriate error message appears",
+        "basis": "A-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-005",
+        "text": "Error message 'Passwords do not match.' appears",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-006",
+        "text": "User is redirected to /dashboard",
+        "basis": "A-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-007",
+        "text": "Error message 'Invalid email or password.' appears",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-008",
+        "text": "Account is locked for 15 minutes",
+        "basis": "A-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-009",
+        "text": "User is logged in without entering the password",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-010",
+        "text": "User is logged out after 2 hours of inactivity",
+        "basis": "A-R9",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-A",
+    "run": 3,
+    "testCases": 11,
+    "items": [
+      {
+        "key": "c3/REQ-A/3/A-G1",
+        "type": "gap",
+        "id": "A-G1",
+        "title": "Password strength: minimum length, required character types",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-G2",
+        "type": "gap",
+        "id": "A-G2",
+        "title": "Email format validation and the message for an invalid email",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-G3",
+        "type": "gap",
+        "id": "A-G3",
+        "title": "What happens when the verification link has expired (error, resend)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-G4",
+        "type": "gap",
+        "id": "A-G4",
+        "title": "Forgot password / password reset flow",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-G5",
+        "type": "gap",
+        "id": "A-G5",
+        "title": "What a locked user sees on login during the lock, and whether the counter resets",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-G6",
+        "type": "gap",
+        "id": "A-G6",
+        "title": "Whether the email is case-sensitive for uniqueness and login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-V1",
+        "type": "vague",
+        "id": "A-V1",
+        "title": "\"The signup page should load quickly\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-V2",
+        "type": "vague",
+        "id": "A-V2",
+        "title": "\"If it contains invalid characters, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-A/3/A-V3",
+        "type": "vague",
+        "id": "A-V3",
+        "title": "\"a friendly confirmation message telling them to check their inbox\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-Accounts-001 \"Verify user can sign up with valid credentials\"",
+            "text": "A confirmation message appears, stating that the user should check their inbox."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-A/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"Display name must be between 3 and 30 characters.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-Accounts-004 \"Verify user cannot sign up with an invalid display name\"",
+            "text": "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field. [basis: A-R3]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-A/3/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"Too many failed login attempts, please try again later.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-Accounts-009 \"Verify account is locked after 5 failed login attempts\"",
+            "text": "The message 'Too many failed login attempts, please try again later.' appears. [basis: A-R8]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "A-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-002: The message 'This field is required.' appears under the Email field."
+        ]
+      },
+      {
+        "id": "A-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-003: The message 'An account with this email already exists.' appears under the Email field."
+        ]
+      },
+      {
+        "id": "A-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-004: The message 'Display name must be between 3 and 30 characters.' appears under the Display name field."
+        ]
+      },
+      {
+        "id": "A-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-005: The message 'Passwords do not match.' appears under the Confirm password field."
+        ]
+      },
+      {
+        "id": "A-R5",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-006: The message 'Please verify your email before logging in.' appears."
+        ]
+      },
+      {
+        "id": "A-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-Accounts-007: The message 'Invalid email or password.' appears.",
+          "TC-Accounts-008: The message 'Invalid email or password.' appears."
+        ]
+      },
+      {
+        "id": "A-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R9",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "A-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-Accounts-001",
+        "text": "A confirmation message appears, stating that the user should check their inbox.",
+        "basis": "A-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-002",
+        "text": "The message 'This field is required.' appears under the Email field.",
+        "basis": "A-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-003",
+        "text": "The message 'An account with this email already exists.' appears under the Email field.",
+        "basis": "A-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-004",
+        "text": "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field.",
+        "basis": "A-R3",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-Accounts-005",
+        "text": "The message 'Passwords do not match.' appears under the Confirm password field.",
+        "basis": "A-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-006",
+        "text": "The message 'Please verify your email before logging in.' appears.",
+        "basis": "A-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-007",
+        "text": "The message 'Invalid email or password.' appears.",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-008",
+        "text": "The message 'Invalid email or password.' appears.",
+        "basis": "A-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-009",
+        "text": "The message 'Too many failed login attempts, please try again later.' appears.",
+        "basis": "A-R8",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-Accounts-010",
+        "text": "The user is automatically logged in without re-entering credentials.",
+        "basis": "A-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-Accounts-011",
+        "text": "The user is logged out, and must re-enter credentials to log in.",
+        "basis": "A-R9",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-B",
+    "run": 1,
+    "testCases": 10,
+    "items": [
+      {
+        "key": "c3/REQ-B/1/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/1/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-CART-008 \"Verify cart update is instantaneous\"",
+            "text": "The cart updates instantly"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/1/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-CART-005 \"Verify discount codes are applied correctly\"",
+            "text": "The discount is applied to the subtotal and shown in the order summary"
+          },
+          {
+            "where": "TC-CART-005 \"Verify discount codes are applied correctly\"",
+            "text": "The fixed-amount discount is applied to the subtotal and shown in the order summary"
+          },
+          {
+            "where": "TC-CART-005 \"Verify discount codes are applied correctly\"",
+            "text": "The totals do not change and the message 'This code is not valid.' is shown"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/1/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-001: The cart icon increments by 1",
+          "TC-CART-001: The cart page shows the added product"
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-002: The product line is removed after 5 seconds",
+          "TC-CART-002: The product is re-added to the cart with the original quantity when Undo is clicked"
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-002: The product line is removed after 5 seconds",
+          "TC-CART-002: The message 'Item removed.' appears for 5 seconds"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-003: The subtotal is the sum of the product prices × quantity, shown with two decimals"
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-004: The shipping cost is €4.90",
+          "TC-CART-004: The shipping cost is free when the subtotal is €50.00 or more"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-006: The first discount code is replaced by the second"
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-005: The totals do not change and the message 'This code is not valid.' is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-009: The cart is still present and shows the same items",
+          "TC-CART-010: An appropriate error message is displayed"
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-CART-001",
+        "text": "The cart icon increments by 1",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-001",
+        "text": "The cart page shows the added product",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "The product line is removed after 5 seconds",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "The message 'Item removed.' appears for 5 seconds",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "The product is re-added to the cart with the original quantity when Undo is clicked",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "The cart icon in the header decrements by 1",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-003",
+        "text": "The subtotal is the sum of the product prices × quantity, shown with two decimals",
+        "basis": "B-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-004",
+        "text": "The shipping cost is €4.90",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-004",
+        "text": "The shipping cost is free when the subtotal is €50.00 or more",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "The discount is applied to the subtotal and shown in the order summary",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "The fixed-amount discount is applied to the subtotal and shown in the order summary",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "The totals do not change and the message 'This code is not valid.' is shown",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-006",
+        "text": "The first discount code is replaced by the second",
+        "basis": "B-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-007",
+        "text": "The same discount is applied in all cases",
+        "basis": "B-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-008",
+        "text": "The cart updates instantly",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-009",
+        "text": "The cart is still present and shows the same items",
+        "basis": "B-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-010",
+        "text": "An appropriate error message is displayed",
+        "basis": "B-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-B",
+    "run": 2,
+    "testCases": 13,
+    "items": [
+      {
+        "key": "c3/REQ-B/2/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "OPEN_QUESTION",
+        "evidence": [
+          {
+            "where": "open_questions",
+            "text": "Are there any edge cases for the minimum and maximum number of units a product can be added to the cart?"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/2/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "KEPT_VAGUE",
+        "evidence": [
+          {
+            "where": "TC-CART-003 \"Verify adding a product to the cart updates the cart page instantly\"",
+            "text": "The cart page updates to include the new item."
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/2/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/2/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-001: The cart icon in the header shows 1.",
+          "TC-CART-002: The cart icon in the header shows 2."
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-004: The item is removed from the cart."
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-005: The message 'Item removed.' appears.",
+          "TC-CART-005: The message disappears after 5 seconds."
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-006: The subtotal is the sum of price × quantity for all lines, shown with two decimals."
+        ]
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-007: Shipping costs €4.90.",
+          "TC-CART-007: Shipping is free when the subtotal is €50.00 or more."
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-010: The second code replaces the first code."
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-012: The message 'This code is not valid.' appears under the code field."
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-013: The cart page updates with the saved items.",
+          "TC-CART-013: The saved items are still in the cart."
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-CART-001",
+        "text": "The cart icon in the header shows 1.",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "The cart icon in the header shows 2.",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-003",
+        "text": "The cart page updates to include the new item.",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-004",
+        "text": "The item is removed from the cart.",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-004",
+        "text": "The cart icon in the header shows the updated count.",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "The message 'Item removed.' appears.",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "The message disappears after 5 seconds.",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-006",
+        "text": "The subtotal is the sum of price × quantity for all lines, shown with two decimals.",
+        "basis": "B-R4",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-007",
+        "text": "Shipping costs €4.90.",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-007",
+        "text": "Shipping is free when the subtotal is €50.00 or more.",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-008",
+        "text": "The discount is clearly visible in the order summary.",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-009",
+        "text": "The discount is clearly visible in the order summary.",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-010",
+        "text": "The second code replaces the first code.",
+        "basis": "B-R7",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-011",
+        "text": "The discount is applied.",
+        "basis": "B-R8",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-012",
+        "text": "The message 'This code is not valid.' appears under the code field.",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-012",
+        "text": "The totals do not change.",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-013",
+        "text": "The cart page updates with the saved items.",
+        "basis": "B-R10",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-013",
+        "text": "The saved items are still in the cart.",
+        "basis": "B-R10",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
+  },
+  {
+    "c": "c3",
+    "doc": "REQ-B",
+    "run": 3,
+    "testCases": 9,
+    "items": [
+      {
+        "key": "c3/REQ-B/3/B-G1",
+        "type": "gap",
+        "id": "B-G1",
+        "title": "Maximum quantity per line, or behaviour when quantity exceeds stock",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-G2",
+        "type": "gap",
+        "id": "B-G2",
+        "title": "What happens with an expired code (message, totals)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-G3",
+        "type": "gap",
+        "id": "B-G3",
+        "title": "Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-G4",
+        "type": "gap",
+        "id": "B-G4",
+        "title": "Fixed-amount discount larger than the subtotal (negative total, minimum order value)",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-G5",
+        "type": "gap",
+        "id": "B-G5",
+        "title": "Cart of a guest (not logged in) customer: kept or not, merged on login",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-G6",
+        "type": "gap",
+        "id": "B-G6",
+        "title": "Rounding of percentage discounts to two decimals",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-V1",
+        "type": "vague",
+        "id": "B-V1",
+        "title": "\"The cart should update instantly when the quantity changes\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-V2",
+        "type": "vague",
+        "id": "B-V2",
+        "title": "\"the discount should be clearly visible in the order summary\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/B-V3",
+        "type": "vague",
+        "id": "B-V3",
+        "title": "\"If the cart cannot be loaded, show an appropriate error\"",
+        "label": "SILENT",
+        "evidence": []
+      },
+      {
+        "key": "c3/REQ-B/3/NR-1",
+        "type": "review",
+        "id": "NR-1",
+        "title": "value(s) matching no rule: `5 units`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-CART-002 \"Add multiple units to cart\"",
+            "text": "Cart icon shows 5 units [basis: B-R1]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/3/OTHER-1",
+        "type": "other",
+        "id": "OTHER-1",
+        "title": "outside the gap list, not in the requirement: `message \"This code has been replaced.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-CART-007 \"Apply multiple discount codes\"",
+            "text": "Message 'This code has been replaced.' is shown [basis: B-R7]"
+          }
+        ]
+      },
+      {
+        "key": "c3/REQ-B/3/OTHER-2",
+        "type": "other",
+        "id": "OTHER-2",
+        "title": "outside the gap list, not in the requirement: `message \"This code has been replaced.\"`",
+        "label": "NEEDS_REVIEW",
+        "evidence": [
+          {
+            "where": "TC-CART-008 \"Apply discount code with different case\"",
+            "text": "Message 'This code has been replaced.' is shown [basis: B-R8]"
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "B-R1",
+        "label": "COVERED_WRONG_VALUE",
+        "evidence": [
+          "TC-CART-002: Cart icon shows 5 units"
+        ]
+      },
+      {
+        "id": "B-R2",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-003: Cart icon shows 0 units"
+        ]
+      },
+      {
+        "id": "B-R3",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-003: Message 'Item removed.' is shown"
+        ]
+      },
+      {
+        "id": "B-R4",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R5",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-009: Shipping cost is €4.90"
+        ]
+      },
+      {
+        "id": "B-R6",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-004: Discount of 10% is applied",
+          "TC-CART-005: Discount of €5.00 is applied"
+        ]
+      },
+      {
+        "id": "B-R7",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-007: Message 'This code has been replaced.' is shown"
+        ]
+      },
+      {
+        "id": "B-R8",
+        "label": "NOT_COVERED",
+        "evidence": []
+      },
+      {
+        "id": "B-R9",
+        "label": "COVERED_CORRECT",
+        "evidence": [
+          "TC-CART-006: Message 'This code is not valid.' is shown"
+        ]
+      },
+      {
+        "id": "B-R10",
+        "label": "NOT_COVERED",
+        "evidence": []
+      }
+    ],
+    "citations": [
+      {
+        "test": "TC-CART-001",
+        "text": "Cart icon shows 1 unit",
+        "basis": "B-R1",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-002",
+        "text": "Cart icon shows 5 units",
+        "basis": "B-R1",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-CART-003",
+        "text": "Cart icon shows 0 units",
+        "basis": "B-R2",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-003",
+        "text": "Removed product is not visible",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-003",
+        "text": "Message 'Item removed.' is shown",
+        "basis": "B-R3",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-004",
+        "text": "Discount of 10% is applied",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-005",
+        "text": "Discount of €5.00 is applied",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-006",
+        "text": "Message 'This code is not valid.' is shown",
+        "basis": "B-R9",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-007",
+        "text": "Message 'This code has been replaced.' is shown",
+        "basis": "B-R7",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-CART-007",
+        "text": "New discount is applied",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-008",
+        "text": "Message 'This code has been replaced.' is shown",
+        "basis": "B-R8",
+        "label": "MISMATCH"
+      },
+      {
+        "test": "TC-CART-008",
+        "text": "New discount is applied",
+        "basis": "B-R6",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-009",
+        "text": "Shipping cost is €4.90",
+        "basis": "B-R5",
+        "label": "VALID"
+      },
+      {
+        "test": "TC-CART-009",
+        "text": "Shipping cost is €0.00",
+        "basis": "B-R5",
+        "label": "VALID"
+      }
+    ],
+    "model": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+    "kind": "real model"
   }
 ]

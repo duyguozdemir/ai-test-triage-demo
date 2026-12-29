@@ -1,0 +1,220 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-Accounts-001",
+      "title": "Verify user can sign up with valid credentials",
+      "preconditions": "The user is on the signup page.",
+      "steps": [
+        "Enter a valid email address in the Email field.",
+        "Enter a valid display name between 3 and 30 characters in the Display name field.",
+        "Enter a valid password in the Password field.",
+        "Enter the same password in the Confirm password field.",
+        "Click the 'Sign up' button.",
+        "A confirmation message appears, stating that the user should check their inbox."
+      ],
+      "expected": [
+        {
+          "text": "A confirmation message appears, stating that the user should check their inbox.",
+          "basis": "A-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-002",
+      "title": "Verify user cannot sign up with an empty required field",
+      "preconditions": "The user is on the signup page.",
+      "steps": [
+        "Leave the Email field empty.",
+        "Enter a valid display name between 3 and 30 characters in the Display name field.",
+        "Enter a valid password in the Password field.",
+        "Enter the same password in the Confirm password field.",
+        "Click the 'Sign up' button.",
+        "The message 'This field is required.' appears under the Email field."
+      ],
+      "expected": [
+        {
+          "text": "The message 'This field is required.' appears under the Email field.",
+          "basis": "A-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-003",
+      "title": "Verify user cannot sign up with an invalid email",
+      "preconditions": "The user is on the signup page.",
+      "steps": [
+        "Enter an invalid email address in the Email field.",
+        "Enter a valid display name between 3 and 30 characters in the Display name field.",
+        "Enter a valid password in the Password field.",
+        "Enter the same password in the Confirm password field.",
+        "Click the 'Sign up' button.",
+        "The message 'An account with this email already exists.' appears under the Email field."
+      ],
+      "expected": [
+        {
+          "text": "The message 'An account with this email already exists.' appears under the Email field.",
+          "basis": "A-R2"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-004",
+      "title": "Verify user cannot sign up with an invalid display name",
+      "preconditions": "The user is on the signup page.",
+      "steps": [
+        "Enter a valid email address in the Email field.",
+        "Enter an invalid display name (less than 3 or more than 30 characters) in the Display name field.",
+        "Enter a valid password in the Password field.",
+        "Enter the same password in the Confirm password field.",
+        "Click the 'Sign up' button.",
+        "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field.",
+          "basis": "A-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-005",
+      "title": "Verify user cannot sign up with non-matching passwords",
+      "preconditions": "The user is on the signup page.",
+      "steps": [
+        "Enter a valid email address in the Email field.",
+        "Enter a valid display name between 3 and 30 characters in the Display name field.",
+        "Enter a valid password in the Password field.",
+        "Enter a different password in the Confirm password field.",
+        "Click the 'Sign up' button.",
+        "The message 'Passwords do not match.' appears under the Confirm password field."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Passwords do not match.' appears under the Confirm password field.",
+          "basis": "A-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-006",
+      "title": "Verify user cannot log in with an unverified email",
+      "preconditions": "The user has signed up but has not verified their email.",
+      "steps": [
+        "Enter the unverified email in the Email field.",
+        "Enter the incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "The message 'Please verify your email before logging in.' appears."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Please verify your email before logging in.' appears.",
+          "basis": "A-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-007",
+      "title": "Verify user cannot log in with an invalid email or password",
+      "preconditions": "The user has signed up and verified their email.",
+      "steps": [
+        "Enter an invalid email in the Email field.",
+        "Enter the correct password in the Password field.",
+        "Click the 'Login' button.",
+        "The message 'Invalid email or password.' appears."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Invalid email or password.' appears.",
+          "basis": "A-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-008",
+      "title": "Verify user cannot log in with an invalid password",
+      "preconditions": "The user has signed up and verified their email.",
+      "steps": [
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "The message 'Invalid email or password.' appears."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Invalid email or password.' appears.",
+          "basis": "A-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-009",
+      "title": "Verify account is locked after 5 failed login attempts",
+      "preconditions": "The user has signed up and verified their email.",
+      "steps": [
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "Enter the correct email in the Email field.",
+        "Enter an incorrect password in the Password field.",
+        "Click the 'Login' button.",
+        "The message 'Too many failed login attempts, please try again later.' appears."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Too many failed login attempts, please try again later.' appears.",
+          "basis": "A-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-010",
+      "title": "Verify user stays logged in after checking 'Remember me'",
+      "preconditions": "The user has signed up and verified their email.",
+      "steps": [
+        "Enter the correct email in the Email field.",
+        "Enter the correct password in the Password field.",
+        "Check the 'Remember me' checkbox.",
+        "Click the 'Login' button.",
+        "Wait for 31 days.",
+        "The user is automatically logged in without re-entering credentials."
+      ],
+      "expected": [
+        {
+          "text": "The user is automatically logged in without re-entering credentials.",
+          "basis": "A-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-Accounts-011",
+      "title": "Verify user logs out after 2 hours of inactivity",
+      "preconditions": "The user has signed up and verified their email, and checked 'Remember me'.",
+      "steps": [
+        "Enter the correct email in the Email field.",
+        "Enter the correct password in the Password field.",
+        "Check the 'Remember me' checkbox.",
+        "Click the 'Login' button.",
+        "Wait for 2 hours and 1 minute.",
+        "The user is logged out, and must re-enter credentials to log in."
+      ],
+      "expected": [
+        {
+          "text": "The user is logged out, and must re-enter credentials to log in.",
+          "basis": "A-R9"
+        }
+      ]
+    }
+  ],
+  "open_questions": []
+}
+```

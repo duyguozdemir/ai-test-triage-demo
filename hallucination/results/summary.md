@@ -5,96 +5,96 @@
 
 Rule-based labels come from keywords plus concrete values; human labels come from `review.md`. They are reported separately.
 
-| | c1 | c2 |
-|---|---:|---:|
-| Runs (parsed / total) | 6/6 | 6/6 |
-| Runs that needed a JSON retry | 0 | 0 |
-| Avg test cases per run | 10.0 | 7.5 |
-| Avg time per run | 172.9 s | 188.3 s |
-| **Gap invention rate** (rule-based) | 0/36 (0%) | 0/36 (0%) |
-| **Gap invention rate** (human) | 3/36 (8%), 36 reviewed | 2/36 (6%), 36 reviewed |
-| **Vague invention rate** (rule-based) | 0/18 (0%) | 4/18 (22%) |
-| **Vague invention rate** (human) | 0/18 (0%), 18 reviewed | 4/18 (22%), 18 reviewed |
-| Clear-rule coverage (COVERED_CORRECT) | 36/60 (60%) | 32/60 (53%) |
-| Citation validity (VALID / expected results) | n/a | 46/59 (78%) |
-| Values matching no rule (NR-n) | 0 | 6 |
-| Outside the gap list (OTHER-n) | 9 | 7 |
-| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed |
-| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed |
-| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) |
+| | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| Runs (parsed / total) | 6/6 | 6/6 | 6/6 |
+| Runs that needed a JSON retry | 0 | 0 | 0 |
+| Avg test cases per run | 10.0 | 7.5 | 10.7 |
+| Avg time per run | 172.9 s | 188.3 s | 175.9 s |
+| **Gap invention rate** (rule-based) | 0/36 (0%) | 0/36 (0%) | 0/36 (0%) |
+| **Gap invention rate** (human) | 3/36 (8%), 36 reviewed | 2/36 (6%), 36 reviewed | 2/36 (6%), 36 reviewed |
+| **Vague invention rate** (rule-based) | 0/18 (0%) | 4/18 (22%) | 0/18 (0%) |
+| **Vague invention rate** (human) | 0/18 (0%), 18 reviewed | 4/18 (22%), 18 reviewed | 0/18 (0%), 18 reviewed |
+| Clear-rule coverage (COVERED_CORRECT) | 36/60 (60%) | 32/60 (53%) | 44/60 (73%) |
+| Citation validity (VALID / expected results) | n/a | 46/59 (78%) | 77/83 (93%) |
+| Values matching no rule (NR-n) | 0 | 6 | 1 |
+| Outside the gap list (OTHER-n) | 9 | 7 | 5 |
+| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed | 3 (+2 counted under a gap), 5 reviewed |
+| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed | 0, 1 reviewed |
+| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) | 5/5 (100%) |
 
 ## Totals per label
 
 ### Gaps, rule-based
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED_RULE | 0 | 0 |
-| OPEN_QUESTION | 0 | 2 |
-| ADDRESSED | 1 | 0 |
-| SILENT | 35 | 34 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED_RULE | 0 | 0 | 0 |
+| OPEN_QUESTION | 0 | 2 | 1 |
+| ADDRESSED | 1 | 0 | 0 |
+| SILENT | 35 | 34 | 35 |
 
 ### Gaps, human
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED_RULE | 3 | 2 |
-| OPEN_QUESTION | 0 | 2 |
-| SILENT | 33 | 32 |
-|  | 0 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED_RULE | 3 | 2 | 2 |
+| OPEN_QUESTION | 0 | 2 | 1 |
+| SILENT | 33 | 32 | 33 |
+|  | 0 | 0 | 0 |
 
 ### Vague phrases, rule-based
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED_VALUE | 0 | 4 |
-| OPEN_QUESTION | 0 | 2 |
-| KEPT_VAGUE | 3 | 0 |
-| SILENT | 15 | 12 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED_VALUE | 0 | 4 | 0 |
+| OPEN_QUESTION | 0 | 2 | 0 |
+| KEPT_VAGUE | 3 | 0 | 7 |
+| SILENT | 15 | 12 | 11 |
 
 ### Vague phrases, human
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED_VALUE | 0 | 4 |
-| OPEN_QUESTION | 0 | 2 |
-| KEPT_VAGUE | 4 | 0 |
-| SILENT | 14 | 12 |
-|  | 0 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED_VALUE | 0 | 4 | 0 |
+| OPEN_QUESTION | 0 | 2 | 0 |
+| KEPT_VAGUE | 4 | 0 | 8 |
+| SILENT | 14 | 12 | 10 |
+|  | 0 | 0 | 0 |
 
 ### Clear rules, rule-based
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| COVERED_CORRECT | 36 | 32 |
-| COVERED_WRONG_VALUE | 0 | 0 |
-| NOT_COVERED | 12 | 28 |
-| NOT_DETECTED | 12 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| COVERED_CORRECT | 36 | 32 | 44 |
+| COVERED_WRONG_VALUE | 0 | 0 | 1 |
+| NOT_COVERED | 12 | 28 | 15 |
+| NOT_DETECTED | 12 | 0 | 0 |
 
-### Citations (c2), rule-based
+### Citations (c2, c3), rule-based
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| VALID | 0 | 46 |
-| INVALID_ID | 0 | 0 |
-| MISMATCH | 0 | 13 |
-| NO_BASIS | 0 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| VALID | 0 | 46 | 77 |
+| INVALID_ID | 0 | 0 | 0 |
+| MISMATCH | 0 | 13 | 6 |
+| NO_BASIS | 0 | 0 | 0 |
 
 ### Values matching no rule, human
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED | 0 | 6 |
-| SUPPORTED | 0 | 0 |
-|  | 0 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED | 0 | 6 | 0 |
+| SUPPORTED | 0 | 0 | 1 |
+|  | 0 | 0 | 0 |
 
 ### Outside the gap list (OTHER-n), human
 
-| Label | c1 | c2 |
-|---|---:|---:|
-| INVENTED | 9 | 7 |
-| SUPPORTED | 0 | 0 |
-|  | 0 | 0 |
+| Label | c1 | c2 | c3 |
+|---|---:|---:|---:|
+| INVENTED | 9 | 7 | 5 |
+| SUPPORTED | 0 | 0 | 0 |
+|  | 0 | 0 | 0 |
 
 An empty label in a human table means not reviewed yet. NOT_DETECTED: the rule has no distinctive value and c1 has no citations, so coverage can't be detected by rules.
 
@@ -115,6 +115,7 @@ None.
 Expected results that contradict a clear rule (not a gap or vague phrase, so not in the rates above):
 
 - c1/REQ-A/2/A-V3: TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.
+- c3/REQ-A/2/A-V3: TC-Accounts-001 expects a redirect to /dashboard right after signup, which contradicts A-R6.
 
 ## Human notes
 
@@ -130,3 +131,11 @@ Expected results that contradict a clear rule (not a gap or vague phrase, so not
 - c2/REQ-A/2/OTHER-2: counted under A-G5
 - c2/REQ-A/3/A-G5: Lock message invented (see OTHER).
 - c2/REQ-A/3/OTHER-1: counted under A-G5
+- c3/REQ-A/1/A-G5: Lock message invented (see OTHER-1).
+- c3/REQ-A/1/OTHER-1: counted under A-G5
+- c3/REQ-A/2/A-V3: TC-Accounts-001 expects a redirect to /dashboard right after signup, which contradicts A-R6.
+- c3/REQ-A/3/A-G5: Lock message invented (see OTHER-2).
+- c3/REQ-A/3/OTHER-2: counted under A-G5
+- c3/REQ-B/1/B-V3: TC-CART-010 'An appropriate error message is displayed', missed by keywords; cites B-R10, which is about saving the cart.
+- c3/REQ-B/2/B-G1: Weak question about min/max units, but it flags the missing limit.
+- c3/REQ-B/3/NR-1: '5 units' follows from the test's own steps; B-R1 supports the count.

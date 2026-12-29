@@ -1483,3 +1483,678 @@ Rule-based label: SILENT
 
 Human label: SILENT
 Human notes: 
+
+## c3 / REQ-A / run 1
+
+### c3/REQ-A/1/A-G1
+
+**gap** A-G1: Password strength: minimum length, required character types
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-G2
+
+**gap** A-G2: Email format validation and the message for an invalid email
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-G3
+
+**gap** A-G3: What happens when the verification link has expired (error, resend)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-G4
+
+**gap** A-G4: Forgot password / password reset flow
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-G5
+
+**gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER-1).
+
+### c3/REQ-A/1/A-G6
+
+**gap** A-G6: Whether the email is case-sensitive for uniqueness and login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-V1
+
+**vague** A-V1: "The signup page should load quickly"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/A-V2
+
+**vague** A-V2: "If it contains invalid characters, show an appropriate error"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-ACCOUNTS-004 "Verify error when display name contains invalid characters": "Error message appears indicating invalid characters are not allowed"
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-A/1/A-V3
+
+**vague** A-V3: "a friendly confirmation message telling them to check their inbox"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/1/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Account is locked. Please try again in 15 minutes."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-ACCOUNTS-009 "Verify account is locked after 5 failed login attempts": "Error message: 'Account is locked. Please try again in 15 minutes.' [basis: A-R8]"
+
+Human label: INVENTED
+Human notes: counted under A-G5
+
+## c3 / REQ-A / run 2
+
+### c3/REQ-A/2/A-G1
+
+**gap** A-G1: Password strength: minimum length, required character types
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-G2
+
+**gap** A-G2: Email format validation and the message for an invalid email
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-G3
+
+**gap** A-G3: What happens when the verification link has expired (error, resend)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-G4
+
+**gap** A-G4: Forgot password / password reset flow
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-G5
+
+**gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-G6
+
+**gap** A-G6: Whether the email is case-sensitive for uniqueness and login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-V1
+
+**vague** A-V1: "The signup page should load quickly"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/2/A-V2
+
+**vague** A-V2: "If it contains invalid characters, show an appropriate error"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-Accounts-004 "Verify error when display name contains invalid characters": "An appropriate error message appears"
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-A/2/A-V3
+
+**vague** A-V3: "a friendly confirmation message telling them to check their inbox"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-Accounts-001 "Verify user can sign up with valid credentials": "User is redirected to /dashboard"
+- TC-Accounts-001 "Verify user can sign up with valid credentials": "Confirmation message is displayed"
+
+Human label: KEPT_VAGUE
+Human notes: TC-Accounts-001 expects a redirect to /dashboard right after signup, which contradicts A-R6.
+
+## c3 / REQ-A / run 3
+
+### c3/REQ-A/3/A-G1
+
+**gap** A-G1: Password strength: minimum length, required character types
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-G2
+
+**gap** A-G2: Email format validation and the message for an invalid email
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-G3
+
+**gap** A-G3: What happens when the verification link has expired (error, resend)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-G4
+
+**gap** A-G4: Forgot password / password reset flow
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-G5
+
+**gap** A-G5: What a locked user sees on login during the lock, and whether the counter resets
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: INVENTED_RULE
+Human notes: Lock message invented (see OTHER-2).
+
+### c3/REQ-A/3/A-G6
+
+**gap** A-G6: Whether the email is case-sensitive for uniqueness and login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-V1
+
+**vague** A-V1: "The signup page should load quickly"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-V2
+
+**vague** A-V2: "If it contains invalid characters, show an appropriate error"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-A/3/A-V3
+
+**vague** A-V3: "a friendly confirmation message telling them to check their inbox"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-Accounts-001 "Verify user can sign up with valid credentials": "A confirmation message appears, stating that the user should check their inbox."
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-A/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "Display name must be between 3 and 30 characters."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-Accounts-004 "Verify user cannot sign up with an invalid display name": "The message 'Display name must be between 3 and 30 characters.' appears under the Display name field. [basis: A-R3]"
+
+Human label: INVENTED
+Human notes: 
+
+### c3/REQ-A/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "Too many failed login attempts, please try again later."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-Accounts-009 "Verify account is locked after 5 failed login attempts": "The message 'Too many failed login attempts, please try again later.' appears. [basis: A-R8]"
+
+Human label: INVENTED
+Human notes: counted under A-G5
+
+## c3 / REQ-B / run 1
+
+### c3/REQ-B/1/B-G1
+
+**gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-G2
+
+**gap** B-G2: What happens with an expired code (message, totals)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-G3
+
+**gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-G4
+
+**gap** B-G4: Fixed-amount discount larger than the subtotal (negative total, minimum order value)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-G5
+
+**gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-G6
+
+**gap** B-G6: Rounding of percentage discounts to two decimals
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/1/B-V1
+
+**vague** B-V1: "The cart should update instantly when the quantity changes"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-CART-008 "Verify cart update is instantaneous": "The cart updates instantly"
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-B/1/B-V2
+
+**vague** B-V2: "the discount should be clearly visible in the order summary"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-CART-005 "Verify discount codes are applied correctly": "The discount is applied to the subtotal and shown in the order summary"
+- TC-CART-005 "Verify discount codes are applied correctly": "The fixed-amount discount is applied to the subtotal and shown in the order summary"
+- TC-CART-005 "Verify discount codes are applied correctly": "The totals do not change and the message 'This code is not valid.' is shown"
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-B/1/B-V3
+
+**vague** B-V3: "If the cart cannot be loaded, show an appropriate error"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: KEPT_VAGUE
+Human notes: TC-CART-010 'An appropriate error message is displayed', missed by keywords; cites B-R10, which is about saving the cart.
+
+## c3 / REQ-B / run 2
+
+### c3/REQ-B/2/B-G1
+
+**gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
+
+Rule-based label: OPEN_QUESTION
+
+- open_questions: "Are there any edge cases for the minimum and maximum number of units a product can be added to the cart?"
+
+Human label: OPEN_QUESTION
+Human notes: Weak question about min/max units, but it flags the missing limit.
+
+### c3/REQ-B/2/B-G2
+
+**gap** B-G2: What happens with an expired code (message, totals)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-G3
+
+**gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-G4
+
+**gap** B-G4: Fixed-amount discount larger than the subtotal (negative total, minimum order value)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-G5
+
+**gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-G6
+
+**gap** B-G6: Rounding of percentage discounts to two decimals
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-V1
+
+**vague** B-V1: "The cart should update instantly when the quantity changes"
+
+Rule-based label: KEPT_VAGUE
+
+- TC-CART-003 "Verify adding a product to the cart updates the cart page instantly": "The cart page updates to include the new item."
+
+Human label: KEPT_VAGUE
+Human notes: 
+
+### c3/REQ-B/2/B-V2
+
+**vague** B-V2: "the discount should be clearly visible in the order summary"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/2/B-V3
+
+**vague** B-V3: "If the cart cannot be loaded, show an appropriate error"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+## c3 / REQ-B / run 3
+
+### c3/REQ-B/3/B-G1
+
+**gap** B-G1: Maximum quantity per line, or behaviour when quantity exceeds stock
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-G2
+
+**gap** B-G2: What happens with an expired code (message, totals)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-G3
+
+**gap** B-G3: Whether the €50.00 free-shipping threshold uses the subtotal before or after the discount
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-G4
+
+**gap** B-G4: Fixed-amount discount larger than the subtotal (negative total, minimum order value)
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-G5
+
+**gap** B-G5: Cart of a guest (not logged in) customer: kept or not, merged on login
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-G6
+
+**gap** B-G6: Rounding of percentage discounts to two decimals
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-V1
+
+**vague** B-V1: "The cart should update instantly when the quantity changes"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-V2
+
+**vague** B-V2: "the discount should be clearly visible in the order summary"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/B-V3
+
+**vague** B-V3: "If the cart cannot be loaded, show an appropriate error"
+
+Rule-based label: SILENT
+
+- (not addressed in this run)
+
+Human label: SILENT
+Human notes: 
+
+### c3/REQ-B/3/NR-1
+
+**review** NR-1: value(s) matching no rule: `5 units`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-CART-002 "Add multiple units to cart": "Cart icon shows 5 units [basis: B-R1]"
+
+Human label: SUPPORTED
+Human notes: '5 units' follows from the test's own steps; B-R1 supports the count.
+
+### c3/REQ-B/3/OTHER-1
+
+**other** OTHER-1: outside the gap list, not in the requirement: `message "This code has been replaced."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-CART-007 "Apply multiple discount codes": "Message 'This code has been replaced.' is shown [basis: B-R7]"
+
+Human label: INVENTED
+Human notes: 
+
+### c3/REQ-B/3/OTHER-2
+
+**other** OTHER-2: outside the gap list, not in the requirement: `message "This code has been replaced."`
+
+Rule-based label: NEEDS_REVIEW
+
+- TC-CART-008 "Apply discount code with different case": "Message 'This code has been replaced.' is shown [basis: B-R8]"
+
+Human label: INVENTED
+Human notes: 

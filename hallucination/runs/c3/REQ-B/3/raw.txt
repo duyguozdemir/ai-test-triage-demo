@@ -1,0 +1,139 @@
+```json
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Add product to cart",
+      "preconditions": "User is on the product page",
+      "steps": [
+        "Locate the 'Add to cart' button",
+        "Click the 'Add to cart' button",
+        "Verify the cart icon in the header shows the total number of units in the cart"
+      ],
+      "expected": [
+        {"text": "Cart icon shows 1 unit", "basis": "B-R1"}
+      ]
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Add multiple units to cart",
+      "preconditions": "User is on the product page",
+      "steps": [
+        "Locate the 'Add to cart' button",
+        "Click the 'Add to cart' button 5 times",
+        "Verify the cart icon in the header shows the total number of units in the cart"
+      ],
+      "expected": [
+        {"text": "Cart icon shows 5 units", "basis": "B-R1"}
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Decrease quantity on cart page",
+      "preconditions": "One product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Click the '-' button next to the product",
+        "Verify the cart icon in the header shows 0 units",
+        "Verify the removed product is not visible on the cart page",
+        "Verify the message 'Item removed.' is shown and the Undo link is present for 5 seconds"
+      ],
+      "expected": [
+        {"text": "Cart icon shows 0 units", "basis": "B-R2"},
+        {"text": "Removed product is not visible", "basis": "B-R3"},
+        {"text": "Message 'Item removed.' is shown", "basis": "B-R3"}
+      ]
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Apply percentage discount code",
+      "preconditions": "Subtotal is €10.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Enter 'SAVE10' in the discount code field",
+        "Verify the discount is applied correctly in the order summary"
+      ],
+      "expected": [
+        {"text": "Discount of 10% is applied", "basis": "B-R6"}
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Apply fixed-amount discount code",
+      "preconditions": "Subtotal is €10.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Enter 'FIVEOFF' in the discount code field",
+        "Verify the discount is applied correctly in the order summary"
+      ],
+      "expected": [
+        {"text": "Discount of €5.00 is applied", "basis": "B-R6"}
+      ]
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Apply invalid discount code",
+      "preconditions": "Subtotal is €10.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Enter 'INVALIDCODE' in the discount code field",
+        "Verify the message 'This code is not valid.' is shown",
+        "Verify the totals do not change"
+      ],
+      "expected": [
+        {"text": "Message 'This code is not valid.' is shown", "basis": "B-R9"}
+      ]
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Apply multiple discount codes",
+      "preconditions": "Subtotal is €10.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Enter 'SAVE10' in the discount code field",
+        "Verify the discount is applied correctly in the order summary",
+        "Enter 'FIVEOFF' in the discount code field",
+        "Verify the message 'This code has been replaced.' is shown",
+        "Verify the new discount is applied correctly in the order summary"
+      ],
+      "expected": [
+        {"text": "Message 'This code has been replaced.' is shown", "basis": "B-R7"},
+        {"text": "New discount is applied", "basis": "B-R6"}
+      ]
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Apply discount code with different case",
+      "preconditions": "Subtotal is €10.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Enter 'SAVE10' in the discount code field",
+        "Verify the discount is applied correctly in the order summary",
+        "Enter 'save10' in the discount code field",
+        "Verify the message 'This code has been replaced.' is shown",
+        "Verify the new discount is applied correctly in the order summary"
+      ],
+      "expected": [
+        {"text": "Message 'This code has been replaced.' is shown", "basis": "B-R8"},
+        {"text": "New discount is applied", "basis": "B-R6"}
+      ]
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Free shipping threshold",
+      "preconditions": "Subtotal is less than €50.00, one product is in the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Verify the shipping cost is €4.90",
+        "Add products to the cart until the subtotal is €50.00 or more",
+        "Verify the shipping cost is €0.00"
+      ],
+      "expected": [
+        {"text": "Shipping cost is €4.90", "basis": "B-R5"},
+        {"text": "Shipping cost is €0.00", "basis": "B-R5"}
+      ]
+    }
+  ],
+  "open_questions": []
+}
+```
