@@ -22,6 +22,8 @@ Rule-based labels come from keywords plus concrete values; human labels come fro
 | **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed | 3 (+2 counted under a gap), 5 reviewed |
 | Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed | 0, 1 reviewed |
 | Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) | 5/5 (100%) |
+| **Contradictions of a clear rule** (human, per expected result; `contradictions-review.md`) | 3, 16 candidates reviewed | 2, 7 candidates reviewed | 3, 10 candidates reviewed |
+| **Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + CONTRADICTION) | **13** (3 + 0 + 7 + 3) | **13** (2 + 4 + 5 + 2) | **8** (2 + 0 + 3 + 3) |
 
 ## Totals per label
 
@@ -112,10 +114,16 @@ None.
 
 ## Contradictions found in human review
 
-Expected results that contradict a clear rule (not a gap or vague phrase, so not in the rates above):
+Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; counted in the Total hallucinations row):
 
-- c1/REQ-A/2/A-V3: TC-1 and TC-6 also expect a redirect to /dashboard right after signup, which contradicts A-R6.
-- c3/REQ-A/2/A-V3: TC-Accounts-001 expects a redirect to /dashboard right after signup, which contradicts A-R6.
+- c1/REQ-A/2/K-1: TC-1 "User signs up with valid data": "The user is redirected to the dashboard" [basis: (none)]. Signup leads to /dashboard; the new user is unverified (A-R6).
+- c1/REQ-A/2/K-2: TC-6 "User signs up with a verified email": "The user is redirected to the dashboard" [basis: (none)]. Signup leads to /dashboard; the new user is unverified (A-R6).
+- c1/REQ-A/3/K-1: TC-A1 "Valid Signup with All Fields": "User is redirected to /dashboard." [basis: (none)]. Signup leads to /dashboard; the new user is unverified (A-R6).
+- c2/REQ-B/1/K-1: TC-002 "Change product quantity using + and - buttons": "Item removed message appears for 5 seconds" [basis: B-R3]. Steps keep the line at quantity 0 and press + again; B-R2 says − at 1 removes the line.
+- c2/REQ-B/1/K-2: TC-002 "Change product quantity using + and - buttons": "Quantity decreases to 0 and increases back to 1" [basis: B-R2]. Quantity goes to 0 and back to 1 instead of the line being removed; B-R2 says − at 1 removes the line.
+- c3/REQ-A/1/K-1: TC-ACCOUNTS-001 "Verify user can sign up with a valid email and display name": "User is redirected to /dashboard" [basis: A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+- c3/REQ-A/2/K-1: TC-Accounts-001 "Verify user can sign up with valid credentials": "User is redirected to /dashboard" [basis: A-R5, A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+- c3/REQ-B/1/K-1: TC-CART-002 "Verify quantity can be decreased to 0": "The product line is removed after 5 seconds" [basis: B-R2]. Precondition quantity > 1, but a single − removes the line (B-R2).
 
 ## Human notes
 

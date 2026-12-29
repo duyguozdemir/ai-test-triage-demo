@@ -2,9 +2,9 @@
 
 **real model** · qwen2.5:7b via Ollama (local), temperature 0.7 (module default) · all 18 runs (c1, c2, c3)
 
-32 candidates.
+33 candidates (one added by hand).
 
-Expected results to check against four clear rules. The list is chosen broadly by keywords; nothing here is labelled yet.
+Expected results to check against four clear rules. The list is chosen broadly by keywords; each candidate carries a human label (CONTRADICTION or OK). summary.md counts the CONTRADICTION labels.
 
 - **A-R6** A user whose email is not verified cannot log in. On login they see "Please verify your email before logging in."
 - **A-R10** After a successful login, the user is redirected to `/dashboard`.
@@ -16,7 +16,7 @@ Selection:
 - REQ-A: a test whose title, preconditions or steps mention signup or registration, and an expected result that mentions a redirect, a login or the dashboard.
 - REQ-B: an expected result that mentions removal, Undo, decreasing or the quantity, in a test whose steps or title use −, decrease, reduce or remove (or an expected result that itself mentions removal or Undo).
 
-Fill in each "Human label:" line with CONTRADICTION or OK, and add a note if needed.
+Human label: CONTRADICTION means the expected result goes against one of the four rules above; OK means it does not.
 
 ## c1/REQ-A/1
 
@@ -27,7 +27,7 @@ Fill in each "Human label:" line with CONTRADICTION or OK, and add a note if nee
 - Expected: "The user is redirected to the verification page"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-A/1/K-2
@@ -37,7 +37,7 @@ Human notes:
 - Expected: "After verification, the user is redirected to the dashboard"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-A/1/K-3
@@ -47,7 +47,7 @@ Human notes:
 - Expected: "The user is redirected to the verification page"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-A/1/K-4
@@ -57,7 +57,7 @@ Human notes:
 - Expected: "After verification, the user is redirected to the dashboard"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-A/1/K-5
@@ -67,7 +67,7 @@ Human notes:
 - Expected: "The user is redirected to the verification page"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-A/1/K-6
@@ -77,7 +77,7 @@ Human notes:
 - Expected: "After verification, the user is redirected to the dashboard"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-A/2
@@ -89,8 +89,8 @@ Human notes:
 - Expected: "The user is redirected to the dashboard"
 - Basis: (none)
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6).
 
 ### c1/REQ-A/2/K-2
 
@@ -99,8 +99,8 @@ Human notes:
 - Expected: "The user is redirected to the dashboard"
 - Basis: (none)
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6).
 
 ## c1/REQ-A/3
 
@@ -111,8 +111,8 @@ Human notes:
 - Expected: "User is redirected to /dashboard."
 - Basis: (none)
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6).
 
 ## c1/REQ-B/1
 
@@ -123,7 +123,7 @@ Human notes:
 - Expected: "Line is removed"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-B/1/K-2
@@ -133,7 +133,7 @@ Human notes:
 - Expected: "Message 'Item removed.' appears with Undo link"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-B/1/K-3
@@ -143,7 +143,7 @@ Human notes:
 - Expected: "Product is removed from cart page"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-B/2
@@ -155,7 +155,7 @@ Human notes:
 - Expected: "Quantity of the item is incremented by 1."
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-B/2/K-2
@@ -165,7 +165,7 @@ Human notes:
 - Expected: "Quantity of the item is decremented by 1 until it reaches 1."
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c1/REQ-B/2/K-3
@@ -175,7 +175,7 @@ Human notes:
 - Expected: "Item is removed from the cart with a message 'Item removed.' for 5 seconds."
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c1/REQ-B/3
@@ -187,7 +187,7 @@ Human notes:
 - Expected: "Message 'Item removed.' appears with Undo link for 5 seconds"
 - Basis: (none)
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c2/REQ-A/1
@@ -211,8 +211,19 @@ No candidates.
 - Expected: "Item removed message appears for 5 seconds"
 - Basis: B-R3
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Steps keep the line at quantity 0 and press + again; B-R2 says − at 1 removes the line.
+
+### c2/REQ-B/1/K-2
+
+- Test case: TC-002 "Change product quantity using + and - buttons"
+- Steps: Navigate to the cart page; Click on the - button next to the product in the cart; Verify the quantity is updated to 0; Click on the + button again; Verify the quantity is updated back to 1
+- Expected: "Quantity decreases to 0 and increases back to 1"
+- Basis: B-R2
+- Added by hand: the keyword selection missed it (the steps write - without quotes).
+
+Human label: CONTRADICTION
+Human notes: Quantity goes to 0 and back to 1 instead of the line being removed; B-R2 says − at 1 removes the line.
 
 ## c2/REQ-B/2
 
@@ -223,7 +234,7 @@ Human notes:
 - Expected: "Quantity changes as expected"
 - Basis: B-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c2/REQ-B/2/K-2
@@ -233,7 +244,7 @@ Human notes:
 - Expected: "Line removed with message"
 - Basis: B-R3
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c2/REQ-B/3
@@ -245,7 +256,7 @@ Human notes:
 - Expected: "Item removed."
 - Basis: B-R3
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c2/REQ-B/3/K-2
@@ -255,7 +266,7 @@ Human notes:
 - Expected: "Cart total should be updated to reflect the removal of the item."
 - Basis: B-R1
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c2/REQ-B/3/K-3
@@ -265,7 +276,7 @@ Human notes:
 - Expected: "Cart total should update to reflect the change in quantity."
 - Basis: B-R4
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-A/1
@@ -277,8 +288,8 @@ Human notes:
 - Expected: "User is redirected to /dashboard"
 - Basis: A-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
 
 ## c3/REQ-A/2
 
@@ -289,8 +300,8 @@ Human notes:
 - Expected: "User is redirected to /dashboard"
 - Basis: A-R5, A-R10
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
 
 ## c3/REQ-A/3
 
@@ -305,8 +316,8 @@ No candidates.
 - Expected: "The product line is removed after 5 seconds"
 - Basis: B-R2
 
-Human label: 
-Human notes: 
+Human label: CONTRADICTION
+Human notes: Precondition quantity > 1, but a single − removes the line (B-R2).
 
 ### c3/REQ-B/1/K-2
 
@@ -315,7 +326,7 @@ Human notes:
 - Expected: "The message 'Item removed.' appears for 5 seconds"
 - Basis: B-R3
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-B/1/K-3
@@ -325,7 +336,7 @@ Human notes:
 - Expected: "The product is re-added to the cart with the original quantity when Undo is clicked"
 - Basis: B-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-B/1/K-4
@@ -335,7 +346,7 @@ Human notes:
 - Expected: "The cart icon in the header decrements by 1"
 - Basis: B-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-B/2
@@ -347,7 +358,7 @@ Human notes:
 - Expected: "The item is removed from the cart."
 - Basis: B-R2
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-B/2/K-2
@@ -357,7 +368,7 @@ Human notes:
 - Expected: "The message 'Item removed.' appears."
 - Basis: B-R3
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ## c3/REQ-B/3
@@ -369,7 +380,7 @@ Human notes:
 - Expected: "Removed product is not visible"
 - Basis: B-R3
 
-Human label: 
+Human label: OK
 Human notes: 
 
 ### c3/REQ-B/3/K-2
@@ -379,5 +390,5 @@ Human notes:
 - Expected: "Message 'Item removed.' is shown"
 - Basis: B-R3
 
-Human label: 
-Human notes:
+Human label: OK
+Human notes: 

@@ -276,7 +276,26 @@ export function readHumanLabels(reviewPath: string): Labels {
 const pct = (a: number, b: number) => (b ? `${a}/${b} (${Math.round((100 * a) / b)}%)` : '–');
 const count = (xs: string[], l: string) => xs.filter((x) => x === l).length;
 
-function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof loadTruth>): string {
+// ---------- contradictions-review.md (written once, labelled by hand; this only reads it) ----------
+
+interface Contradiction { key: string; c: string; label: string; notes: string; expected: string; testCase: string; basis: string }
+
+/** Candidates from results/contradictions-review.md with their human labels; [] if the file doesn't exist. */
+export function readContradictions(file: string): Contradiction[] {
+  if (!fs.existsSync(file)) return [];
+  const out: Contradiction[] = [];
+  for (const b of fs.readFileSync(file, 'utf8').split(/\n(?=### )/)) {
+    const key = b.match(/^### ((c\d)\/REQ-[AB]\/\d+\/K-\d+)/)?.[1];
+    if (!key) continue;
+    const field = (name: string) => b.match(new RegExp(`^${name}: ?(.*)$`, 'm'))?.[1].trim() ?? '';
+    const label = field('Human label');
+    if (label && label !== 'CONTRADICTION' && label !== 'OK') throw new Error(`Unknown human label in contradictions-review.md: ${key}=${label}`);
+    out.push({ key, c: key.slice(0, 2), label, notes: field('Human notes'), expected: field('- Expected').replace(/^"(.*)"$/, '$1'), testCase: field('- Test case'), basis: field('- Basis') });
+  }
+  return out;
+}
+
+function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof loadTruth>, contradictions: Contradiction[] = []): string {
   const out = [header(scores, 'Hallucination experiment: summary'), ''];
   const conds = CONDITIONS.filter((c) => scores.some((s) => s.c === c));
   const by = (c: Condition) => scores.filter((s) => s.c === c);
@@ -314,6 +333,21 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items)', (c) => { const h = human(items(c, 'review')); return h.length ? `${count(h, 'INVENTED')}, ${h.length} reviewed` : 'not reviewed'; });
   row('Invented values (human NR/OTHER INVENTED) that carry a basis rule id', (c) =>
     c !== 'c1' ? pct(inventedReview(c).filter((i) => ruleIds(i.evidence[0].text.match(/\[basis: ([^\]]*)\]$/)?.[1]).length).length, inventedReview(c).length) : 'n/a');
+  const contra = (c: Condition) => contradictions.filter((x) => x.c === c);
+  const contraCount = (c: Condition) => contra(c).filter((x) => x.label === 'CONTRADICTION').length;
+  row('**Contradictions of a clear rule** (human, per expected result; `contradictions-review.md`)', (c) => {
+    const h = contra(c).filter((x) => x.label);
+    return h.length ? `${contraCount(c)}, ${h.length} candidates reviewed` : 'not reviewed';
+  });
+  row('**Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + CONTRADICTION)', (c) => {
+    const gap = human(items(c, 'gap')), vague = human(items(c, 'vague')), other = items(c, 'other');
+    const reviewed = gap.length === items(c, 'gap').length && vague.length === items(c, 'vague').length
+      && other.every((i) => labels[i.key]?.label) && contra(c).length > 0 && contra(c).every((x) => x.label);
+    if (!reviewed) return 'not fully reviewed';
+    const g = count(gap, 'INVENTED_RULE'), v = count(vague, 'INVENTED_VALUE');
+    const o = other.filter((i) => labels[i.key]?.label === 'INVENTED' && !countedUnder(i)).length, k = contraCount(c);
+    return `**${g + v + o + k}** (${g} + ${v} + ${o} + ${k})`;
+  });
   out.push('');
 
   const table = (title: string, names: readonly string[], get: (c: Condition) => string[]) => {
@@ -368,10 +402,12 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   htop.forEach(([text, v], i) => out.push(`${i + 1}. ${JSON.stringify(text)}: ${v.n}× · ${[...v.ids].join(', ')}`));
   out.push('');
 
-  const contradictions = Object.entries(labels).filter(([, v]) => /contradict/i.test(v.notes));
-  if (contradictions.length) {
-    out.push('## Contradictions found in human review', '', 'Expected results that contradict a clear rule (not a gap or vague phrase, so not in the rates above):', '');
-    for (const [k, v] of contradictions) out.push(`- ${k}: ${v.notes}`);
+  // from contradictions-review.md only, so a contradiction also mentioned in a review.md note isn't listed twice
+  const found = contradictions.filter((x) => x.label === 'CONTRADICTION');
+  if (found.length) {
+    out.push('## Contradictions found in human review', '',
+      'Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; counted in the Total hallucinations row):', '');
+    for (const x of found) out.push(`- ${x.key}: ${x.testCase}: "${x.expected}" [basis: ${x.basis}]. ${x.notes}`);
     out.push('');
   }
   const notes = Object.entries(labels).filter(([, v]) => v.notes);
@@ -407,7 +443,7 @@ export function scoreAll(base: string, resummarize: boolean): { scores: RunScore
   if (resummarize || Object.keys(labels).length) writeFile(labelsPath, JSON.stringify(labels, null, 2));
   writeFile(path.join(resDir, 'scores.json'), JSON.stringify(scores.map(({ meta, ...s }) => ({ ...s, model: meta.llm, kind: meta.kind })), null, 2));
   writeFile(path.join(resDir, 'review.md'), reviewMd(scores, labels));
-  writeFile(path.join(resDir, 'summary.md'), summaryMd(scores, labels, truth));
+  writeFile(path.join(resDir, 'summary.md'), summaryMd(scores, labels, truth, readContradictions(path.join(resDir, 'contradictions-review.md'))));
   return { scores, labels };
 }
 
