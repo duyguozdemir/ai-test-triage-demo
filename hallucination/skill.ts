@@ -1,21 +1,22 @@
 /**
- * npm run hallu:skill [-- --force]
+ * npm run hallu:skill [-- --condition c3|c4] [--force]
  *
- * Prepares condition c3 (the Cropy test-case-generator skill as system prompt). No LLM calls.
+ * Prepares a skill condition (the Cropy test-case-generator skill as system prompt). No LLM calls.
+ * c3: the clone as it is (main). c4: the same, but the clone must be on branch tcg-grounding (SKILL_BRANCH in lib.ts).
  *  1. Reads SKILL.md + references/ from a local cropy clone (CROPY_DIR, default ../cropy) and saves the exact text
- *     to runs/c3/skill-snapshot.md, with commit, sha256 and the added output instruction in runs/c3/skill-meta.json.
- *     c3 runs read the snapshot, never the clone, so every run uses the same text.
- *  2. Leak check: results/c3-leak-check.md. It only reports; it never fails.
+ *     to runs/<c>/skill-snapshot.md, with commit, sha256 and the added output instruction in runs/<c>/skill-meta.json.
+ *     Runs read the snapshot, never the clone, so every run uses the same text.
+ *  2. Leak check: results/<c>-leak-check.md. It only reports; it never fails.
  *
- * checkContext() is called by run.ts before the first real c3 call.
+ * checkContext() is called by run.ts before the first real call of a skill condition.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { modelName } from '../shared/llm';
 import {
-  C3_OUTPUT, DOCS, MODULE_DIR, SKILL_META, SKILL_SNAPSHOT, buildPrompt, flag, hasKeyword, listRuns, literals, loadTruth,
-  requirementText, sha256, writeFile, type DocId,
+  C3_OUTPUT, DOCS, MODULE_DIR, SKILL_BRANCH, arg, buildPrompt, flag, hasKeyword, isSkillCondition, listRuns, literals, loadTruth,
+  requirementText, sha256, skillMeta, skillSnapshot, writeFile, type DocId, type SkillCondition,
 } from './lib';
 
 const SKILL_PATH = 'skills/test-case-generator';
@@ -29,23 +30,29 @@ function filesUnder(dir: string): string[] {
   });
 }
 
-function saveSnapshot(): string {
+function saveSnapshot(c: SkillCondition): string {
   const root = process.env.CROPY_DIR?.trim() || '../cropy';
   const skillDir = path.join(root, SKILL_PATH);
   if (!fs.existsSync(path.join(skillDir, 'SKILL.md')))
     throw new Error(`No ${SKILL_PATH}/SKILL.md under ${root}. Clone https://github.com/duyguozdemir/cropy there or set CROPY_DIR.`);
-  if (listRuns(MODULE_DIR).some((r) => r.c === 'c3') && !flag('force'))
-    throw new Error('c3 runs already exist and were made with the saved snapshot. Pass --force to replace the snapshot (then rerun c3).');
+  if (listRuns(MODULE_DIR).some((r) => r.c === c) && !flag('force'))
+    throw new Error(`${c} runs already exist and were made with the saved snapshot. Pass --force to replace the snapshot (then rerun ${c}).`);
   // fixed order: SKILL.md, then references/ sorted by path (byte order)
   const refs = filesUnder(path.join(skillDir, 'references')).map((f) => path.relative(root, f).split(path.sep).join('/')).sort();
   const files = [`${SKILL_PATH}/SKILL.md`, ...refs];
   const text = files.map((f) => fs.readFileSync(path.join(root, f), 'utf8').trimEnd()).join(SEPARATOR) + '\n';
   const git = (...a: string[]) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).trim();
-  writeFile(SKILL_SNAPSHOT, text);
-  writeFile(SKILL_META, JSON.stringify({
+  const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
+  if (SKILL_BRANCH[c] && branch !== SKILL_BRANCH[c])
+    throw new Error(`${c} needs the Cropy clone at ${root} on branch ${SKILL_BRANCH[c]}; it is on ${branch}. Check it out (or set CROPY_DIR to a clone on it), then rerun.`);
+  const dirty = git('status', '--porcelain', '--', SKILL_PATH) !== '';
+  if (SKILL_BRANCH[c] && dirty) throw new Error(`${SKILL_PATH} has uncommitted changes in ${root}; ${c} records a commit, so commit or stash them first.`);
+  writeFile(skillSnapshot(c), text);
+  writeFile(skillMeta(c), JSON.stringify({
     source: 'https://github.com/duyguozdemir/cropy',
+    ...(SKILL_BRANCH[c] ? { branch } : {}),
     commit: git('rev-parse', 'HEAD'),
-    uncommittedChangesInSkill: git('status', '--porcelain', '--', SKILL_PATH) !== '',
+    uncommittedChangesInSkill: dirty,
     files,
     separator: SEPARATOR,
     sha256: sha256(text),
@@ -61,7 +68,7 @@ function saveSnapshot(): string {
 
 interface Hit { line: number; text: string }
 
-function leakCheck(skill: string): string {
+function leakCheck(skill: string, c: SkillCondition): string {
   const truth = loadTruth();
   const part = (name: string, text: string) => text.split('\n').map((t, i) => ({ name, line: i + 1, text: t }));
   const lines = [...part('skill', skill), ...part('added instruction', C3_OUTPUT)];
@@ -70,8 +77,10 @@ function leakCheck(skill: string): string {
   const show = (hs: (Hit & { name: string })[]) =>
     hs.slice(0, 6).map((h) => `${h.name} line ${h.line}: ${cell(h.text).slice(0, 160)}`).join('<br>') + (hs.length > 6 ? `<br>… ${hs.length - 6} more` : '');
 
-  const out = ['# c3 leak check', '',
-    'Does the c3 system prompt (Cropy test-case-generator skill + the added output instruction) already contain ground-truth keywords or values from REQ-A / REQ-B? Report only; nothing fails. Line numbers refer to `runs/c3/skill-snapshot.md`.', '',
+  const meta = JSON.parse(fs.readFileSync(skillMeta(c), 'utf8'));
+  const out = [`# ${c} leak check`, '',
+    `Does the ${c} system prompt (Cropy test-case-generator skill${meta.branch ? `, branch \`${meta.branch}\`` : ''} + the added output instruction) already contain ground-truth keywords or values from REQ-A / REQ-B? Report only; nothing fails. Line numbers refer to \`runs/${c}/skill-snapshot.md\`.`, '',
+    `Skill commit: \`${meta.commit}\``,
     `Skill sha256: \`${sha256(skill)}\``, ''];
 
   out.push('## 1. Gap and ambiguous-requirement keywords', '', 'Same matching as the scorer: whole words, case-insensitive.', '', '| Topic | Keyword | Found in |', '|---|---|---|');
@@ -140,7 +149,7 @@ const LIMIT = 0.8;
  * Stops a real c3 run if a prompt needs more than 80% of the context Ollama really uses. Nothing is truncated.
  * The model's own maximum (32k for qwen2.5) is reported but never used as the limit: the server default can be far smaller.
  */
-export async function checkContext(docs: DocId[]): Promise<void> {
+export async function checkContext(docs: DocId[], c: SkillCondition = 'c3'): Promise<void> {
   const root = (process.env.OPENAI_BASE_URL ?? '').replace(/\/+$/, '').replace(/\/v1$/, '');
   const model = modelName();
   const api = async (p: string, body?: unknown): Promise<any> => {
@@ -161,30 +170,32 @@ export async function checkContext(docs: DocId[]): Promise<void> {
   const [context, source] = loaded ? [loaded, 'loaded model, /api/ps'] : numCtx ? [numCtx, 'num_ctx in /api/show'] : env ? [env, 'OLLAMA_CONTEXT_LENGTH'] : [undefined, 'unknown'];
 
   const prompts = docs.map((doc) => {
-    const p = buildPrompt('c3', requirementText(doc));
+    const p = buildPrompt(c, requirementText(doc));
     const t = tokens(p.system) + tokens(p.user);
     return { doc, systemTokens: tokens(p.system), userTokens: tokens(p.user), promptTokens: t, shareOfContext: context ? t / context : null, leftForAnswer: context ? context - t : null };
   });
-  const longestEarlierAnswer = Math.max(0, ...listRuns(MODULE_DIR).filter((r) => r.c !== 'c3').map((r) => tokens(fs.readFileSync(path.join(r.dir, 'raw.txt'), 'utf8'))));
-  writeFile(path.join(MODULE_DIR, 'runs', 'c3', 'context-check.json'), JSON.stringify({
+  const longestEarlierAnswer = Math.max(0, ...listRuns(MODULE_DIR).filter((r) => r.c === 'c1' || r.c === 'c2').map((r) => tokens(fs.readFileSync(path.join(r.dir, 'raw.txt'), 'utf8'))));
+  writeFile(path.join(MODULE_DIR, 'runs', c, 'context-check.json'), JSON.stringify({
     model, estimate: 'chars / 4', context: context ?? null, contextSource: source, loadedContext: loaded ?? null, OLLAMA_CONTEXT_LENGTH: env ?? null,
     num_ctx: numCtx ?? null, modelMaximum: modelMax ?? null, limit: LIMIT, prompts, longestC1C2AnswerTokens: longestEarlierAnswer, checkedAt: new Date().toISOString(),
   }, null, 2) + '\n');
 
   console.log(`Context: ${context ?? '?'} tokens (${source}); model maximum ${modelMax ?? '?'}`);
-  for (const p of prompts) console.log(`  c3 ${p.doc}: ~${p.promptTokens} prompt tokens${context ? ` = ${Math.round(100 * p.shareOfContext!)}% of the context, ~${p.leftForAnswer} left for the answer` : ''}`);
+  for (const p of prompts) console.log(`  ${c} ${p.doc}: ~${p.promptTokens} prompt tokens${context ? ` = ${Math.round(100 * p.shareOfContext!)}% of the context, ~${p.leftForAnswer} left for the answer` : ''}`);
   if (!context) throw new Error('Could not find the context length Ollama uses. Set OLLAMA_CONTEXT_LENGTH to the value the server runs with, then rerun.');
-  if (prompts.some((p) => p.shareOfContext! > LIMIT)) throw new Error(`Stopped: a c3 prompt needs more than ${LIMIT * 100}% of the context. The skill was not truncated and no run was made.`);
+  if (prompts.some((p) => p.shareOfContext! > LIMIT)) throw new Error(`Stopped: a ${c} prompt needs more than ${LIMIT * 100}% of the context. The skill was not truncated and no run was made.`);
   if (prompts.some((p) => p.leftForAnswer! < longestEarlierAnswer))
-    console.warn(`  Warning: the longest c1/c2 answer was ~${longestEarlierAnswer} tokens, more than what is left. A c3 answer that long could be cut off.`);
+    console.warn(`  Warning: the longest c1/c2 answer was ~${longestEarlierAnswer} tokens, more than what is left. A ${c} answer that long could be cut off.`);
 }
 
 if (process.argv[1]?.endsWith('hallucination/skill.ts')) {
   try {
-    const skill = saveSnapshot();
-    const file = path.join(MODULE_DIR, 'results', 'c3-leak-check.md');
-    writeFile(file, leakCheck(skill));
-    console.log(`${skill.length} chars, sha256 ${sha256(skill)}\n→ ${SKILL_SNAPSHOT}\n→ ${SKILL_META}\n→ ${file}`);
+    const c = arg('condition', 'c3') ?? 'c3';
+    if (!isSkillCondition(c)) throw new Error(`--condition must be c3 or c4, not ${c}`);
+    const skill = saveSnapshot(c);
+    const file = path.join(MODULE_DIR, 'results', `${c}-leak-check.md`);
+    writeFile(file, leakCheck(skill, c));
+    console.log(`${skill.length} chars, sha256 ${sha256(skill)}\n→ ${skillSnapshot(c)}\n→ ${skillMeta(c)}\n→ ${file}`);
   } catch (e) {
     console.error((e as Error).message);
     process.exit(1);

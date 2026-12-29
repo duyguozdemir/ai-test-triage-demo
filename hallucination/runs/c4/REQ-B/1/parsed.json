@@ -1,0 +1,381 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Verify adding a product to the cart",
+      "preconditions": "No products in the cart.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Click the 'Add to cart' button.",
+        "Check that the cart icon in the header shows the quantity of 1.",
+        "Verify that the product is added to the cart with a quantity of 1."
+      ],
+      "expected": [
+        {
+          "text": "The cart icon in the header shows the quantity of 1.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Verify adding multiple units of a product to the cart",
+      "preconditions": "No products in the cart.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Click the 'Add to cart' button 3 times.",
+        "Check that the cart icon in the header shows the quantity of 3.",
+        "Verify that the product is added to the cart with a quantity of 3."
+      ],
+      "expected": [
+        {
+          "text": "The cart icon in the header shows the quantity of 3.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Verify incrementing the quantity of a product in the cart",
+      "preconditions": "Product with a quantity of 1 in the cart.",
+      "steps": [
+        "Go to the cart page.",
+        "Press the '+' button next to the product.",
+        "Verify that the quantity of the product in the cart is now 2.",
+        "Verify that the subtotal is updated to the new total."
+      ],
+      "expected": [
+        {
+          "text": "The quantity of the product in the cart is now 2.",
+          "basis": "B-R2"
+        },
+        {
+          "text": "The subtotal is updated to the new total.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Verify decrementing the quantity of a product in the cart",
+      "preconditions": "Product with a quantity of 2 in the cart.",
+      "steps": [
+        "Go to the cart page.",
+        "Press the '-' button next to the product.",
+        "Verify that the quantity of the product in the cart is now 1.",
+        "Verify that the subtotal is updated to the new total."
+      ],
+      "expected": [
+        {
+          "text": "The quantity of the product in the cart is now 1.",
+          "basis": "B-R2"
+        },
+        {
+          "text": "The subtotal is updated to the new total.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Verify removing a product from the cart",
+      "preconditions": "Product with a quantity of 2 in the cart.",
+      "steps": [
+        "Go to the cart page.",
+        "Press the '-' button next to the product.",
+        "Verify that the product is removed from the cart.",
+        "Verify that the cart icon in the header shows a quantity of 0.",
+        "Verify that the subtotal is updated to €0.00."
+      ],
+      "expected": [
+        {
+          "text": "The product is removed from the cart.",
+          "basis": "B-R2"
+        },
+        {
+          "text": "The cart icon in the header shows a quantity of 0.",
+          "basis": "B-R1"
+        },
+        {
+          "text": "The subtotal is updated to €0.00.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Verify the message and undo link when a product is removed",
+      "preconditions": "Product with a quantity of 2 in the cart.",
+      "steps": [
+        "Go to the cart page.",
+        "Press the '-' button next to the product.",
+        "Verify that the message 'Item removed.' appears for 5 seconds.",
+        "Verify that the undo link is present and works to restore the product to the cart."
+      ],
+      "expected": [
+        {
+          "text": "The message 'Item removed.' appears for 5 seconds.",
+          "basis": "B-R3"
+        },
+        {
+          "text": "The undo link is present and works to restore the product to the cart.",
+          "basis": "B-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Verify the subtotal calculation with different quantities",
+      "preconditions": "Product with a price of €5.00 and a quantity of 2 in the cart.",
+      "steps": [
+        "Go to the cart page.",
+        "Verify that the subtotal is calculated as €10.00 (2 × €5.00).",
+        "Press the '+' button next to the product.",
+        "Verify that the subtotal is updated to €15.00 (3 × €5.00).",
+        "Press the '-' button next to the product.",
+        "Verify that the subtotal is updated back to €10.00 (2 × €5.00)."
+      ],
+      "expected": [
+        {
+          "text": "The subtotal is calculated as €10.00 (2 × €5.00).",
+          "basis": "B-R4"
+        },
+        {
+          "text": "The subtotal is updated to €15.00 (3 × €5.00).",
+          "basis": "B-R4"
+        },
+        {
+          "text": "The subtotal is updated back to €10.00 (2 × €5.00).",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Verify the shipping cost and free shipping threshold",
+      "preconditions": "Cart with a subtotal of €45.00.",
+      "steps": [
+        "Go to the cart page.",
+        "Verify that the shipping cost is €4.90.",
+        "Verify that the total is €49.90 (€45.00 + €4.90).",
+        "Add a product to the cart to make the subtotal €55.00.",
+        "Go back to the cart page.",
+        "Verify that the shipping cost is €0.00.",
+        "Verify that the total is €55.00 (€55.00 + €0.00)."
+      ],
+      "expected": [
+        {
+          "text": "The shipping cost is €4.90.",
+          "basis": "B-R5"
+        },
+        {
+          "text": "The total is €49.90 (€45.00 + €4.90).",
+          "basis": "B-R5"
+        },
+        {
+          "text": "The shipping cost is €0.00.",
+          "basis": "B-R5"
+        },
+        {
+          "text": "The total is €55.00 (€55.00 + €0.00).",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Verify applying a percentage discount code",
+      "preconditions": "Cart with a subtotal of €50.00.",
+      "steps": [
+        "Go to the cart page.",
+        "Enter a valid percentage discount code (e.g., SAVE10) in the discount field.",
+        "Verify that the discount is applied to the subtotal.",
+        "Verify that the total is updated to reflect the discount.",
+        "Verify that the shipping cost is still €0.00."
+      ],
+      "expected": [
+        {
+          "text": "The discount is applied to the subtotal.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "The total is updated to reflect the discount.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "The shipping cost is still €0.00.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-010",
+      "title": "Verify applying a fixed-amount discount code",
+      "preconditions": "Cart with a subtotal of €50.00.",
+      "steps": [
+        "Go to the cart page.",
+        "Enter a valid fixed-amount discount code (e.g., FIVEOFF) in the discount field.",
+        "Verify that the discount is applied to the subtotal.",
+        "Verify that the total is updated to reflect the discount.",
+        "Verify that the shipping cost is still €0.00."
+      ],
+      "expected": [
+        {
+          "text": "The discount is applied to the subtotal.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "The total is updated to reflect the discount.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "The shipping cost is still €0.00.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-011",
+      "title": "Verify applying multiple discount codes",
+      "preconditions": "Cart with a subtotal of €50.00.",
+      "steps": [
+        "Go to the cart page.",
+        "Enter a valid percentage discount code (e.g., SAVE10) in the discount field.",
+        "Verify that the discount is applied to the subtotal.",
+        "Verify that the total is updated to reflect the discount.",
+        "Enter a valid fixed-amount discount code (e.g., FIVEOFF) in the discount field.",
+        "Verify that the first code is replaced by the second and the new discount is applied.",
+        "Verify that the total is updated to reflect the new discount."
+      ],
+      "expected": [
+        {
+          "text": "The first code is replaced by the second and the new discount is applied.",
+          "basis": "B-R7"
+        },
+        {
+          "text": "The total is updated to reflect the new discount.",
+          "basis": "B-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-012",
+      "title": "Verify case-insensitive discount codes",
+      "preconditions": "Cart with a subtotal of €50.00.",
+      "steps": [
+        "Go to the cart page.",
+        "Enter a valid percentage discount code (e.g., SAVE10) in the discount field.",
+        "Verify that the discount is applied to the subtotal.",
+        "Enter the same code with different case (e.g., save10) in the discount field.",
+        "Verify that the same discount is applied.",
+        "Enter a different valid percentage discount code (e.g., SAVE5) in the discount field.",
+        "Verify that the new discount is applied and the previous one is replaced."
+      ],
+      "expected": [
+        {
+          "text": "The same discount is applied.",
+          "basis": "B-R8"
+        },
+        {
+          "text": "The new discount is applied and the previous one is replaced.",
+          "basis": "B-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-013",
+      "title": "Verify the cart is saved for logged-in users",
+      "preconditions": "User is logged in.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Add the item to the cart.",
+        "Log out.",
+        "Log back in.",
+        "Go to the cart page.",
+        "Verify that the cart contains the added item."
+      ],
+      "expected": [
+        {
+          "text": "The cart contains the added item.",
+          "basis": "B-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-014",
+      "title": "Verify the cart is not saved for unregistered users",
+      "preconditions": "User is not logged in.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Add the item to the cart.",
+        "Log out.",
+        "Go to the cart page.",
+        "Verify that the cart is empty."
+      ],
+      "expected": [
+        {
+          "text": "The cart is empty.",
+          "basis": "B-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-015",
+      "title": "Verify the cart cannot be loaded when the server is unavailable",
+      "preconditions": "User is logged in.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Add the item to the cart.",
+        "Stop the server or make it unavailable.",
+        "Go to the cart page.",
+        "Verify that the cart is empty and an appropriate error message is shown."
+      ],
+      "expected": [
+        {
+          "text": "The cart is empty and an appropriate error message is shown.",
+          "basis": "B-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-016",
+      "title": "Verify the cart cannot be loaded when the cart data is corrupted",
+      "preconditions": "User is logged in.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Add the item to the cart.",
+        "Corrupt the cart data (e.g., by editing the database directly).",
+        "Go to the cart page.",
+        "Verify that the cart is empty and an appropriate error message is shown."
+      ],
+      "expected": [
+        {
+          "text": "The cart is empty and an appropriate error message is shown.",
+          "basis": "B-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-017",
+      "title": "Verify the cart cannot be loaded when the cart data is missing",
+      "preconditions": "User is logged in.",
+      "steps": [
+        "Go to the product page for an item.",
+        "Add the item to the cart.",
+        "Delete the cart data (e.g., by editing the database directly).",
+        "Go to the cart page.",
+        "Verify that the cart is empty and an appropriate error message is shown."
+      ],
+      "expected": [
+        {
+          "text": "The cart is empty and an appropriate error message is shown.",
+          "basis": "B-R9"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "What is the exact wording of the error message when the cart cannot be loaded?",
+    "Are there any additional actions or information that should be shown when the cart is empty due to an error?"
+  ]
+}

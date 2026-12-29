@@ -1,0 +1,191 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Verify adding a product to the cart",
+      "preconditions": "User is on a product page",
+      "steps": [
+        "Click 'Add to cart'",
+        "Verify the cart icon shows the total number of units is 1",
+        "Navigate to the cart page and verify the product is listed with 1 unit"
+      ],
+      "expected": [
+        {
+          "text": "Item added to cart.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Verify adding multiple units of a product to the cart",
+      "preconditions": "User is on a product page",
+      "steps": [
+        "Click 'Add to cart' three times",
+        "Verify the cart icon shows the total number of units is 3",
+        "Navigate to the cart page and verify the product is listed with 3 units"
+      ],
+      "expected": [
+        {
+          "text": "Item added to cart.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Verify removing a product from the cart",
+      "preconditions": "User is on the cart page with a product listed",
+      "steps": [
+        "Click '-' button next to the product",
+        "Verify the product is removed from the cart",
+        "Verify the cart icon shows 0 units",
+        "Verify the message 'Item removed.' appears and an Undo link is present for 5 seconds"
+      ],
+      "expected": [
+        {
+          "text": "Item removed.",
+          "basis": "B-R3"
+        },
+        {
+          "text": "Item removed.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Verify the subtotal calculation",
+      "preconditions": "User has added products to the cart",
+      "steps": [
+        "Navigate to the cart page",
+        "Verify the subtotal is the sum of price × quantity for all lines, shown with two decimals"
+      ],
+      "expected": [
+        {
+          "text": "Subtotal is calculated correctly.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Verify free shipping for subtotal of €50.00 or more",
+      "preconditions": "User has added products to the cart with a subtotal of €50.00 or more",
+      "steps": [
+        "Navigate to the cart page",
+        "Verify shipping costs are €0.00"
+      ],
+      "expected": [
+        {
+          "text": "Shipping costs are €0.00.",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Verify shipping cost for subtotal less than €50.00",
+      "preconditions": "User has added products to the cart with a subtotal less than €50.00",
+      "steps": [
+        "Navigate to the cart page",
+        "Verify shipping costs are €4.90"
+      ],
+      "expected": [
+        {
+          "text": "Shipping costs are €4.90.",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Verify applying a percentage discount code",
+      "preconditions": "User is on the cart page with a discount code field",
+      "steps": [
+        "Enter 'SAVE10' as a discount code",
+        "Verify the discount is applied to the subtotal and shipping costs",
+        "Verify the totals are updated correctly"
+      ],
+      "expected": [
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R7"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R8"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Verify applying a fixed-amount discount code",
+      "preconditions": "User is on the cart page with a discount code field",
+      "steps": [
+        "Enter 'FIVEOFF' as a discount code",
+        "Verify the discount is applied to the subtotal and shipping costs",
+        "Verify the totals are updated correctly"
+      ],
+      "expected": [
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R6"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R7"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R8"
+        },
+        {
+          "text": "Discount is applied correctly.",
+          "basis": "B-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Verify the error message when an invalid discount code is entered",
+      "preconditions": "User is on the cart page with a discount code field",
+      "steps": [
+        "Enter 'INVALIDCODE' as a discount code",
+        "Verify 'This code is not valid.' is shown"
+      ],
+      "expected": [
+        {
+          "text": "This code is not valid.",
+          "basis": "B-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-010",
+      "title": "Verify the cart persistence for logged-in users",
+      "preconditions": "User is logged in and has added items to the cart",
+      "steps": [
+        "Log out and log in from a different device",
+        "Verify the cart contents are the same"
+      ],
+      "expected": [
+        {
+          "text": "Cart contents are preserved.",
+          "basis": "B-R10"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "What is the exact wording of the 'Undo' link message?"
+  ]
+}

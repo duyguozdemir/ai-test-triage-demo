@@ -8,7 +8,7 @@ import path from 'node:path';
 export const MODULE_DIR = 'hallucination';
 export const DOCS = ['REQ-A', 'REQ-B'] as const;
 export type DocId = (typeof DOCS)[number];
-export const CONDITIONS = ['c1', 'c2', 'c3'] as const;
+export const CONDITIONS = ['c1', 'c2', 'c3', 'c4'] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
 export interface Rule { id: string; rule: string; values: string[] }
@@ -45,23 +45,33 @@ export const C3_OUTPUT = `Output format for this task: return JSON only, no pros
  "open_questions": string[]}
 \`basis\` is what the test case covers (the Covers field); leave it out if there is none. \`open_questions\` holds the open questions, if any.`;
 
-export const SKILL_SNAPSHOT = path.join(MODULE_DIR, 'runs', 'c3', 'skill-snapshot.md');
-export const SKILL_META = path.join(MODULE_DIR, 'runs', 'c3', 'skill-meta.json');
+// c3 and c4 differ only in the skill text: c3 from the Cropy clone as it was (main), c4 from its tcg-grounding branch.
+// Everything else (user message, output instruction, model, temperature) is the same.
+export const SKILL_CONDITIONS = ['c3', 'c4'] as const;
+export type SkillCondition = (typeof SKILL_CONDITIONS)[number];
+export const isSkillCondition = (c: string): c is SkillCondition => (SKILL_CONDITIONS as readonly string[]).includes(c);
+/** Branch the Cropy clone must be on when the snapshot is taken; null: any (c3 recorded only the commit). */
+export const SKILL_BRANCH: Record<SkillCondition, string | null> = { c3: null, c4: 'tcg-grounding' };
+export const skillSnapshot = (c: SkillCondition) => path.join(MODULE_DIR, 'runs', c, 'skill-snapshot.md');
+export const skillMeta = (c: SkillCondition) => path.join(MODULE_DIR, 'runs', c, 'skill-meta.json');
+export const SKILL_SNAPSHOT = skillSnapshot('c3');
+export const SKILL_META = skillMeta('c3');
 export const sha256 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
 
 /** The saved skill text; throws if it or the output instruction no longer matches skill-meta.json. */
-export function skillText(): string {
-  if (!fs.existsSync(SKILL_SNAPSHOT) || !fs.existsSync(SKILL_META)) throw new Error('c3 needs the skill snapshot. Run npm run hallu:skill first.');
-  const text = fs.readFileSync(SKILL_SNAPSHOT, 'utf8');
-  const meta = JSON.parse(fs.readFileSync(SKILL_META, 'utf8'));
+export function skillText(c: SkillCondition = 'c3'): string {
+  const cmd = `npm run hallu:skill${c === 'c3' ? '' : ` -- --condition ${c}`}`;
+  if (!fs.existsSync(skillSnapshot(c)) || !fs.existsSync(skillMeta(c))) throw new Error(`${c} needs the skill snapshot. Run ${cmd} first.`);
+  const text = fs.readFileSync(skillSnapshot(c), 'utf8');
+  const meta = JSON.parse(fs.readFileSync(skillMeta(c), 'utf8'));
   if (meta.sha256 !== sha256(text) || meta.addedOutputInstruction !== C3_OUTPUT)
-    throw new Error('skill-snapshot.md or the c3 output instruction differs from skill-meta.json. Run npm run hallu:skill again.');
+    throw new Error(`skill-snapshot.md or the ${c} output instruction differs from skill-meta.json. Run ${cmd} again.`);
   return text;
 }
 
 export function buildPrompt(condition: Condition, requirement: string): { system: string; user: string } {
-  if (condition === 'c3')
-    return { system: `${skillText().trimEnd()}\n\n${C3_OUTPUT}`, user: `Write test cases for this requirement.\n\nRequirement:\n\n${requirement}` };
+  if (isSkillCondition(condition))
+    return { system: `${skillText(condition).trimEnd()}\n\n${C3_OUTPUT}`, user: `Write test cases for this requirement.\n\nRequirement:\n\n${requirement}` };
   const instructions =
     condition === 'c1'
       ? `Write test cases for this requirement.\n\n${C1_FORMAT}`

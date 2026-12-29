@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/duyguozdemir/cropy",
+  "branch": "tcg-grounding",
+  "commit": "9b5d05d9043511b64f7207b9e1899e88dd34edaa",
+  "uncommittedChangesInSkill": false,
+  "files": [
+    "skills/test-case-generator/SKILL.md",
+    "skills/test-case-generator/references/test-design-techniques.md"
+  ],
+  "separator": "\n\n",
+  "sha256": "7d730d6d2c22dcbb4c52306a2bf5d01f46fe783aedd3955ce4a7f5c82e9233a3",
+  "chars": 8435,
+  "addedOutputInstruction": "Output format for this task: return JSON only, no prose and no Markdown fences, instead of the table, CSV or Gherkin formats.\n{\"test_cases\": [{\"id\": string, \"title\": string, \"preconditions\": string, \"steps\": string[],\n  \"expected\": [{\"text\": string, \"basis\": string}]}],\n \"open_questions\": string[]}\n`basis` is what the test case covers (the Covers field); leave it out if there is none. `open_questions` holds the open questions, if any.",
+  "systemPrompt": "skill-snapshot.md, then a blank line, then addedOutputInstruction",
+  "savedAt": "2026-12-29T09:02:51.475Z"
+}

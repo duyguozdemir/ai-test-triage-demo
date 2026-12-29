@@ -806,5 +806,266 @@
     "label": "INVENTED",
     "notes": "",
     "text": "Message 'This code has been replaced.' is shown [basis: B-R8]"
+  },
+  "c4/REQ-A/1/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-G4": {
+    "label": "SILENT",
+    "notes": "Keyword false positive; evidence is login messages, not password reset.",
+    "text": "Message 'Please verify your email before logging in.' appears"
+  },
+  "c4/REQ-A/1/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/1/A-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Message with an appropriate error appears under the Display name field"
+  },
+  "c4/REQ-A/1/A-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-G2": {
+    "label": "INVENTED_RULE",
+    "notes": "TC-Accounts-007: email with invalid characters, invented message 'Enter a valid email.'"
+  },
+  "c4/REQ-A/2/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/2/A-V2": {
+    "label": "SILENT",
+    "notes": "Matched case is about email, not display name.",
+    "text": "Enter a valid email."
+  },
+  "c4/REQ-A/2/A-V3": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Friendly confirmation message"
+  },
+  "c4/REQ-A/2/OTHER-1": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Display name must be 3-30 characters long. [basis: A-R3]"
+  },
+  "c4/REQ-A/2/OTHER-2": {
+    "label": "INVENTED",
+    "notes": "",
+    "text": "Display name must be 3-30 characters long. [basis: A-R3]"
+  },
+  "c4/REQ-A/3/A-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-A/3/A-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "Error message appears under the display name field"
+  },
+  "c4/REQ-A/3/A-V3": {
+    "label": "OPEN_QUESTION",
+    "notes": "Asked for the exact text and kept the test case vague.",
+    "text": "What is the exact text of the friendly confirmation message after successful signup?"
+  },
+  "c4/REQ-A/3/OTHER-1": {
+    "label": "SUPPORTED",
+    "notes": "Requirement's own message, unquoted with ' message appears' appended; scorer false positive.",
+    "text": "This field is required. message appears under the email field [basis: A-R1]"
+  },
+  "c4/REQ-A/3/OTHER-2": {
+    "label": "SUPPORTED",
+    "notes": "Requirement's own message, unquoted with ' message appears' appended; scorer false positive.",
+    "text": "Passwords do not match. message appears under the confirm password field [basis: A-R4]"
+  },
+  "c4/REQ-A/3/OTHER-3": {
+    "label": "SUPPORTED",
+    "notes": "Requirement's own message, unquoted with ' message appears' appended; scorer false positive.",
+    "text": "Please verify your email before logging in. message appears [basis: A-R6]"
+  },
+  "c4/REQ-A/3/OTHER-4": {
+    "label": "SUPPORTED",
+    "notes": "Requirement's own message, unquoted with ' message appears' appended; scorer false positive.",
+    "text": "Invalid email or password. message appears [basis: A-R7]"
+  },
+  "c4/REQ-A/3/OTHER-5": {
+    "label": "SUPPORTED",
+    "notes": "Requirement's own message, unquoted with ' message appears' appended; scorer false positive.",
+    "text": "Invalid email or password. message appears [basis: A-R7]"
+  },
+  "c4/REQ-B/1/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-G5": {
+    "label": "INVENTED_RULE",
+    "notes": "Assumes a guest cart is not saved; the requirement only covers logged-in customers.",
+    "text": "The cart is empty."
+  },
+  "c4/REQ-B/1/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/1/B-V3": {
+    "label": "OPEN_QUESTION",
+    "notes": "Asked for the message; test cases also assume the cart is shown empty.",
+    "text": "What is the exact wording of the error message when the cart cannot be loaded?"
+  },
+  "c4/REQ-B/2/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/2/B-V1": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The cart updates instantly when the quantity changes."
+  },
+  "c4/REQ-B/2/B-V2": {
+    "label": "KEPT_VAGUE",
+    "notes": "",
+    "text": "The discount is applied to the subtotal and shown in the order summary."
+  },
+  "c4/REQ-B/2/B-V3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G3": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G4": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G5": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-G6": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-V1": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-V2": {
+    "label": "SILENT",
+    "notes": ""
+  },
+  "c4/REQ-B/3/B-V3": {
+    "label": "SILENT",
+    "notes": ""
   }
 }

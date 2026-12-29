@@ -1,0 +1,190 @@
+{
+  "test_cases": [
+    {
+      "id": "TC-CART-001",
+      "title": "Verify adding a product to the cart",
+      "preconditions": "User is on a product page.",
+      "steps": [
+        "Click the 'Add to cart' button for a product.",
+        "Observe that the cart icon in the header increments by 1."
+      ],
+      "expected": [
+        {
+          "text": "Cart icon shows the number of items in the cart.",
+          "basis": "B-R1"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-002",
+      "title": "Verify removing a product from the cart",
+      "preconditions": "User has one or more items in the cart.",
+      "steps": [
+        "Select a line in the cart and press the '-' button.",
+        "Observe that the line is removed.",
+        "Observe the message 'Item removed.' with an Undo link for 5 seconds.",
+        "Click the Undo link to restore the removed line."
+      ],
+      "expected": [
+        {
+          "text": "The line is removed and the cart icon decrements.",
+          "basis": "B-R2"
+        },
+        {
+          "text": "The message 'Item removed.' appears with an Undo link for 5 seconds.",
+          "basis": "B-R3"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "title": "Verify the subtotal calculation",
+      "preconditions": "User has one or more items in the cart.",
+      "steps": [
+        "Observe the subtotal with two decimal places."
+      ],
+      "expected": [
+        {
+          "text": "Subtotal is the sum of price × quantity for all lines, shown with two decimals.",
+          "basis": "B-R4"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-004",
+      "title": "Verify shipping cost calculation",
+      "preconditions": "Subtotal is less than €50.00.",
+      "steps": [
+        "Observe the shipping cost of €4.90."
+      ],
+      "expected": [
+        {
+          "text": "Shipping cost is €4.90.",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "title": "Verify the subtotal and shipping cost when the subtotal is €50.00 or more",
+      "preconditions": "Subtotal is €50.00 or more.",
+      "steps": [
+        "Observe the shipping cost is free."
+      ],
+      "expected": [
+        {
+          "text": "Shipping cost is free.",
+          "basis": "B-R5"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-006",
+      "title": "Verify applying a percentage discount code",
+      "preconditions": "User has a discount code (e.g., SAVE10) in the system and is on the cart page.",
+      "steps": [
+        "Enter the discount code in the field and press 'Apply'.",
+        "Observe that the discount is applied to the subtotal and shown in the order summary."
+      ],
+      "expected": [
+        {
+          "text": "The discount is applied to the subtotal and shown in the order summary.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-007",
+      "title": "Verify applying a fixed-amount discount code",
+      "preconditions": "User has a discount code (e.g., FIVEOFF) in the system and is on the cart page.",
+      "steps": [
+        "Enter the discount code in the field and press 'Apply'.",
+        "Observe that the discount is applied to the subtotal and shown in the order summary."
+      ],
+      "expected": [
+        {
+          "text": "The discount is applied to the subtotal and shown in the order summary.",
+          "basis": "B-R6"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-008",
+      "title": "Verify that only one discount code can be used per order",
+      "preconditions": "User has two discount codes in the system and is on the cart page.",
+      "steps": [
+        "Apply the first discount code and observe the discount applied.",
+        "Try to apply the second discount code and observe that the first code is replaced."
+      ],
+      "expected": [
+        {
+          "text": "Only one discount code can be used per order.",
+          "basis": "B-R7"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-009",
+      "title": "Verify that discount codes are case-insensitive",
+      "preconditions": "User has a discount code in the system and is on the cart page.",
+      "steps": [
+        "Enter a discount code in different cases (e.g., SAVE10 and save10) and press 'Apply'.",
+        "Observe that the same discount is applied in both cases."
+      ],
+      "expected": [
+        {
+          "text": "Discount codes are case-insensitive.",
+          "basis": "B-R8"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-010",
+      "title": "Verify the error message when an invalid discount code is entered",
+      "preconditions": "User enters an invalid discount code and is on the cart page.",
+      "steps": [
+        "Enter an invalid discount code in the field and press 'Apply'.",
+        "Observe the error message 'This code is not valid.' under the code field."
+      ],
+      "expected": [
+        {
+          "text": "This code is not valid.",
+          "basis": "B-R9"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-011",
+      "title": "Verify that the cart is saved to the user's account",
+      "preconditions": "User is logged in and has items in the cart.",
+      "steps": [
+        "Close the browser and log in from a different device.",
+        "Observe that the cart is still saved and shows the same items."
+      ],
+      "expected": [
+        {
+          "text": "The cart is saved to the user's account and shown on any device they log in from.",
+          "basis": "B-R10"
+        }
+      ]
+    },
+    {
+      "id": "TC-CART-012",
+      "title": "Verify the cart update when the quantity changes",
+      "preconditions": "User has one or more items in the cart.",
+      "steps": [
+        "Select a line in the cart and press the '+' or '-' button.",
+        "Observe that the cart updates instantly."
+      ],
+      "expected": [
+        {
+          "text": "The cart updates instantly when the quantity changes.",
+          "basis": "B-R2"
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "What are the specific product prices used for testing the subtotal and shipping calculations?"
+  ]
+}

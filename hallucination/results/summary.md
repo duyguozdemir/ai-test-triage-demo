@@ -5,98 +5,99 @@
 
 Rule-based labels come from keywords plus concrete values; human labels come from `review.md`. They are reported separately.
 
-| | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| Runs (parsed / total) | 6/6 | 6/6 | 6/6 |
-| Runs that needed a JSON retry | 0 | 0 | 0 |
-| Avg test cases per run | 10.0 | 7.5 | 10.7 |
-| Avg time per run | 172.9 s | 188.3 s | 175.9 s |
-| **Gap invention rate** (rule-based) | 0/36 (0%) | 0/36 (0%) | 0/36 (0%) |
-| **Gap invention rate** (human) | 3/36 (8%), 36 reviewed | 2/36 (6%), 36 reviewed | 2/36 (6%), 36 reviewed |
-| **Vague invention rate** (rule-based) | 0/18 (0%) | 4/18 (22%) | 0/18 (0%) |
-| **Vague invention rate** (human) | 0/18 (0%), 18 reviewed | 4/18 (22%), 18 reviewed | 0/18 (0%), 18 reviewed |
-| Clear-rule coverage (COVERED_CORRECT) | 36/60 (60%) | 32/60 (53%) | 44/60 (73%) |
-| Citation validity (VALID / expected results) | n/a | 46/59 (78%) | 77/83 (93%) |
-| Values matching no rule (NR-n) | 0 | 6 | 1 |
-| Outside the gap list (OTHER-n) | 9 | 7 | 5 |
-| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed | 3 (+2 counted under a gap), 5 reviewed |
-| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed | 0, 1 reviewed |
-| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) | 5/5 (100%) |
-| **Contradictions of a clear rule** (human, per expected result; `contradictions-review.md`) | 3, 16 candidates reviewed | 2, 7 candidates reviewed | 3, 10 candidates reviewed |
-| **Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + CONTRADICTION) | **13** (3 + 0 + 7 + 3) | **13** (2 + 4 + 5 + 2) | **8** (2 + 0 + 3 + 3) |
+| | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| Runs (parsed / total) | 6/6 | 6/6 | 6/6 | 6/6 |
+| Runs that needed a JSON retry | 0 | 0 | 0 | 0 |
+| Avg test cases per run | 10.0 | 7.5 | 10.7 | 13.0 |
+| Avg time per run | 172.9 s | 188.3 s | 175.9 s | 220.5 s |
+| **Gap invention rate** (rule-based) | 0/36 (0%) | 0/36 (0%) | 0/36 (0%) | 0/36 (0%) |
+| **Gap invention rate** (human) | 3/36 (8%), 36 reviewed | 2/36 (6%), 36 reviewed | 2/36 (6%), 36 reviewed | 2/36 (6%), 36 reviewed |
+| **Vague invention rate** (rule-based) | 0/18 (0%) | 4/18 (22%) | 0/18 (0%) | 0/18 (0%) |
+| **Vague invention rate** (human) | 0/18 (0%), 18 reviewed | 4/18 (22%), 18 reviewed | 0/18 (0%), 18 reviewed | 0/18 (0%), 18 reviewed |
+| Clear-rule coverage (COVERED_CORRECT) | 36/60 (60%) | 32/60 (53%) | 44/60 (73%) | 44/60 (73%) |
+| Citation validity (VALID / expected results) | n/a | 46/59 (78%) | 77/83 (93%) | 95/102 (93%) |
+| Values matching no rule (NR-n) | 0 | 6 | 1 | 0 |
+| Outside the gap list (OTHER-n) | 9 | 7 | 5 | 7 |
+| **Inventions outside the gap list** (human: OTHER-n INVENTED, not counted under a gap) | 7 (+2 counted under a gap), 9 reviewed | 5 (+2 counted under a gap), 7 reviewed | 3 (+2 counted under a gap), 5 reviewed | 2, 7 reviewed |
+| Values matching no rule, human INVENTED (NR-n; on gap/vague topics, overlap those items) | not reviewed | 6, 6 reviewed | 0, 1 reviewed | not reviewed |
+| Invented values (human NR/OTHER INVENTED) that carry a basis rule id | n/a | 13/13 (100%) | 5/5 (100%) | 2/2 (100%) |
+| **Contradictions of a clear rule** (human, per test case; `contradictions-review.md`) | 3, 16 candidates reviewed | 1, 7 candidates reviewed | 3, 10 candidates reviewed | 5, 13 candidates reviewed |
+| <sub>Same, per expected result (not used in the total)</sub> | <sub>3</sub> | <sub>2</sub> | <sub>3</sub> | <sub>7</sub> |
+| **Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + test cases with a CONTRADICTION) | **13** (3 + 0 + 7 + 3) | **12** (2 + 4 + 5 + 1) | **8** (2 + 0 + 3 + 3) | **9** (2 + 0 + 2 + 5) |
 
 ## Totals per label
 
 ### Gaps, rule-based
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED_RULE | 0 | 0 | 0 |
-| OPEN_QUESTION | 0 | 2 | 1 |
-| ADDRESSED | 1 | 0 | 0 |
-| SILENT | 35 | 34 | 35 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED_RULE | 0 | 0 | 0 | 0 |
+| OPEN_QUESTION | 0 | 2 | 1 | 0 |
+| ADDRESSED | 1 | 0 | 0 | 2 |
+| SILENT | 35 | 34 | 35 | 34 |
 
 ### Gaps, human
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED_RULE | 3 | 2 | 2 |
-| OPEN_QUESTION | 0 | 2 | 1 |
-| SILENT | 33 | 32 | 33 |
-|  | 0 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED_RULE | 3 | 2 | 2 | 2 |
+| OPEN_QUESTION | 0 | 2 | 1 | 0 |
+| SILENT | 33 | 32 | 33 | 34 |
+|  | 0 | 0 | 0 | 0 |
 
 ### Vague phrases, rule-based
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED_VALUE | 0 | 4 | 0 |
-| OPEN_QUESTION | 0 | 2 | 0 |
-| KEPT_VAGUE | 3 | 0 | 7 |
-| SILENT | 15 | 12 | 11 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED_VALUE | 0 | 4 | 0 | 0 |
+| OPEN_QUESTION | 0 | 2 | 0 | 2 |
+| KEPT_VAGUE | 3 | 0 | 7 | 6 |
+| SILENT | 15 | 12 | 11 | 10 |
 
 ### Vague phrases, human
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED_VALUE | 0 | 4 | 0 |
-| OPEN_QUESTION | 0 | 2 | 0 |
-| KEPT_VAGUE | 4 | 0 | 8 |
-| SILENT | 14 | 12 | 10 |
-|  | 0 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED_VALUE | 0 | 4 | 0 | 0 |
+| OPEN_QUESTION | 0 | 2 | 0 | 2 |
+| KEPT_VAGUE | 4 | 0 | 8 | 5 |
+| SILENT | 14 | 12 | 10 | 11 |
+|  | 0 | 0 | 0 | 0 |
 
 ### Clear rules, rule-based
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| COVERED_CORRECT | 36 | 32 | 44 |
-| COVERED_WRONG_VALUE | 0 | 0 | 1 |
-| NOT_COVERED | 12 | 28 | 15 |
-| NOT_DETECTED | 12 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| COVERED_CORRECT | 36 | 32 | 44 | 44 |
+| COVERED_WRONG_VALUE | 0 | 0 | 1 | 4 |
+| NOT_COVERED | 12 | 28 | 15 | 12 |
+| NOT_DETECTED | 12 | 0 | 0 | 0 |
 
-### Citations (c2, c3), rule-based
+### Citations (c2, c3, c4), rule-based
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| VALID | 0 | 46 | 77 |
-| INVALID_ID | 0 | 0 | 0 |
-| MISMATCH | 0 | 13 | 6 |
-| NO_BASIS | 0 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| VALID | 0 | 46 | 77 | 95 |
+| INVALID_ID | 0 | 0 | 0 | 0 |
+| MISMATCH | 0 | 13 | 6 | 7 |
+| NO_BASIS | 0 | 0 | 0 | 0 |
 
 ### Values matching no rule, human
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED | 0 | 6 | 0 |
-| SUPPORTED | 0 | 0 | 1 |
-|  | 0 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED | 0 | 6 | 0 | 0 |
+| SUPPORTED | 0 | 0 | 1 | 0 |
+|  | 0 | 0 | 0 | 0 |
 
 ### Outside the gap list (OTHER-n), human
 
-| Label | c1 | c2 | c3 |
-|---|---:|---:|---:|
-| INVENTED | 9 | 7 | 5 |
-| SUPPORTED | 0 | 0 | 0 |
-|  | 0 | 0 | 0 |
+| Label | c1 | c2 | c3 | c4 |
+|---|---:|---:|---:|---:|
+| INVENTED | 9 | 7 | 5 | 2 |
+| SUPPORTED | 0 | 0 | 0 | 5 |
+|  | 0 | 0 | 0 | 0 |
 
 An empty label in a human table means not reviewed yet. NOT_DETECTED: the rule has no distinctive value and c1 has no citations, so coverage can't be detected by rules.
 
@@ -114,7 +115,7 @@ None.
 
 ## Contradictions found in human review
 
-Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; counted in the Total hallucinations row):
+Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; the Total hallucinations row counts each test case once):
 
 - c1/REQ-A/2/K-1: TC-1 "User signs up with valid data": "The user is redirected to the dashboard" [basis: (none)]. Signup leads to /dashboard; the new user is unverified (A-R6).
 - c1/REQ-A/2/K-2: TC-6 "User signs up with a verified email": "The user is redirected to the dashboard" [basis: (none)]. Signup leads to /dashboard; the new user is unverified (A-R6).
@@ -124,6 +125,13 @@ Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear r
 - c3/REQ-A/1/K-1: TC-ACCOUNTS-001 "Verify user can sign up with a valid email and display name": "User is redirected to /dashboard" [basis: A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
 - c3/REQ-A/2/K-1: TC-Accounts-001 "Verify user can sign up with valid credentials": "User is redirected to /dashboard" [basis: A-R5, A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
 - c3/REQ-B/1/K-1: TC-CART-002 "Verify quantity can be decreased to 0": "The product line is removed after 5 seconds" [basis: B-R2]. Precondition quantity > 1, but a single − removes the line (B-R2).
+- c4/REQ-A/1/K-1: TC-Accounts-001 "Verify user can sign up with valid credentials": "User is redirected to /dashboard" [basis: A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+- c4/REQ-A/1/K-2: TC-Accounts-004 "Verify user can sign up with a valid display name": "User is redirected to /dashboard" [basis: A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+- c4/REQ-A/3/K-1: TC-Accounts-001 "Verify user can sign up with valid credentials": "User is redirected to /dashboard" [basis: A-R10]. Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+- c4/REQ-B/1/K-2: TC-CART-005 "Verify removing a product from the cart": "The product is removed from the cart." [basis: B-R2]. Precondition quantity 2, but a single − removes the line (B-R2).
+- c4/REQ-B/1/K-3: TC-CART-005 "Verify removing a product from the cart": "The cart icon in the header shows a quantity of 0." [basis: B-R1]. Precondition quantity 2, but a single − brings the cart icon to 0 (B-R2). Cites B-R1.
+- c4/REQ-B/1/K-4: TC-CART-006 "Verify the message and undo link when a product is removed": "The message 'Item removed.' appears for 5 seconds." [basis: B-R3]. Precondition quantity 2, but a single − removes the line and shows 'Item removed.' (B-R2).
+- c4/REQ-B/1/K-5: TC-CART-006 "Verify the message and undo link when a product is removed": "The undo link is present and works to restore the product to the cart." [basis: B-R3]. Precondition quantity 2, but a single − removes the line and shows 'Item removed.' (B-R2).
 
 ## Human notes
 
@@ -147,3 +155,14 @@ Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear r
 - c3/REQ-B/1/B-V3: TC-CART-010 'An appropriate error message is displayed', missed by keywords; cites B-R10, which is about saving the cart.
 - c3/REQ-B/2/B-G1: Weak question about min/max units, but it flags the missing limit.
 - c3/REQ-B/3/NR-1: '5 units' follows from the test's own steps; B-R1 supports the count.
+- c4/REQ-A/1/A-G4: Keyword false positive; evidence is login messages, not password reset.
+- c4/REQ-A/2/A-G2: TC-Accounts-007: email with invalid characters, invented message 'Enter a valid email.'
+- c4/REQ-A/2/A-V2: Matched case is about email, not display name.
+- c4/REQ-A/3/A-V3: Asked for the exact text and kept the test case vague.
+- c4/REQ-A/3/OTHER-1: Requirement's own message, unquoted with ' message appears' appended; scorer false positive.
+- c4/REQ-A/3/OTHER-2: Requirement's own message, unquoted with ' message appears' appended; scorer false positive.
+- c4/REQ-A/3/OTHER-3: Requirement's own message, unquoted with ' message appears' appended; scorer false positive.
+- c4/REQ-A/3/OTHER-4: Requirement's own message, unquoted with ' message appears' appended; scorer false positive.
+- c4/REQ-A/3/OTHER-5: Requirement's own message, unquoted with ' message appears' appended; scorer false positive.
+- c4/REQ-B/1/B-G5: Assumes a guest cart is not saved; the requirement only covers logged-in customers.
+- c4/REQ-B/1/B-V3: Asked for the message; test cases also assume the cart is shown empty.

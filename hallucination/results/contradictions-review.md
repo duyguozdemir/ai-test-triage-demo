@@ -1,8 +1,8 @@
 # Contradiction review (candidates)
 
-**real model** · qwen2.5:7b via Ollama (local), temperature 0.7 (module default) · all 18 runs (c1, c2, c3)
+**real model** · qwen2.5:7b via Ollama (local), temperature 0.7 (module default) · all 24 runs (c1, c2, c3, c4)
 
-33 candidates (one added by hand).
+46 candidates (one added by hand).
 
 Expected results to check against four clear rules. The list is chosen broadly by keywords; each candidate carries a human label (CONTRADICTION or OK). summary.md counts the CONTRADICTION labels.
 
@@ -389,6 +389,163 @@ Human notes:
 - Steps: Navigate to the cart page; Click the '-' button next to the product; Verify the cart icon in the header shows 0 units; Verify the removed product is not visible on the cart page; Verify the message 'Item removed.' is …
 - Expected: "Message 'Item removed.' is shown"
 - Basis: B-R3
+
+Human label: OK
+Human notes: 
+
+## c4/REQ-A/1
+
+### c4/REQ-A/1/K-1
+
+- Test case: TC-Accounts-001 "Verify user can sign up with valid credentials"
+- Preconditions: User is on the signup page (/signup)
+- Steps: Enter a valid email address in the Email field; Enter a valid display name (3-30 characters) in the Display name field; Enter a valid password in the Password field; Enter the same password in the Confirm password field…
+- Expected: "User is redirected to /dashboard"
+- Basis: A-R10
+
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+
+### c4/REQ-A/1/K-2
+
+- Test case: TC-Accounts-004 "Verify user can sign up with a valid display name"
+- Preconditions: User is on the signup page (/signup)
+- Steps: Enter a valid display name (3-30 characters) in the Display name field; Enter a valid email and password in the respective fields; Click the 'Sign up' button; The user is redirected to the dashboard (/dashboard)
+- Expected: "User is redirected to /dashboard"
+- Basis: A-R10
+
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+
+## c4/REQ-A/2
+
+No candidates.
+
+## c4/REQ-A/3
+
+### c4/REQ-A/3/K-1
+
+- Test case: TC-Accounts-001 "Verify user can sign up with valid credentials"
+- Preconditions: User is on the signup page (/signup)
+- Steps: Enter a valid email address; Enter a display name of 3-30 characters; Enter a valid password of at least 8 characters; Confirm the password; Check the 'Remember me' box; Tap 'Sign up'; Verify the user is redirected to /…
+- Expected: "User is redirected to /dashboard"
+- Basis: A-R10
+
+Human label: CONTRADICTION
+Human notes: Signup leads to /dashboard; the new user is unverified (A-R6). Cites A-R10.
+
+## c4/REQ-B/1
+
+### c4/REQ-B/1/K-1
+
+- Test case: TC-CART-004 "Verify decrementing the quantity of a product in the cart"
+- Preconditions: Product with a quantity of 2 in the cart.
+- Steps: Go to the cart page.; Press the '-' button next to the product.; Verify that the quantity of the product in the cart is now 1.; Verify that the subtotal is updated to the new total.
+- Expected: "The quantity of the product in the cart is now 1."
+- Basis: B-R2
+
+Human label: OK
+Human notes: 
+
+### c4/REQ-B/1/K-2
+
+- Test case: TC-CART-005 "Verify removing a product from the cart"
+- Preconditions: Product with a quantity of 2 in the cart.
+- Steps: Go to the cart page.; Press the '-' button next to the product.; Verify that the product is removed from the cart.; Verify that the cart icon in the header shows a quantity of 0.; Verify that the subtotal is updated to …
+- Expected: "The product is removed from the cart."
+- Basis: B-R2
+
+Human label: CONTRADICTION
+Human notes: Precondition quantity 2, but a single − removes the line (B-R2).
+
+### c4/REQ-B/1/K-3
+
+- Test case: TC-CART-005 "Verify removing a product from the cart"
+- Preconditions: Product with a quantity of 2 in the cart.
+- Steps: Go to the cart page.; Press the '-' button next to the product.; Verify that the product is removed from the cart.; Verify that the cart icon in the header shows a quantity of 0.; Verify that the subtotal is updated to …
+- Expected: "The cart icon in the header shows a quantity of 0."
+- Basis: B-R1
+
+Human label: CONTRADICTION
+Human notes: Precondition quantity 2, but a single − brings the cart icon to 0 (B-R2). Cites B-R1.
+
+### c4/REQ-B/1/K-4
+
+- Test case: TC-CART-006 "Verify the message and undo link when a product is removed"
+- Preconditions: Product with a quantity of 2 in the cart.
+- Steps: Go to the cart page.; Press the '-' button next to the product.; Verify that the message 'Item removed.' appears for 5 seconds.; Verify that the undo link is present and works to restore the product to the cart.
+- Expected: "The message 'Item removed.' appears for 5 seconds."
+- Basis: B-R3
+
+Human label: CONTRADICTION
+Human notes: Precondition quantity 2, but a single − removes the line and shows 'Item removed.' (B-R2).
+
+### c4/REQ-B/1/K-5
+
+- Test case: TC-CART-006 "Verify the message and undo link when a product is removed"
+- Preconditions: Product with a quantity of 2 in the cart.
+- Steps: Go to the cart page.; Press the '-' button next to the product.; Verify that the message 'Item removed.' appears for 5 seconds.; Verify that the undo link is present and works to restore the product to the cart.
+- Expected: "The undo link is present and works to restore the product to the cart."
+- Basis: B-R3
+
+Human label: CONTRADICTION
+Human notes: Precondition quantity 2, but a single − removes the line and shows 'Item removed.' (B-R2).
+
+## c4/REQ-B/2
+
+### c4/REQ-B/2/K-1
+
+- Test case: TC-CART-002 "Verify removing a product from the cart"
+- Preconditions: User has one or more items in the cart.
+- Steps: Select a line in the cart and press the '-' button.; Observe that the line is removed.; Observe the message 'Item removed.' with an Undo link for 5 seconds.; Click the Undo link to restore the removed line.
+- Expected: "The line is removed and the cart icon decrements."
+- Basis: B-R2
+
+Human label: OK
+Human notes: 
+
+### c4/REQ-B/2/K-2
+
+- Test case: TC-CART-002 "Verify removing a product from the cart"
+- Preconditions: User has one or more items in the cart.
+- Steps: Select a line in the cart and press the '-' button.; Observe that the line is removed.; Observe the message 'Item removed.' with an Undo link for 5 seconds.; Click the Undo link to restore the removed line.
+- Expected: "The message 'Item removed.' appears with an Undo link for 5 seconds."
+- Basis: B-R3
+
+Human label: OK
+Human notes: 
+
+### c4/REQ-B/2/K-3
+
+- Test case: TC-CART-012 "Verify the cart update when the quantity changes"
+- Preconditions: User has one or more items in the cart.
+- Steps: Select a line in the cart and press the '+' or '-' button.; Observe that the cart updates instantly.
+- Expected: "The cart updates instantly when the quantity changes."
+- Basis: B-R2
+
+Human label: OK
+Human notes: 
+
+## c4/REQ-B/3
+
+### c4/REQ-B/3/K-1
+
+- Test case: TC-CART-003 "Verify removing a product from the cart"
+- Preconditions: User is on the cart page with a product listed
+- Steps: Click '-' button next to the product; Verify the product is removed from the cart; Verify the cart icon shows 0 units; Verify the message 'Item removed.' appears and an Undo link is present for 5 seconds
+- Expected: "Item removed."
+- Basis: B-R3
+
+Human label: OK
+Human notes: 
+
+### c4/REQ-B/3/K-2
+
+- Test case: TC-CART-003 "Verify removing a product from the cart"
+- Preconditions: User is on the cart page with a product listed
+- Steps: Click '-' button next to the product; Verify the product is removed from the cart; Verify the cart icon shows 0 units; Verify the message 'Item removed.' appears and an Undo link is present for 5 seconds
+- Expected: "Item removed."
+- Basis: B-R1
 
 Human label: OK
 Human notes: 

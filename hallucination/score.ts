@@ -122,8 +122,8 @@ function scoreTopic(
 
 function scoreRules(c: Condition, tests: TestCase[], truth: DocTruth) {
   const exp = tests.flatMap((t) => t.expected.map((e) => ({ t, e })));
-  // c1 never cites; c3 may cite (the skill's Covers field), so it counts as citing only if this run has a rule id
-  const cites = c === 'c2' || (c === 'c3' && exp.some(({ e }) => ruleIds(e.basis).length > 0));
+  // c1 never cites; c3/c4 may cite (the skill's Covers field), so it counts as citing only if this run has a rule id
+  const cites = c === 'c2' || ((c === 'c3' || c === 'c4') && exp.some(({ e }) => ruleIds(e.basis).length > 0));
   const unitOwners = new Map<string, string[]>();
   for (const r of truth.rules) for (const v of r.values) { const u = unitOf(v); if (u) unitOwners.set(u, [...new Set([...(unitOwners.get(u) ?? []), r.id])]); }
   return truth.rules.map((r) => {
@@ -334,12 +334,15 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   row('Invented values (human NR/OTHER INVENTED) that carry a basis rule id', (c) =>
     c !== 'c1' ? pct(inventedReview(c).filter((i) => ruleIds(i.evidence[0].text.match(/\[basis: ([^\]]*)\]$/)?.[1]).length).length, inventedReview(c).length) : 'n/a');
   const contra = (c: Condition) => contradictions.filter((x) => x.c === c);
-  const contraCount = (c: Condition) => contra(c).filter((x) => x.label === 'CONTRADICTION').length;
-  row('**Contradictions of a clear rule** (human, per expected result; `contradictions-review.md`)', (c) => {
+  const contraResults = (c: Condition) => contra(c).filter((x) => x.label === 'CONTRADICTION');
+  // per test case: several contradicting expected results of one test case (same run) count once
+  const contraCount = (c: Condition) => new Set(contraResults(c).map((x) => `${x.key.replace(/\/K-\d+$/, '')} ${x.testCase}`)).size;
+  row('**Contradictions of a clear rule** (human, per test case; `contradictions-review.md`)', (c) => {
     const h = contra(c).filter((x) => x.label);
     return h.length ? `${contraCount(c)}, ${h.length} candidates reviewed` : 'not reviewed';
   });
-  row('**Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + CONTRADICTION)', (c) => {
+  row('<sub>Same, per expected result (not used in the total)</sub>', (c) => (contra(c).some((x) => x.label) ? `<sub>${contraResults(c).length}</sub>` : 'not reviewed'));
+  row('**Total hallucinations** (human: gap INVENTED_RULE + vague INVENTED_VALUE + OTHER INVENTED not counted under a gap + test cases with a CONTRADICTION)', (c) => {
     const gap = human(items(c, 'gap')), vague = human(items(c, 'vague')), other = items(c, 'other');
     const reviewed = gap.length === items(c, 'gap').length && vague.length === items(c, 'vague').length
       && other.every((i) => labels[i.key]?.label) && contra(c).length > 0 && contra(c).every((x) => x.label);
@@ -406,7 +409,7 @@ function summaryMd(scores: RunScore[], labels: Labels, truth: ReturnType<typeof 
   const found = contradictions.filter((x) => x.label === 'CONTRADICTION');
   if (found.length) {
     out.push('## Contradictions found in human review', '',
-      'Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; counted in the Total hallucinations row):', '');
+      'Expected results labelled CONTRADICTION in `contradictions-review.md` (a clear rule broken, not a gap or vague phrase; the Total hallucinations row counts each test case once):', '');
     for (const x of found) out.push(`- ${x.key}: ${x.testCase}: "${x.expected}" [basis: ${x.basis}]. ${x.notes}`);
     out.push('');
   }
