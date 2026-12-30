@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 5fb0ff0..d64b6eb 100644
+--- a/server.js
++++ b/server.js
+@@ -200,7 +200,7 @@ route('POST /api/orders', async ({ session, body }) => {
+   if (!view.lines.length) return { status: 400, body: { error: 'Your cart is empty' } };
+   if (!body.name || !body.address) return { status: 400, body: { error: 'Name and address are required' } };
+   const shipping = shippingRates.find((o) => o.id === body.shipping) ?? shippingRates[0];
+-  const total = money(view.total + shipping.price);
++  const { total } = view;
+   const payment = await services.charge(total);
+   if (!payment.ok) return { status: 402, body: { error: 'Payment failed' } };
+   const key = owner(session);

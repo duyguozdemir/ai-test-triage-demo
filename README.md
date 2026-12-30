@@ -563,6 +563,19 @@ Scorer v2 (after the first human review; v1 numbers are kept in `hallucination/r
 
 **Contradictions.** Some expected results don't invent anything; they break a clear rule (a signup test that expects a redirect to `/dashboard` although the new user isn't verified yet, against A-R6, or a − button that leaves a line at quantity 0, against B-R2). `hallucination/results/contradictions-review.md` lists candidates from all runs for four rules (A-R6, A-R10, B-R2, B-R3), chosen broadly by keywords plus one added by hand, each with a `Human label:` of `CONTRADICTION` or `OK`. `hallu:score` only reads that file. `summary.md` counts contradictions per test case (a test case with several expected results labelled `CONTRADICTION` counts once; the count per expected result is a second, smaller line) and adds a **Total hallucinations (human)** row: gap `INVENTED_RULE` + vague `INVENTED_VALUE` + `OTHER-n` `INVENTED` not counted under a gap + test cases with a `CONTRADICTION`. The row says "not fully reviewed" until every part has human labels.
 
+## PR test scope (`pr-test-scope/`)
+
+New experiment, no article yet: **given a PR diff, can an LLM say which features are affected, which existing tests to run and what to check by hand?** So far only the ground truth is built; there is no LLM call in this module yet.
+
+- **App and tests**: the shop from Part 4 (`flaky/app/`) with its two deliberate defects switched off (`BUGS=off`), and 15 stable tests in `pr-test-scope/tests/` (the reference fixes from Part 4 plus two sign-in tests).
+- **8 scenario PRs**: local branches `pr-01` to `pr-08`, each one small change. The diffs are kept in `pr-test-scope/diffs/`; kind, prediction and manual checks are in `scenarios.json`, which is never sent to a model.
+- **Must run**: tests that pass every repeat on the base version and fail every repeat on the branch.
+- **Reasonable to run**: tests that execute the changed code on the base version, measured with V8 coverage (rules in `reach.ts`). Suggesting one of these is not a mistake even if it stays green.
+
+```bash
+npm run scope:truth      # needs the pr-0x branches; writes ground-truth.json, results/ground-truth.md and diffs/
+```
+
 ## CI
 
 | Workflow | Trigger | Model |

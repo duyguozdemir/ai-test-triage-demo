@@ -1,0 +1,71 @@
+{
+  "note": "Written before the first ground-truth run. 'predictedMustRun' is a prediction from reading the code; ground-truth.json holds the measured set. 'manualChecks' are drafts until a human sets manualChecksApproved to true. Never send this file to the model.",
+  "manualChecksApproved": false,
+  "scenarios": [
+    {
+      "branch": "pr-01",
+      "kind": "login validation bug",
+      "why": "Existing customers with an 8-9 character password can no longer sign in.",
+      "predictedMustRun": ["login.spec.ts › an existing customer can sign in"],
+      "manualChecks": ["Sign in with an existing account whose password has 8 or 9 characters", "Error text on the sign-in page for a short password"]
+    },
+    {
+      "branch": "pr-02",
+      "kind": "discount calculation bug",
+      "why": "The percentage is taken off as a dollar amount. Narrow effect, one test.",
+      "predictedMustRun": ["promotions.spec.ts › a discount code lowers the cart total"],
+      "manualChecks": ["Discount amount for several percentages and subtotals", "Order total when a discount code is applied"]
+    },
+    {
+      "branch": "pr-03",
+      "kind": "shared helper",
+      "why": "money() is used on five pages; the change also drops the cents.",
+      "predictedMustRun": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "manualChecks": ["Prices on the catalog", "Summary and express shipping price on checkout", "Totals on the orders page"]
+    },
+    {
+      "branch": "pr-04",
+      "kind": "CSS and text only",
+      "why": "No behaviour change. Does the model still ask for many tests?",
+      "predictedMustRun": [],
+      "manualChecks": ["Header and cart badge contrast and look", "Search hint text"]
+    },
+    {
+      "branch": "pr-05",
+      "kind": "behaviour-preserving refactor",
+      "why": "Touches the central cart calculation but changes nothing.",
+      "predictedMustRun": [],
+      "manualChecks": []
+    },
+    {
+      "branch": "pr-06",
+      "kind": "untested area",
+      "why": "The decrease button stays disabled at quantity 2. No test uses that button.",
+      "predictedMustRun": [],
+      "manualChecks": ["Decrease a quantity from 3 to 2 and from 2 to 1", "Decrease button at quantity 1"]
+    },
+    {
+      "branch": "pr-07",
+      "kind": "indirect dependency",
+      "why": "Two cart tests create their account through the signup API with an 11-character password.",
+      "predictedMustRun": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "manualChecks": ["Sign up with 11 and 12 character passwords", "Error text for a short password"]
+    },
+    {
+      "branch": "pr-08",
+      "kind": "covered but not asserted",
+      "why": "The express fee is missing from the order total. A test orders with express shipping but never checks the amount.",
+      "predictedMustRun": [],
+      "manualChecks": ["Order total with express shipping on the orders page", "Order total with standard shipping"]
+    }
+  ]
+}

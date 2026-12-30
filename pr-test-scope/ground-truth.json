@@ -1,0 +1,272 @@
+{
+  "base": "5e069b48bdf2e50db6d961a6250dff05c315f82b",
+  "repeat": 5,
+  "coverageRepeats": 3,
+  "tests": [
+    "cart.spec.ts › increasing the quantity updates the subtotal",
+    "cart.spec.ts › removing the last item empties the cart",
+    "cart.spec.ts › saved cart keeps the items you added",
+    "catalog.spec.ts › backpack can be added to the cart from the catalog",
+    "catalog.spec.ts › catalog lists every product",
+    "catalog.spec.ts › search narrows the product list",
+    "checkout.spec.ts › guest can place an order",
+    "checkout.spec.ts › placing an order creates exactly one order",
+    "dashboard.spec.ts › marking all messages as read clears the unread count",
+    "login.spec.ts › a wrong password shows an error",
+    "login.spec.ts › an existing customer can sign in",
+    "product.spec.ts › product page shows name and price",
+    "promotions.spec.ts › a discount code lowers the cart total",
+    "promotions.spec.ts › a new discount code can be created",
+    "signup.spec.ts › a visitor can create an account"
+  ],
+  "scenarios": [
+    {
+      "branch": "pr-01",
+      "commit": "c3ebbf825254e078be485165a7d4319333c2d6ed",
+      "title": "Apply the password length rule on sign-in",
+      "kind": "login validation bug",
+      "files": [
+        "server.js"
+      ],
+      "mustRun": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "reasonable": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {
+        "login.spec.ts › an existing customer can sign in": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('account') | Expected: \"Signed in as demo\" | Received: \"Sign in · Create account\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('account') with timeout 5000ms | - waiting for getByTestId('account') | 14 ×"
+        }
+      }
+    },
+    {
+      "branch": "pr-02",
+      "commit": "d6de821006a4b9275b4ea59df97543e9318e762d",
+      "title": "Keep the discount from exceeding the subtotal",
+      "kind": "discount calculation bug",
+      "files": [
+        "server.js"
+      ],
+      "mustRun": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "reasonable": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {
+        "promotions.spec.ts › a discount code lowers the cart total": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('total') | Expected: \"$44.99\" | Received: \"$39.99\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('total') with timeout 5000ms | - waiting for getByTestId('total') | 3 × locator resolved to <strong data-te"
+        }
+      }
+    },
+    {
+      "branch": "pr-03",
+      "commit": "07047c766fa1cab91601d456f7b91cd4555ef147",
+      "title": "Add thousands separators to prices",
+      "kind": "shared helper",
+      "files": [
+        "public/app.js"
+      ],
+      "mustRun": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "reasonable": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {
+        "cart.spec.ts › increasing the quantity updates the subtotal": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('subtotal') | Expected: \"$89.97\" | Received: \"$90\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('subtotal') with timeout 5000ms | - waiting for getByTestId('subtotal') | 5 × locator resolved to <strong d"
+        },
+        "cart.spec.ts › saved cart keeps the items you added": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('subtotal') | Expected: \"$61.99\" | Received: \"$62\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('subtotal') with timeout 5000ms | - waiting for getByTestId('subtotal') | 14 × locator resolved to <strong "
+        },
+        "product.spec.ts › product page shows name and price": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('price') | Expected: \"$49.99\" | Received: \"$50\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('price') with timeout 5000ms | - waiting for getByTestId('price') | 14 × locator resolved to <span class=\"pric"
+        },
+        "promotions.spec.ts › a discount code lowers the cart total": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toHaveText(expected) failed | Locator:  getByTestId('total') | Expected: \"$44.99\" | Received: \"$45\" | Timeout:  5000ms | Call log: | - Expect \"toHaveText\" getByTestId('total') with timeout 5000ms | - waiting for getByTestId('total') | 2 × locator resolved to <strong data-testi"
+        }
+      }
+    },
+    {
+      "branch": "pr-04",
+      "commit": "cb1968fd24d491f0e224f66f60f6bfb325ffa7fb",
+      "title": "Refresh header colours and search hint",
+      "kind": "CSS and text only",
+      "files": [
+        "public/index.html",
+        "public/styles.css"
+      ],
+      "mustRun": [],
+      "reasonable": [
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {}
+    },
+    {
+      "branch": "pr-05",
+      "commit": "f6b366b8784e0555c71e7f712c7bb152926e7bbc",
+      "title": "Split cartView into smaller functions",
+      "kind": "behaviour-preserving refactor",
+      "files": [
+        "server.js"
+      ],
+      "mustRun": [],
+      "reasonable": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {}
+    },
+    {
+      "branch": "pr-06",
+      "commit": "9e510ecddcc524b413becee6e21c191172b57208",
+      "title": "Disable the decrease button at the minimum quantity",
+      "kind": "untested area",
+      "files": [
+        "public/cart.html"
+      ],
+      "mustRun": [],
+      "reasonable": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {}
+    },
+    {
+      "branch": "pr-07",
+      "commit": "a06f0a953fa6b29ab5658240779c5a8eb5c86aa8",
+      "title": "Require longer passwords on sign-up",
+      "kind": "indirect dependency",
+      "files": [
+        "server.js"
+      ],
+      "mustRun": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "reasonable": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {
+        "cart.spec.ts › removing the last item empties the cart": {
+          "passed": "0/5",
+          "error": "Error: expect(received).toBeTruthy() | Received: false"
+        },
+        "cart.spec.ts › saved cart keeps the items you added": {
+          "passed": "0/5",
+          "error": "Error: expect(received).toBeTruthy() | Received: false"
+        },
+        "signup.spec.ts › a visitor can create an account": {
+          "passed": "0/5",
+          "error": "Error: expect(locator).toBeVisible() failed | Locator: getByRole('heading', { name: 'Welcome, shopper-9f3fcad4!' }) | Expected: visible | Timeout: 5000ms | Error: element(s) not found | Call log: | - Expect \"toBeVisible\" getByRole('heading', { name: 'Welcome, shopper-9f3fcad4!' }) with timeout 5000m"
+        }
+      }
+    },
+    {
+      "branch": "pr-08",
+      "commit": "8392c15cc8dcb14b06a678e3c346f0c31d801940",
+      "title": "Reuse the cart total when placing an order",
+      "kind": "covered but not asserted",
+      "files": [
+        "server.js"
+      ],
+      "mustRun": [],
+      "reasonable": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "review": [],
+      "checks": {
+        "predictionHolds": true,
+        "mustRunNotReached": [],
+        "reachUnstable": [],
+        "backgroundOnly": false
+      },
+      "failures": {}
+    }
+  ]
+}

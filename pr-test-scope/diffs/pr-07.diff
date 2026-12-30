@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 5fb0ff0..5a4e35f 100644
+--- a/server.js
++++ b/server.js
+@@ -258,7 +258,7 @@ route('POST /api/signup', async ({ session, body }) => {
+   const password = String(body.password ?? '');
+   if (!/^[a-z0-9_.-]{3,40}$/.test(username)) return { status: 400, body: { error: 'Choose a username with 3-40 letters or digits' } };
+   if (!email.includes('@')) return { status: 400, body: { error: 'Enter a valid email address' } };
+-  if (password.length < 8) return { status: 400, body: { error: 'Password must be at least 8 characters' } };
++  if (password.length < 12) return { status: 400, body: { error: 'Password must be at least 12 characters' } };
+   if (await users.get(username)) return { status: 409, body: { error: 'That username is already taken' } };
+   const user = { username, email, password, cartId: `cart-${username}` };
+   await users.set(username, user);

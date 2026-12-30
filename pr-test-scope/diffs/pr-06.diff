@@ -1,0 +1,13 @@
+diff --git a/public/cart.html b/public/cart.html
+index be9eca4..71c8843 100644
+--- a/public/cart.html
++++ b/public/cart.html
+@@ -70,7 +70,7 @@ function row(line) {
+     el('td', { text: money(line.price) }),
+     el('td', {},
+       el('span', { class: 'qty' },
+-        el('button', { type: 'button', class: 'secondary', 'aria-label': `Decrease quantity of ${line.name}`, text: '−', onclick: () => change(line.id, -1) }),
++        el('button', { type: 'button', class: 'secondary', 'aria-label': `Decrease quantity of ${line.name}`, text: '−', disabled: line.qty <= 2, onclick: () => change(line.id, -1) }),
+         el('output', { 'aria-label': `Quantity of ${line.name}`, text: String(line.qty) }),
+         el('button', { type: 'button', class: 'secondary', 'aria-label': `Increase quantity of ${line.name}`, text: '+', onclick: () => change(line.id, 1) }),
+       ),

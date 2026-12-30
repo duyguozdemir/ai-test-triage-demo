@@ -1,0 +1,33 @@
+diff --git a/server.js b/server.js
+index 5fb0ff0..ecca83e 100644
+--- a/server.js
++++ b/server.js
+@@ -114,14 +114,23 @@ const services = {
+ 
+ const money = (n) => Math.round(n * 100) / 100;
+ 
++function cartLines(items) {
++  return Object.entries(items).map(([id, qty]) => {
++    const { name, price } = productById.get(id);
++    return { id, name, price, qty, total: money(price * qty) };
++  });
++}
++
++function discountFor(subtotal, code) {
++  if (!code) return 0;
++  return money((subtotal * code.percent) / 100);
++}
++
+ async function cartView(session) {
+   const cart = (await carts.get(session.cartId)) ?? { items: {}, code: null };
+-  const lines = Object.entries(cart.items).map(([id, qty]) => {
+-    const p = productById.get(id);
+-    return { id, name: p.name, price: p.price, qty, total: money(p.price * qty) };
+-  });
++  const lines = cartLines(cart.items);
+   const subtotal = money(lines.reduce((s, l) => s + l.total, 0));
+-  const discount = cart.code ? money((subtotal * cart.code.percent) / 100) : 0;
++  const discount = discountFor(subtotal, cart.code);
+   return { lines, count: lines.reduce((s, l) => s + l.qty, 0), subtotal, code: cart.code?.code ?? null, discount, total: money(subtotal - discount) };
+ }
+ 

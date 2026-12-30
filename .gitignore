@@ -19,3 +19,6 @@ flaky/sessions/*/.tmp/
 
 # hallucination experiment: mock dry run (calibration.md is kept)
 hallucination/.dry-run/
+
+# pr-test-scope: exported app versions and raw Playwright runs (ground-truth.json is kept)
+pr-test-scope/.tmp/

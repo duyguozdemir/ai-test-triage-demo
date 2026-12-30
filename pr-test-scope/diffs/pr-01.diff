@@ -1,0 +1,12 @@
+diff --git a/server.js b/server.js
+index 5fb0ff0..a15c212 100644
+--- a/server.js
++++ b/server.js
+@@ -269,6 +269,7 @@ route('POST /api/signup', async ({ session, body }) => {
+ 
+ route('POST /api/login', async ({ session, body }) => {
+   const email = String(body.email ?? '').trim().toLowerCase();
++  if (String(body.password ?? '').length < 10) return { status: 400, body: { error: 'Password must be at least 10 characters' } };
+   const user = (await users.all()).find((u) => u.email === email);
+   if (!(await services.checkPassword(user, body.password))) return { status: 401, body: { error: 'Email or password is incorrect' } };
+   session.username = user.username;

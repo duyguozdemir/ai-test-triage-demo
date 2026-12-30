@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 5fb0ff0..faf3aa6 100644
+--- a/server.js
++++ b/server.js
+@@ -121,7 +121,7 @@ async function cartView(session) {
+     return { id, name: p.name, price: p.price, qty, total: money(p.price * qty) };
+   });
+   const subtotal = money(lines.reduce((s, l) => s + l.total, 0));
+-  const discount = cart.code ? money((subtotal * cart.code.percent) / 100) : 0;
++  const discount = cart.code ? money(Math.min(cart.code.percent, subtotal)) : 0;
+   return { lines, count: lines.reduce((s, l) => s + l.qty, 0), subtotal, code: cart.code?.code ?? null, discount, total: money(subtotal - discount) };
+ }
+ 

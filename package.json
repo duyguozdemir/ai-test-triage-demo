@@ -30,7 +30,8 @@
     "hallu:run": "tsx hallucination/run.ts",
     "hallu:skill": "tsx hallucination/skill.ts",
     "hallu:score": "tsx hallucination/score.ts",
-    "hallu:calibrate": "tsx hallucination/calibrate.ts"
+    "hallu:calibrate": "tsx hallucination/calibrate.ts",
+    "scope:truth": "tsx pr-test-scope/ground-truth.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
