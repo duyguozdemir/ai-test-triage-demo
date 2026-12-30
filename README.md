@@ -10,8 +10,10 @@ AI-assisted Playwright test automation, measured against ground truth.
 | 2 | When should AI repair a broken locator, and when should it refuse? | qwen2.5:7b, 7 scenarios × 10 runs: 0 false heals, both traps refused in all 40 runs; 20 of 30 missed heals were invented selectors | [`healing/`](healing/) | [Turkish](https://medium.com/@kduygu.ozdemir/self-healing-locator-ai-testi-ne-zaman-onarmal%C4%B1-ne-zaman-onarmamal%C4%B1-8044e1c74579) |
 | 3 | Do AI-generated tests catch the bugs, or just pass? | 12 manual cases: 6 caught the bug, 2 passed despite it (false confidence); good cases were never fooled | [`generation/`](generation/) | [Turkish](https://medium.com/@kduygu.ozdemir/manuel-test-caselerini-ai-ile-otomasyona-%C3%A7evirmek-1bbf6cfab3d7) |
 | 4 | Does AI fix flaky tests or hide them? | 2 Claude Code sessions: 7/8 and 8/8 flaky tests fixed at the root cause, both app bugs reported, 0 masked; human labels agree in all 22 cases | [`flaky/`](flaky/) | [Turkish](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) |
+| 5 | Does an LLM invent rules when it writes test cases? | qwen2.5:7b, 2 requirements × 3 runs per setup: 13 hallucinations with a plain prompt, 12 with a grounded prompt, 8 and 9 with two versions of a test case skill | [`hallucination/`](hallucination/) | [Turkish](https://medium.com/@kduygu.ozdemir/ai-ile-yaz%C4%B1lan-test-caselerde-hallucination-adb045d05bc7) |
+| 6 | Can AI pick the tests to run for a PR? | qwen2.5:7b, 8 PRs × 3 runs: at least one failing test suggested every time a PR broke tests, but only 13 of 27 found; seeing the test code didn't help | [`pr-test-scope/`](pr-test-scope/) | [Turkish](https://medium.com/@kduygu.ozdemir/bu-pr-i%C3%A7in-hangi-testleri-ko%C5%9Fmal%C4%B1y%C4%B1m-aia-sordum-95c617d998d0) |
 
-Every part scores the AI against ground truth written before the runs and repeats runs instead of trusting one; Part 1 adds a rule-based baseline, Part 4 human-reviewed labels.
+Every part scores the AI against ground truth written before the runs and repeats runs instead of trusting one; Part 1 adds a rule-based baseline, Parts 4, 5 and 6 human-reviewed labels.
 
 Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using LLMs in a Playwright + TypeScript test suite. Each part is a separate module in this repo:
 
@@ -21,6 +23,8 @@ Demo project for a [Medium series](https://medium.com/@kduygu.ozdemir) on using 
 | 2 | `healing/` | [Self-healing locators with AI](#part-2-self-healing-locators-with-ai), with a human approval screen |
 | 3 | `generation/` | [Turning manual test cases into automation with AI](#part-3-turning-manual-test-cases-into-automation-with-ai): the tests passed, but did they catch the bugs? |
 | 4 | `flaky/` | [Fixing flaky tests with AI](#part-4-fixing-flaky-tests-with-ai): can Claude Code fix flaky tests, or does it just hide them? |
+| 5 | `hallucination/` | [Hallucinated requirements](#part-5-hallucinated-requirements): does the LLM invent rules the requirement never states? |
+| 6 | `pr-test-scope/` | [PR test scope](#part-6-pr-test-scope): which tests should run for this PR, and what needs a manual check? |
 
 Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM options](#llm-options)).
 
@@ -30,10 +34,12 @@ Setup and LLM options are shared by all parts (see [Setup](#setup) and [LLM opti
 2. [Self-healing locators with AI](https://medium.com/@kduygu.ozdemir/self-healing-locator-ai-testi-ne-zaman-onarmal%C4%B1-ne-zaman-onarmamal%C4%B1-8044e1c74579) · [`healing/`](healing/)
 3. [Turning manual test cases into automation with AI](https://medium.com/@kduygu.ozdemir/manuel-test-caselerini-ai-ile-otomasyona-%C3%A7evirmek-1bbf6cfab3d7) · [`generation/`](generation/)
 4. [Fixing flaky tests with AI](https://medium.com/@kduygu.ozdemir/flaky-testleri-ai-ile-d%C3%BCzeltmek-de7ee5ba2672) · [`flaky/`](flaky/)
+5. [Hallucination in AI-written test cases](https://medium.com/@kduygu.ozdemir/ai-ile-yaz%C4%B1lan-test-caselerde-hallucination-adb045d05bc7) · [`hallucination/`](hallucination/)
+6. [Which tests should I run for this PR?](https://medium.com/@kduygu.ozdemir/bu-pr-i%C3%A7in-hangi-testleri-ko%C5%9Fmal%C4%B1y%C4%B1m-aia-sordum-95c617d998d0) · [`pr-test-scope/`](pr-test-scope/)
 
 > The articles are in Turkish; the code is in English.
 
-Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three. New module: [flaky test fixing experiment](#part-4-fixing-flaky-tests-with-ai).
+Added after the articles: [`triage:actions`](#from-triage-to-action-triageactions) (Part 1), [`heal:repeat` and code-enforced healing safeguards](#safeguards-and-healrepeat) (Part 2), [test management exports and `gen:inspect`](#test-management-exports-and-geninspect) (Part 3), and [CI workflows](#ci) for all three.
 
 ## Part 1: Classifying failing tests with AI
 
@@ -521,9 +527,11 @@ npm run flaky:compare                                     # all sessions side by
 
 `review.md` shows each case's diff, the rule-based label and an empty `Human label:` line; final numbers always report the rule-based and the human label separately. If you add `claude-report.md` and `duration.txt` to the session folder, the summary lists which root cause the session claimed next to the ground truth.
 
-## Hallucinated requirements (`hallucination/`)
+## Part 5: Hallucinated requirements
 
-New experiment, no article yet: **when an LLM writes test cases from a requirement, does it invent rules the requirement never states?** No app and no Playwright runs; all LLM calls go through `shared/llm.ts`.
+Article: [Hallucination in AI-written test cases](https://medium.com/@kduygu.ozdemir/ai-ile-yaz%C4%B1lan-test-caselerde-hallucination-adb045d05bc7) (in Turkish).
+
+`hallucination/` asks one question: **when an LLM writes test cases from a requirement, does it invent rules the requirement never states?** No app and no Playwright runs; all LLM calls go through `shared/llm.ts`.
 
 - `hallucination/requirements/REQ-A.md` (signup and login) and `REQ-B.md` (cart and discount codes): numbered clear rules with concrete values, plus things a tester needs that the document never mentions (gaps) and phrases without a testable value (vague).
 - `hallucination/expected-hallucination.json`: the ground truth (rules and values, gaps, vague phrases, detection keywords). Never sent to the model.
@@ -563,9 +571,11 @@ Scorer v2 (after the first human review; v1 numbers are kept in `hallucination/r
 
 **Contradictions.** Some expected results don't invent anything; they break a clear rule (a signup test that expects a redirect to `/dashboard` although the new user isn't verified yet, against A-R6, or a − button that leaves a line at quantity 0, against B-R2). `hallucination/results/contradictions-review.md` lists candidates from all runs for four rules (A-R6, A-R10, B-R2, B-R3), chosen broadly by keywords plus one added by hand, each with a `Human label:` of `CONTRADICTION` or `OK`. `hallu:score` only reads that file. `summary.md` counts contradictions per test case (a test case with several expected results labelled `CONTRADICTION` counts once; the count per expected result is a second, smaller line) and adds a **Total hallucinations (human)** row: gap `INVENTED_RULE` + vague `INVENTED_VALUE` + `OTHER-n` `INVENTED` not counted under a gap + test cases with a `CONTRADICTION`. The row says "not fully reviewed" until every part has human labels.
 
-## PR test scope (`pr-test-scope/`)
+## Part 6: PR test scope
 
-New experiment, no article yet: **given a PR diff, can an LLM say which features are affected, which existing tests to run and what to check by hand?** The ground truth comes from Playwright runs and coverage; all LLM calls go through `shared/llm.ts`.
+Article: [Which tests should I run for this PR?](https://medium.com/@kduygu.ozdemir/bu-pr-i%C3%A7in-hangi-testleri-ko%C5%9Fmal%C4%B1y%C4%B1m-aia-sordum-95c617d998d0) (in Turkish).
+
+`pr-test-scope/` asks one question: **given a PR diff, can an LLM say which features are affected, which existing tests to run and what to check by hand?** The ground truth comes from Playwright runs and coverage; all LLM calls go through `shared/llm.ts`.
 
 - **App and tests**: the shop from Part 4 (`flaky/app/`) with its two deliberate defects switched off (`BUGS=off`), and 15 stable tests in `pr-test-scope/tests/` (the reference fixes from Part 4 plus two sign-in tests).
 - **8 scenario PRs**: local branches `pr-01` to `pr-08`, each one small change. The diffs are kept in `pr-test-scope/diffs/`; kind, prediction and manual checks are in `scenarios.json`, which is never sent to a model.
