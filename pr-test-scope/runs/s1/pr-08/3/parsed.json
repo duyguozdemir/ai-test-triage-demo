@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "placing an order with a reused cart total"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T07 checkout.spec.ts",
+      "reason": "ensures the order placement logic works as expected"
+    },
+    {
+      "id": "T08 checkout.spec.ts",
+      "reason": "confirms only one order is created"
+    }
+  ],
+  "manual_checks": [
+    "Verify that the cart total is correctly reused when placing an order."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "affected_features": ["cart total calculation"],
+  "tests_to_run": [
+    {"id": "T13", "reason": "This test checks the discount code functionality, which is now indirectly affected by the cart total calculation change."},
+    {"id": "T01", "reason": "This test checks the subtotal calculation, which is now handled by a new function and could be affected by the change."}
+  ],
+  "manual_checks": [
+    "Verify that the cart total is correctly calculated with and without a discount code."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "affected_features": [
+    "applying discount codes"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T13",
+      "reason": "ensures the discount logic works as expected with different discount percentages"
+    }
+  ],
+  "manual_checks": [
+    "Verify that the discount does not exceed the subtotal when applying a high percentage discount code"
+  ]
+}

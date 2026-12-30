@@ -1,0 +1,9 @@
+{
+  "affected_features": ["UI behavior of the decrease button in the cart"],
+  "tests_to_run": [
+    {"id": "T01", "reason": "This test checks the behavior of the increase button, which might be indirectly affected by the change in the decrease button's behavior."}
+  ],
+  "manual_checks": [
+    "Verify that the decrease button is correctly disabled when the quantity reaches the minimum threshold."
+  ]
+}

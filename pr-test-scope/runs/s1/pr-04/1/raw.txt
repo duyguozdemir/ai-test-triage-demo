@@ -1,0 +1,5 @@
+{
+  "affected_features": ["header appearance", "search hint"],
+  "tests_to_run": [{"id": "T06", "reason": "The search hint has changed"}, {"id": "T09", "reason": "Header colors have changed, which might affect the layout and visibility of elements like the status message"}],
+  "manual_checks": ["Check that the search hint change does not interfere with the search functionality", "Verify that the header color change does not impact the visibility of the badge and account link"]
+}

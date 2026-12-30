@@ -1,0 +1,10 @@
+{
+  "affected_features": ["placing an order"],
+  "tests_to_run": [
+    { "id": "T07", "reason": "ensures the order placement functionality works as expected" },
+    { "id": "T13", "reason": "verifies the cart total is correctly calculated with promotions" }
+  ],
+  "manual_checks": [
+    "Ensure that the cart total is correctly reused when placing an order without any promotions applied."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "sign-in"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "Ensure that a short password does not allow login"
+    },
+    {
+      "id": "T11",
+      "reason": "Ensure that a valid password allows successful login"
+    }
+  ],
+  "manual_checks": [
+    "Manually attempt to log in with a password shorter than 10 characters to ensure the 400 error is returned."
+  ]
+}

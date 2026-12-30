@@ -1,0 +1,19 @@
+{
+  "affected_features": [
+    "pricing display"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T12",
+      "reason": "The change affects how prices are displayed on the product page"
+    },
+    {
+      "id": "T13",
+      "reason": "The change might affect how discount codes are applied and displayed"
+    }
+  ],
+  "manual_checks": [
+    "Verify that all prices on the product pages now include thousands separators",
+    "Check that the discount codes still work correctly and the discounted price is displayed with thousands separators"
+  ]
+}

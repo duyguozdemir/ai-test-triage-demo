@@ -1,0 +1,9 @@
+{
+  "affected_features": ["price display"],
+  "tests_to_run": [
+    { "id": "T12", "reason": "This test checks the price display on the product page, which will now include thousands separators." }
+  ],
+  "manual_checks": [
+    "Verify that all price displays in the cart, catalog, and product pages now correctly include thousands separators."
+  ]
+}

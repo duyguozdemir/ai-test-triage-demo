@@ -1,0 +1,23 @@
+{
+  "affected_features": [
+    "cartView function"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T01",
+      "reason": "This test checks the subtotal calculation, which is affected by the new cartLines function."
+    },
+    {
+      "id": "T02",
+      "reason": "This test checks the removal of items from the cart, which could be affected by the new cartLines function."
+    },
+    {
+      "id": "T13",
+      "reason": "This test checks the discount calculation, which is now handled by the new discountFor function."
+    }
+  ],
+  "manual_checks": [
+    "Verify that the cart lines are displayed correctly with the new cartLines function.",
+    "Ensure that the discount is applied correctly with the new discountFor function."
+  ]
+}

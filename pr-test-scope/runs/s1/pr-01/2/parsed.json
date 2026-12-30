@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "sign-in"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "existing password validation is not covered and the new rule might break it"
+    },
+    {
+      "id": "T11",
+      "reason": "existing user sign-in should still work with the new password length rule"
+    }
+  ],
+  "manual_checks": [
+    "Ensure that the new password length rule does not interfere with existing functionalities such as sign-up and sign-in."
+  ]
+}

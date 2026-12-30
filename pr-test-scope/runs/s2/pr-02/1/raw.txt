@@ -1,0 +1,10 @@
+{
+  "affected_features": ["applying discount codes", "cart subtotal and discount calculations"],
+  "tests_to_run": [
+    {"id": "T13", "reason": "ensures the discount is capped at the subtotal"},
+    {"id": "T01", "reason": "verifies the subtotal updates with quantity changes, ensuring the discount is recalculated correctly"}
+  ],
+  "manual_checks": [
+    "Manually apply a discount code with a high percentage and a small subtotal to ensure the discount does not exceed the subtotal."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "affected_features": [
+    "sign-in"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "existing test to ensure a wrong password shows an error, needs to be updated to include the new password length requirement"
+    },
+    {
+      "id": "T11",
+      "reason": "existing test to ensure an existing customer can sign in, needs to be updated to include the new password length requirement"
+    }
+  ],
+  "manual_checks": [
+    "Manually attempt to sign in with a password less than 10 characters to verify the error message is displayed.",
+    "Manually attempt to sign in with a password that meets the new requirement to verify the sign-in is successful."
+  ]
+}

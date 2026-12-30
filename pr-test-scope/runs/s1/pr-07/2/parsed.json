@@ -1,0 +1,23 @@
+{
+  "affected_features": [
+    "password length validation on sign-up"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "Ensure that the error message for wrong passwords is displayed as expected"
+    },
+    {
+      "id": "T11",
+      "reason": "Verify that an existing customer can still sign in with their current password"
+    },
+    {
+      "id": "T15",
+      "reason": "Test the new password length requirement for new sign-ups"
+    }
+  ],
+  "manual_checks": [
+    "Manually sign up with a password that is exactly 12 characters long and ensure the sign-up is successful.",
+    "Manually sign up with a password that is less than 12 characters long and ensure the sign-up fails with the correct error message."
+  ]
+}

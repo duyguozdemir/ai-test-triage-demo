@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "placing an order with an existing cart total"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T07",
+      "reason": "ensures the basic functionality of placing an order is still intact"
+    },
+    {
+      "id": "T13",
+      "reason": "verifies that the cart total is correctly applied with promotions, if any"
+    }
+  ],
+  "manual_checks": [
+    "Manually place an order to confirm the cart total is reused correctly without additional charges."
+  ]
+}

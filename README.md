@@ -565,7 +565,7 @@ Scorer v2 (after the first human review; v1 numbers are kept in `hallucination/r
 
 ## PR test scope (`pr-test-scope/`)
 
-New experiment, no article yet: **given a PR diff, can an LLM say which features are affected, which existing tests to run and what to check by hand?** So far only the ground truth is built; there is no LLM call in this module yet.
+New experiment, no article yet: **given a PR diff, can an LLM say which features are affected, which existing tests to run and what to check by hand?** The ground truth comes from Playwright runs and coverage; all LLM calls go through `shared/llm.ts`.
 
 - **App and tests**: the shop from Part 4 (`flaky/app/`) with its two deliberate defects switched off (`BUGS=off`), and 15 stable tests in `pr-test-scope/tests/` (the reference fixes from Part 4 plus two sign-in tests).
 - **8 scenario PRs**: local branches `pr-01` to `pr-08`, each one small change. The diffs are kept in `pr-test-scope/diffs/`; kind, prediction and manual checks are in `scenarios.json`, which is never sent to a model.
@@ -573,8 +573,12 @@ New experiment, no article yet: **given a PR diff, can an LLM say which features
 - **Reasonable to run**: tests that execute the changed code on the base version, measured with V8 coverage (rules in `reach.ts`). Suggesting one of these is not a mistake even if it stays green.
 
 ```bash
-npm run scope:truth      # needs the pr-0x branches; writes ground-truth.json, results/ground-truth.md and diffs/
+npm run scope:truth                    # needs the pr-0x branches; writes ground-truth.json, results/ground-truth.md and diffs/
+npm run scope:run -- --runs 3          # 2 conditions × 8 PRs × 3 runs = 48 calls (+1 per invalid answer); --resume, --force
+npm run scope:score                    # → pr-test-scope/results/summary.md, review.md; run again after filling in "Human label:" lines
 ```
+
+Two conditions: `s1` gets the PR title, diff and test names; `s2` also gets the test code. With Ollama, `scope:run` stops if the longest prompt doesn't fit the loaded context (`OLLAMA_CONTEXT_LENGTH=8192` is enough). Suggested tests are scored against the ground truth and two baselines (run all, pick by changed file). Manual checks get a keyword rule first and a human label (`HIT` / `MISS`) after; affected features are listed but not scored.
 
 ## CI
 

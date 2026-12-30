@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "discount calculation"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T13",
+      "reason": "ensures the discount logic works as expected"
+    },
+    {
+      "id": "T07",
+      "reason": "confirms that the updated cart total is correctly reflected in the checkout process"
+    }
+  ],
+  "manual_checks": [
+    "Verify that a discount code cannot be applied if its percentage is higher than the subtotal amount."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "affected_features": [
+    "displaying prices",
+    "adding items to cart",
+    "checkout"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T12",
+      "reason": "This test checks how prices are displayed, which might be affected by the change."
+    },
+    {
+      "id": "T07",
+      "reason": "This test ensures that the checkout functionality works correctly with the new price format."
+    }
+  ],
+  "manual_checks": [
+    "Verify that the thousands separators are correctly applied to all price displays in the application."
+  ]
+}

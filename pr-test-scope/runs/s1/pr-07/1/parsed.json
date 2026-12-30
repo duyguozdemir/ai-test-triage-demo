@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "password strength"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "this test checks the login process, which could be indirectly affected by changes in the signup process"
+    },
+    {
+      "id": "T15",
+      "reason": "this test checks the signup process, which is directly affected by this change"
+    }
+  ],
+  "manual_checks": [
+    "Verify that the new password length requirement is clearly communicated to the user during the signup process."
+  ]
+}

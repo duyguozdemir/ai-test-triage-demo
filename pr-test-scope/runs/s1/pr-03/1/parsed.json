@@ -1,0 +1,24 @@
+{
+  "affected_features": [
+    "displaying prices",
+    "cart functionality",
+    "product page"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T12",
+      "reason": "Ensure the new formatting does not affect the display of prices on the product page."
+    },
+    {
+      "id": "T07",
+      "reason": "Verify that the price formatting does not interfere with the checkout process."
+    },
+    {
+      "id": "T01",
+      "reason": "Check that the price formatting does not impact the subtotal calculation in the cart."
+    }
+  ],
+  "manual_checks": [
+    "Verify that the thousands separator does not cause any issues with the numerical input in the cart or checkout."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "affected_features": [
+    "cart functionality"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T01",
+      "reason": "This test ensures the quantity change logic works as expected, which could be impacted by the change."
+    }
+  ],
+  "manual_checks": [
+    "Ensure that the decrease button is disabled when the quantity reaches the minimum value of 2."
+  ]
+}

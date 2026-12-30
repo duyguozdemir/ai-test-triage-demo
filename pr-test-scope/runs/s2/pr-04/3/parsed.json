@@ -1,0 +1,20 @@
+{
+  "affected_features": [
+    "header colours",
+    "search placeholder"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T06",
+      "reason": "search placeholder has changed and this test checks the search functionality"
+    },
+    {
+      "id": "T02",
+      "reason": "removing the last item action is affected by the header colour change"
+    }
+  ],
+  "manual_checks": [
+    "Check that the new header colours and search hint are displayed correctly on the homepage",
+    "Verify that the search functionality still works as expected with the new hint"
+  ]
+}

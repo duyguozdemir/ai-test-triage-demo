@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "calculating the discount"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T13",
+      "reason": "this test checks the discount functionality, which is directly affected by the change"
+    },
+    {
+      "id": "T07",
+      "reason": "ensures that the total price is correctly calculated and displayed in the checkout process"
+    }
+  ],
+  "manual_checks": [
+    "Verify that the discount does not exceed the subtotal for various cart values, including edge cases like zero subtotal or high discount codes."
+  ]
+}

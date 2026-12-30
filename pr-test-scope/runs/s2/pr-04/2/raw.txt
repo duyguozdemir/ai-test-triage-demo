@@ -1,0 +1,10 @@
+{
+  "affected_features": ["header colours", "search hint"],
+  "tests_to_run": [
+    {"id": "T06", "reason": "search hint affects the search functionality"},
+    {"id": "T02", "reason": "search hint might affect the cart update logic when adding from search results"}
+  ],
+  "manual_checks": [
+    "Check if the new search hint appears correctly in the header and updates the cart when adding a product via search."
+  ]
+}

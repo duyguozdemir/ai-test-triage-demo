@@ -1,0 +1,10 @@
+{
+  "affected_features": ["applying discount codes"],
+  "tests_to_run": [
+    {"id": "T13", "reason": "verifies the discount code works as expected"},
+    {"id": "T14", "reason": "ensures the system can create a new discount code"}
+  ],
+  "manual_checks": [
+    "Manually test the discount code to ensure it does not exceed the subtotal in the cart."
+  ]
+}

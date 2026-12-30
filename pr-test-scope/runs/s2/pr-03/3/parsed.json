@@ -1,0 +1,14 @@
+{
+  "affected_features": [
+    "price display"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T12",
+      "reason": "This test checks how the price is displayed on the product page, which will now include thousands separators."
+    }
+  ],
+  "manual_checks": [
+    "Manually check that prices on the product page now include commas as thousands separators."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "affected_features": [
+    "sign-up validation"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T15",
+      "reason": "This test checks the sign-up functionality, which is directly affected by the change in password length requirements."
+    }
+  ],
+  "manual_checks": [
+    "Manually sign up with a password of 11 characters to ensure the error message is displayed correctly."
+  ]
+}

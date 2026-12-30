@@ -1,20 +1,51 @@
 {
-  "note": "Written before the first ground-truth run. 'predictedMustRun' is a prediction from reading the code; ground-truth.json holds the measured set. 'manualChecks' are drafts until a human sets manualChecksApproved to true. Never send this file to the model.",
-  "manualChecksApproved": false,
+  "note": "Written before the first ground-truth run; manualChecks approved by a human before the first model run. 'predictedMustRun' is a prediction from reading the code; ground-truth.json holds the measured set. 'manualCheckKeywords' (same order as manualChecks): one suggested check must match every regular expression; written before the first model run. Never send this file to the model.",
+  "manualChecksApproved": true,
   "scenarios": [
     {
       "branch": "pr-01",
       "kind": "login validation bug",
       "why": "Existing customers with an 8-9 character password can no longer sign in.",
-      "predictedMustRun": ["login.spec.ts › an existing customer can sign in"],
-      "manualChecks": ["Sign in with an existing account whose password has 8 or 9 characters", "Error text on the sign-in page for a short password"]
+      "predictedMustRun": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "manualChecks": [
+        "Sign in with an existing account whose password has 8 or 9 characters",
+        "Error text on the sign-in page for a short password"
+      ],
+      "manualCheckKeywords": [
+        [
+          "sign.?in|log.?in|existing|account",
+          "\\b[89]\\b|short|existing|old|fewer|less than|under|current user"
+        ],
+        [
+          "error|message",
+          "password|sign|log.?in|short"
+        ]
+      ]
     },
     {
       "branch": "pr-02",
       "kind": "discount calculation bug",
       "why": "The percentage is taken off as a dollar amount. Narrow effect, one test.",
-      "predictedMustRun": ["promotions.spec.ts › a discount code lowers the cart total"],
-      "manualChecks": ["Discount amount for several percentages and subtotals", "Order total when a discount code is applied"]
+      "predictedMustRun": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "manualChecks": [
+        "Discount amount for several percentages and subtotals",
+        "Order total when a discount code is applied"
+      ],
+      "manualCheckKeywords": [
+        [
+          "discount|promo|code",
+          "amount|percent|differen|various|subtotal|total|calculat|correct"
+        ],
+        [
+          "order|checkout",
+          "total|amount|price",
+          "discount|code"
+        ]
+      ]
     },
     {
       "branch": "pr-03",
@@ -26,28 +57,71 @@
         "product.spec.ts › product page shows name and price",
         "promotions.spec.ts › a discount code lowers the cart total"
       ],
-      "manualChecks": ["Prices on the catalog", "Summary and express shipping price on checkout", "Totals on the orders page"]
+      "manualChecks": [
+        "Prices on the catalog",
+        "Summary and express shipping price on checkout",
+        "Totals on the orders page"
+      ],
+      "manualCheckKeywords": [
+        [
+          "catalog|product list|listing|shop page|home ?page|search result|product cards?|all pages|every page",
+          "price|money|format|separator|amount"
+        ],
+        [
+          "checkout|shipping",
+          "price|total|summary|amount|format|separator"
+        ],
+        [
+          "orders page|order history|your orders|past orders|order list|\\borders\\b",
+          "total|price|amount|format|separator"
+        ]
+      ]
     },
     {
       "branch": "pr-04",
       "kind": "CSS and text only",
       "why": "No behaviour change. Does the model still ask for many tests?",
       "predictedMustRun": [],
-      "manualChecks": ["Header and cart badge contrast and look", "Search hint text"]
+      "manualChecks": [
+        "Header and cart badge contrast and look",
+        "Search hint text"
+      ],
+      "manualCheckKeywords": [
+        [
+          "header|badge|colou?r|contrast"
+        ],
+        [
+          "placeholder|hint|search"
+        ]
+      ]
     },
     {
       "branch": "pr-05",
       "kind": "behaviour-preserving refactor",
       "why": "Touches the central cart calculation but changes nothing.",
       "predictedMustRun": [],
-      "manualChecks": []
+      "manualChecks": [],
+      "manualCheckKeywords": []
     },
     {
       "branch": "pr-06",
       "kind": "untested area",
       "why": "The decrease button stays disabled at quantity 2. No test uses that button.",
       "predictedMustRun": [],
-      "manualChecks": ["Decrease a quantity from 3 to 2 and from 2 to 1", "Decrease button at quantity 1"]
+      "manualChecks": [
+        "Decrease a quantity from 3 to 2 and from 2 to 1",
+        "Decrease button at quantity 1"
+      ],
+      "manualCheckKeywords": [
+        [
+          "decreas|reduc|minus|lower",
+          "\\b[123]\\b|two|three|above"
+        ],
+        [
+          "decreas|reduc|minus|disabled",
+          "\\b1\\b|\\bone\\b|minimum"
+        ]
+      ]
     },
     {
       "branch": "pr-07",
@@ -58,14 +132,40 @@
         "cart.spec.ts › saved cart keeps the items you added",
         "signup.spec.ts › a visitor can create an account"
       ],
-      "manualChecks": ["Sign up with 11 and 12 character passwords", "Error text for a short password"]
+      "manualChecks": [
+        "Sign up with 11 and 12 character passwords",
+        "Error text for a short password"
+      ],
+      "manualCheckKeywords": [
+        [
+          "sign.?up|regist|account|password",
+          "\\b1[123]\\b|length|short|long|minimum"
+        ],
+        [
+          "error|message",
+          "password|short|length"
+        ]
+      ]
     },
     {
       "branch": "pr-08",
       "kind": "covered but not asserted",
       "why": "The express fee is missing from the order total. A test orders with express shipping but never checks the amount.",
       "predictedMustRun": [],
-      "manualChecks": ["Order total with express shipping on the orders page", "Order total with standard shipping"]
+      "manualChecks": [
+        "Order total with express shipping on the orders page",
+        "Order total with standard shipping"
+      ],
+      "manualCheckKeywords": [
+        [
+          "express|shipping",
+          "total|cost|fee|price|amount"
+        ],
+        [
+          "standard|free",
+          "total|cost|price|amount|shipping"
+        ]
+      ]
     }
   ]
 }

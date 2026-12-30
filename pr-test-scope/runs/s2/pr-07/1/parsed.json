@@ -1,0 +1,19 @@
+{
+  "affected_features": [
+    "sign-up password requirements"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T15",
+      "reason": "This test checks the sign-up functionality, which is directly affected by the change in password requirements."
+    },
+    {
+      "id": "T10",
+      "reason": "This test checks the login functionality, which should now fail for short passwords, even though it's not directly related to sign-up, it's a good practice to ensure the change doesn't break existing flows."
+    }
+  ],
+  "manual_checks": [
+    "Manually sign up with a password of 11 characters to ensure the new minimum length is enforced.",
+    "Manually sign up with a password of 7 characters to verify that it fails as expected."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "affected_features": ["header colours", "search hint"],
+  "tests_to_run": [
+    {"id": "T06", "reason": "The search hint text has changed, so this test needs to ensure the search functionality still works with the new hint."}
+  ],
+  "manual_checks": [
+    "Verify that the new search hint text appears correctly and the search functionality still works as expected."
+  ]
+}

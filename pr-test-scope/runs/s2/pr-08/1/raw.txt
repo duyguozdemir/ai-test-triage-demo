@@ -1,0 +1,10 @@
+{
+  "affected_features": ["placing an order"],
+  "tests_to_run": [
+    {"id": "T07", "reason": "The change updates the total when placing an order, so this test needs to ensure the cart total is reused correctly."},
+    {"id": "T08", "reason": "This test ensures the order placement works as expected, and we need to confirm the change doesn't break this functionality"}
+  ],
+  "manual_checks": [
+    "Manually place an order and verify the cart total is correctly reused."
+  ]
+}

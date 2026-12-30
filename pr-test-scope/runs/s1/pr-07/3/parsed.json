@@ -1,0 +1,19 @@
+{
+  "affected_features": [
+    "sign-up process"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T15",
+      "reason": "Verifies that the sign-up form now requires a longer password"
+    },
+    {
+      "id": "T10",
+      "reason": "Ensures that an invalid password still shows an error message"
+    }
+  ],
+  "manual_checks": [
+    "Manually attempt to sign up with a password shorter than 12 characters to ensure the correct error message is displayed",
+    "Sign up with a password that is at least 12 characters long to ensure the sign-up process works as expected"
+  ]
+}

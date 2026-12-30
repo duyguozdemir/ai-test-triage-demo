@@ -1,0 +1,19 @@
+{
+  "affected_features": [
+    "cartView function"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T01",
+      "reason": "ensures the cart subtotal is correctly calculated after function changes"
+    },
+    {
+      "id": "T13",
+      "reason": "verifies that the discount logic works with the new function"
+    }
+  ],
+  "manual_checks": [
+    "Ensure that the discount is correctly applied when using different discount codes",
+    "Verify that the cart lines are displayed correctly with the new function"
+  ]
+}

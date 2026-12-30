@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "order placement"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T07",
+      "reason": "Verifies that a guest can place an order, which could be impacted by the change in order total calculation"
+    },
+    {
+      "id": "T08",
+      "reason": "Ensures that placing an order creates exactly one order, which might be affected by the change in total calculation logic"
+    }
+  ],
+  "manual_checks": [
+    "Manually place an order and check if the total matches the sum of the cart items and shipping cost"
+  ]
+}

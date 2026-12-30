@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "sign-in"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "Ensure the new password length rule is enforced"
+    },
+    {
+      "id": "T11",
+      "reason": "Verify existing functionality with the new rule"
+    }
+  ],
+  "manual_checks": [
+    "A manual check should be performed to ensure that the sign-in functionality works as expected with passwords that meet and do not meet the new length requirement."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "affected_features": [
+    "placing an order with a cart total"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T07",
+      "reason": "ensures guest can still place an order"
+    },
+    {
+      "id": "T08",
+      "reason": "ensures order placement creates exactly one order"
+    },
+    {
+      "id": "T02",
+      "reason": "ensures removing the last item empties the cart"
+    }
+  ],
+  "manual_checks": [
+    "Manually place an order to ensure the cart total is correctly reused."
+  ]
+}

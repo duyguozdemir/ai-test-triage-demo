@@ -1,0 +1,22 @@
+{
+  "affected_features": [
+    "cart functionality"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T01",
+      "reason": "ensures the cart lines calculation is correct after refactoring"
+    },
+    {
+      "id": "T03",
+      "reason": "verifies the cart's items are correctly saved and retrieved"
+    },
+    {
+      "id": "T13",
+      "reason": "confirms the discount application logic is intact after changes"
+    }
+  ],
+  "manual_checks": [
+    "Check that the new functions `cartLines` and `discountFor` are used correctly in the `cartView` function."
+  ]
+}

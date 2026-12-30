@@ -1,0 +1,10 @@
+{
+  "affected_features": ["cart calculation"],
+  "tests_to_run": [
+    {"id": "T13", "reason": "This test checks the discount functionality, which could be affected by the change in how the cart subtotal is calculated."},
+    {"id": "T01", "reason": "This test checks the subtotal calculation, which might be impacted by the new `cartLines` and `discountFor` functions."}
+  ],
+  "manual_checks": [
+    "Verify that the new functions `cartLines` and `discountFor` handle edge cases, such as empty cart or null discount code, as expected."
+  ]
+}

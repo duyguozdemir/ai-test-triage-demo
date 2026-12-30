@@ -1,0 +1,12 @@
+{
+  "condition": "s2",
+  "branch": "pr-08",
+  "run": 2,
+  "llm": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+  "kind": "real model",
+  "temperature": "0.7",
+  "startedAt": "2026-12-30T19:02:09.853Z",
+  "durationMs": 14210,
+  "attempts": 1,
+  "parsed": true
+}

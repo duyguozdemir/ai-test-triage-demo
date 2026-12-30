@@ -1,0 +1,11 @@
+{
+  "affected_features": ["discount calculation"],
+  "tests_to_run": [
+    {"id": "T13", "reason": "ensures the discount code properly applies to the cart total"},
+    {"id": "T01", "reason": "ensures the subtotal is correctly updated with the new discount logic"}
+  ],
+  "manual_checks": [
+    "Verify that applying a discount code does not exceed the subtotal in the cart view",
+    "Test adding items and applying a discount code to ensure the total is not reduced below the item prices"
+  ]
+}

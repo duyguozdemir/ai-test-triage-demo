@@ -1,0 +1,5 @@
+{
+  "affected_features": ["header styling", "search placeholder"],
+  "tests_to_run": [{"id": "T06", "reason": "search functionality could be impacted by the new placeholder text"}],
+  "manual_checks": ["Verify that the header colors and badge colors are correctly updated in the UI after page load"]
+}

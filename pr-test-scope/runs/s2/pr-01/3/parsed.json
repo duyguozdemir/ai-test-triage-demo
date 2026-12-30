@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "sign-up and sign-in"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T10",
+      "reason": "This test ensures that an incorrect password results in an error message, which could be impacted by the new password length rule."
+    },
+    {
+      "id": "T11",
+      "reason": "This test verifies that an existing customer can sign in, which could be affected by the new sign-in validation logic."
+    }
+  ],
+  "manual_checks": [
+    "Manually attempt to sign in with a password shorter than 10 characters to ensure the new rule is enforced."
+  ]
+}

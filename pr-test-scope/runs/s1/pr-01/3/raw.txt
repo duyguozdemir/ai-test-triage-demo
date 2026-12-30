@@ -1,0 +1,10 @@
+{
+  "affected_features": ["login functionality"],
+  "tests_to_run": [
+    {"id": "T10", "reason": "ensures that a short password is correctly handled"},
+    {"id": "T11", "reason": "verifies that the existing login functionality still works as expected"}
+  ],
+  "manual_checks": [
+    "Manually attempt to sign in with a password less than 10 characters to ensure the correct error message is displayed."
+  ]
+}

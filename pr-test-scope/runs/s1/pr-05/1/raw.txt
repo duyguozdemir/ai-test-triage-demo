@@ -1,0 +1,10 @@
+{
+  "affected_features": ["cart display and subtotal calculation"],
+  "tests_to_run": [
+    { "id": "T03", "reason": "Ensure the cart maintains its items correctly after refactoring" },
+    { "id": "T13", "reason": "Verify that the discount functionality works as expected with the new implementation" }
+  ],
+  "manual_checks": [
+    "Manually check the cart view to ensure all items are correctly displayed and the subtotal and total are accurate."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "affected_features": ["quantity controls on cart items"],
+  "tests_to_run": [
+    {"id": "T01", "reason": "This test checks the quantity changes, which may be impacted by the change in disabling the decrease button."}
+  ],
+  "manual_checks": [
+    "Manually verify that attempting to decrease the quantity when the quantity is 2 or less does not cause any unexpected behavior or errors."
+  ]
+}

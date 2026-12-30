@@ -1,0 +1,5 @@
+{
+  "affected_features": ["header styling", "search placeholder"],
+  "tests_to_run": [],
+  "manual_checks": ["Verify that the new search placeholder text appears correctly when the search input gains focus or is clicked."]
+}

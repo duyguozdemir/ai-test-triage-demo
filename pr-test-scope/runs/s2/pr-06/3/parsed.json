@@ -1,0 +1,14 @@
+{
+  "affected_features": [
+    "quantity adjustments in the cart"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T01",
+      "reason": "This test ensures the subtotal updates correctly, which could be impacted by the change in quantity handling."
+    }
+  ],
+  "manual_checks": [
+    "Ensure that the decrease button is disabled when the quantity reaches the new minimum of 2."
+  ]
+}

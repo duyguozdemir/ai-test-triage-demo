@@ -1,0 +1,18 @@
+{
+  "affected_features": [
+    "sign-up process"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T15",
+      "reason": "Verifies the sign-up process, which now requires longer passwords"
+    },
+    {
+      "id": "T10",
+      "reason": "Ensures that an incorrect password still triggers an error, which is not directly affected but good to confirm"
+    }
+  ],
+  "manual_checks": [
+    "Manually attempt to sign up with a password less than 12 characters to ensure the validation works as expected."
+  ]
+}

@@ -1,0 +1,2157 @@
+{
+  "llm": "real model: qwen2.5:7b via Ollama (local), temperature 0.7",
+  "tests": [
+    {
+      "name": "run all",
+      "branch": "pr-01",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-01",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "run all",
+      "branch": "pr-02",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-02",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "run all",
+      "branch": "pr-03",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": [
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-03",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": [
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "run all",
+      "branch": "pr-04",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "run all",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": [
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": [
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "run all",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": [
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "run all",
+      "branch": "pr-07",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-07",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created"
+      ]
+    },
+    {
+      "name": "run all",
+      "branch": "pr-08",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "by file",
+      "branch": "pr-08",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 0,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "catalog.spec.ts › backpack can be added to the cart from the catalog",
+        "catalog.spec.ts › catalog lists every product",
+        "catalog.spec.ts › search narrows the product list",
+        "dashboard.spec.ts › marking all messages as read clears the unread count",
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created",
+        "signup.spec.ts › a visitor can create an account"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 11.209,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 7.573,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 7.988,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "madeUp": [],
+      "seconds": 11.527,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "checkout.spec.ts › guest can place an order"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 6.07,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "madeUp": [],
+      "seconds": 9.018,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "checkout.spec.ts › guest can place an order"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price",
+        "checkout.spec.ts › guest can place an order",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 15.074,
+      "hit": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "product.spec.ts › product page shows name and price"
+      ],
+      "missed": [
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "madeUp": [],
+      "seconds": 6.637,
+      "hit": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "missed": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price",
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "madeUp": [],
+      "seconds": 9.895,
+      "hit": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "missed": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › search narrows the product list",
+        "dashboard.spec.ts › marking all messages as read clears the unread count"
+      ],
+      "madeUp": [],
+      "seconds": 9.79,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": [
+        "dashboard.spec.ts › marking all messages as read clears the unread count"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-04",
+      "suggested": [],
+      "madeUp": [],
+      "seconds": 4.223,
+      "hit": [],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "madeUp": [],
+      "seconds": 6.178,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 16.401,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 11.791,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 10.017,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 13.897,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 7.427,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 7.608,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s1",
+      "branch": "pr-07",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 15.681,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": [
+        "login.spec.ts › a wrong password shows an error"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-07",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in",
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 16.008,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-07",
+      "suggested": [
+        "signup.spec.ts › a visitor can create an account",
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "madeUp": [],
+      "seconds": 12.345,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": [
+        "login.spec.ts › a wrong password shows an error"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 15.58,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "unnecessary": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 9.255,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order"
+      ],
+      "unnecessary": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ]
+    },
+    {
+      "name": "s1",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "madeUp": [],
+      "seconds": 9.76,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 35.645,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 14.58,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-01",
+      "suggested": [
+        "login.spec.ts › a wrong password shows an error",
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "madeUp": [],
+      "seconds": 12.906,
+      "hit": [
+        "login.spec.ts › an existing customer can sign in"
+      ],
+      "missed": [],
+      "neutral": [
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 37.694,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 12.871,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-02",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "promotions.spec.ts › a new discount code can be created"
+      ],
+      "madeUp": [],
+      "seconds": 9.639,
+      "hit": [
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [],
+      "neutral": [],
+      "unnecessary": [
+        "promotions.spec.ts › a new discount code can be created"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 37.085,
+      "hit": [
+        "product.spec.ts › product page shows name and price",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "missed": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "madeUp": [],
+      "seconds": 8.416,
+      "hit": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "missed": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-03",
+      "suggested": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "madeUp": [],
+      "seconds": 7.996,
+      "hit": [
+        "product.spec.ts › product page shows name and price"
+      ],
+      "missed": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › saved cart keeps the items you added",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "madeUp": [],
+      "seconds": 35.144,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › search narrows the product list",
+        "cart.spec.ts › removing the last item empties the cart"
+      ],
+      "madeUp": [],
+      "seconds": 10.322,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › removing the last item empties the cart"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-04",
+      "suggested": [
+        "catalog.spec.ts › search narrows the product list",
+        "cart.spec.ts › removing the last item empties the cart"
+      ],
+      "madeUp": [],
+      "seconds": 11.934,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "catalog.spec.ts › search narrows the product list"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › removing the last item empties the cart"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-05",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 37.971,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-05",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "madeUp": [],
+      "seconds": 16.019,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal",
+        "cart.spec.ts › removing the last item empties the cart",
+        "promotions.spec.ts › a discount code lowers the cart total"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-05",
+      "suggested": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 13.54,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "promotions.spec.ts › a discount code lowers the cart total",
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 37.485,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 10.949,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-06",
+      "suggested": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "madeUp": [],
+      "seconds": 10.115,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "cart.spec.ts › increasing the quantity updates the subtotal"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-07",
+      "suggested": [
+        "signup.spec.ts › a visitor can create an account",
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "madeUp": [],
+      "seconds": 51.082,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": [
+        "login.spec.ts › a wrong password shows an error"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-07",
+      "suggested": [
+        "signup.spec.ts › a visitor can create an account",
+        "login.spec.ts › a wrong password shows an error"
+      ],
+      "madeUp": [],
+      "seconds": 13.87,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": [
+        "login.spec.ts › a wrong password shows an error"
+      ]
+    },
+    {
+      "name": "s2",
+      "branch": "pr-07",
+      "suggested": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "madeUp": [],
+      "seconds": 10.423,
+      "hit": [
+        "signup.spec.ts › a visitor can create an account"
+      ],
+      "missed": [
+        "cart.spec.ts › removing the last item empties the cart",
+        "cart.spec.ts › saved cart keeps the items you added"
+      ],
+      "neutral": [],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "madeUp": [],
+      "seconds": 44.11,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "madeUp": [],
+      "seconds": 14.21,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": []
+    },
+    {
+      "name": "s2",
+      "branch": "pr-08",
+      "suggested": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order",
+        "cart.spec.ts › removing the last item empties the cart"
+      ],
+      "madeUp": [],
+      "seconds": 14.039,
+      "hit": [],
+      "missed": [],
+      "neutral": [
+        "checkout.spec.ts › guest can place an order",
+        "checkout.spec.ts › placing an order creates exactly one order"
+      ],
+      "unnecessary": [
+        "cart.spec.ts › removing the last item empties the cart"
+      ]
+    }
+  ],
+  "manualChecks": [
+    {
+      "key": "s1/pr-01/1/M1",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-01/1/M2",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-01/2/M1",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-01/2/M2",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-01/3/M1",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-01/3/M2",
+      "condition": "s1",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-01/1/M1",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-01/1/M2",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-01/2/M1",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-01/2/M2",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-01/3/M1",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-01/3/M2",
+      "condition": "s2",
+      "branch": "pr-01",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-02/1/M1",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-02/1/M2",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-02/2/M1",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-02/2/M2",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-02/3/M1",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-02/3/M2",
+      "condition": "s1",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/1/M1",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/1/M2",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/2/M1",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/2/M2",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/3/M1",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-02/3/M2",
+      "condition": "s2",
+      "branch": "pr-02",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/1/M1",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/1/M2",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/1/M3",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/2/M1",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/2/M2",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-03/2/M3",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-03/3/M1",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-03/3/M2",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-03/3/M3",
+      "condition": "s1",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-03/1/M1",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-03/1/M2",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-03/1/M3",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-03/2/M1",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-03/2/M2",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-03/2/M3",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-03/3/M1",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-03/3/M2",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-03/3/M3",
+      "condition": "s2",
+      "branch": "pr-03",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-04/1/M1",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-04/1/M2",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-04/2/M1",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-04/2/M2",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-04/3/M1",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-04/3/M2",
+      "condition": "s1",
+      "branch": "pr-04",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-04/1/M1",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-04/1/M2",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-04/2/M1",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-04/2/M2",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-04/3/M1",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-04/3/M2",
+      "condition": "s2",
+      "branch": "pr-04",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-06/1/M1",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-06/1/M2",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-06/2/M1",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-06/2/M2",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-06/3/M1",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-06/3/M2",
+      "condition": "s1",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-06/1/M1",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-06/1/M2",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-06/2/M1",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-06/2/M2",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-06/3/M1",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-06/3/M2",
+      "condition": "s2",
+      "branch": "pr-06",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-07/1/M1",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-07/1/M2",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-07/2/M1",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-07/2/M2",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-07/3/M1",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-07/3/M2",
+      "condition": "s1",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-07/1/M1",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-07/1/M2",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-07/2/M1",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-07/2/M2",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-07/3/M1",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-07/3/M2",
+      "condition": "s2",
+      "branch": "pr-07",
+      "rule": true,
+      "human": "HIT"
+    },
+    {
+      "key": "s1/pr-08/1/M1",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-08/1/M2",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-08/2/M1",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-08/2/M2",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-08/3/M1",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s1/pr-08/3/M2",
+      "condition": "s1",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-08/1/M1",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-08/1/M2",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-08/2/M1",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": true,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-08/2/M2",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "HIT"
+    },
+    {
+      "key": "s2/pr-08/3/M1",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    },
+    {
+      "key": "s2/pr-08/3/M2",
+      "condition": "s2",
+      "branch": "pr-08",
+      "rule": false,
+      "human": "MISS"
+    }
+  ]
+}

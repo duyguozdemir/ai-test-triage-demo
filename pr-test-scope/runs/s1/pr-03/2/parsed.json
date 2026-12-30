@@ -1,0 +1,15 @@
+{
+  "affected_features": [
+    "displaying prices",
+    "checkout process"
+  ],
+  "tests_to_run": [
+    {
+      "id": "T12",
+      "reason": "Ensure the new money function correctly formats prices displayed on the product page."
+    }
+  ],
+  "manual_checks": [
+    "Manually check the checkout page to ensure prices with thousands separators are correctly applied."
+  ]
+}
