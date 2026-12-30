@@ -2130,14 +2130,14 @@
       "condition": "s2",
       "branch": "pr-08",
       "rule": true,
-      "human": "MISS"
+      "human": "HIT"
     },
     {
       "key": "s2/pr-08/2/M2",
       "condition": "s2",
       "branch": "pr-08",
       "rule": false,
-      "human": "HIT"
+      "human": "MISS"
     },
     {
       "key": "s2/pr-08/3/M1",

@@ -856,12 +856,12 @@ Suggested manual checks:
 #### s2/pr-08/2/M1
 Expected: Order total with express shipping on the orders page
 Rule: HIT, "Manually place an order and check if the total matches the sum of the cart items and shipping cost"
-Human label: MISS
+Human label: HIT
 
 #### s2/pr-08/2/M2
 Expected: Order total with standard shipping
 Rule: MISS
-Human label: HIT
+Human label: MISS
 
 ### s2/pr-08/3
 
